@@ -24,5 +24,7 @@ Os preços atuais são fictícios. Troque pelos valores reais antes de divulgar.
 | `index.html` | Estrutura da página |
 | `estilo.css` | Cores, letras e ajuste para celular, tablet e computador |
 | `app.js` | Carrossel de sabores, pedido e mensagem do WhatsApp |
+| `topo3d.js` | Topo em 3D: as frutas voam e formam a sobremesa |
+| `modelos3d.js` | Travessas, frutas, chocolates e enfeites modelados em 3D por código |
 | `dados.js` | Preços, sabores, travessas e número do WhatsApp |
 | `imagens/` | Fotos e estampas |

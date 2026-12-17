@@ -219,6 +219,7 @@ lista.addEventListener("click", e => {
     atual.sabor = card.dataset.sabor;
     atual.tamanho = tam.dataset.tamanho;
     tudo();
+    flocos(e.clientX, e.clientY, 8);
   } else if (e.target.closest(".proximo")) {
     if (atual.tamanho && atual.sabor === card.dataset.sabor) irPara("#travessas");
     else $(".proximo", card).textContent = "Escolha o tamanho acima";
@@ -277,23 +278,6 @@ $(".mais-uma").addEventListener("click", () => {
 $("#nome").addEventListener("input", atualizarPedido);
 $$("[data-conversa]").forEach(a => a.href = linkZap("Olá! Quero saber mais sobre as sobremesas na travessa."));
 
-/* ---------- Pontos da foto de abertura ---------- */
-const PARTES = [
-  ["Frutas por cima", "Morangos, amoras e cerejas sobre o chantilly."],
-  ["Creme de limão", "Creme de limão siciliano até a borda."],
-  ["Camadas", "Frutas vermelhas no meio do creme."],
-];
-function parte(i) {
-  $$(".ponto").forEach((p, k) => p.setAttribute("aria-pressed", k === i));
-  $(".ficha strong").textContent = PARTES[i][0];
-  $(".ficha p").textContent = PARTES[i][1];
-}
-$$(".ponto").forEach((p, i) => p.addEventListener("click", () => parte(i)));
-$("[data-abrir]").addEventListener("click", e => {
-  verSabor(SABORES.findIndex(s => s.id === e.currentTarget.dataset.abrir));
-});
-
-parte(0);
 tudo();
 
 /* ---------- Efeito ao rolar ---------- */
@@ -307,3 +291,24 @@ $$("section:not(.abertura) > h2, .apoio, .catalogo, .travessa, .travessas > .bot
   el.classList.add("espera");
   aoRolar.observe(el);
 });
+
+/* ---------- Floquinhos ao tocar ---------- */
+const semMovimento = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// Floquinhos que saltam de onde a pessoa tocou
+function flocos(x, y, n) {
+  if (semMovimento || (!x && !y)) return;
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("span"), a = Math.PI * 2 * i / n + Math.random() * .6, r = 45 + Math.random() * 60;
+    el.className = "floquinho";
+    el.style.cssText = `left:${x}px;top:${y}px;${i % 3 ? "" : "color:#f0c064"}`;
+    el.innerHTML = '<svg width="100%" height="100%"><use href="#floco"/></svg>';
+    document.body.append(el);
+    const dx = Math.cos(a) * r, dy = Math.sin(a) * r;
+    el.animate([
+      { transform: "scale(.2)", opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) rotate(120deg) scale(1)`, opacity: 1, offset: .5 },
+      { transform: `translate(${dx * 1.15}px,${dy + 55}px) rotate(220deg) scale(.6)`, opacity: 0 },
+    ], { duration: 1000 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => el.remove();
+  }
+}

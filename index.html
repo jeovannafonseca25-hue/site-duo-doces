@@ -52,24 +52,17 @@
     </div>
 
     <div class="vitrine">
-      <div class="selo-grande"><div class="selo-arte" aria-hidden="true">
-        <span class="selo-titulo">Boas Festas</span>
-        <svg style="left:8%;bottom:7%;width:8%"><use href="#floco"/></svg>
-      </div></div>
-      <div class="prato">
-        <svg viewBox="50 88 640 424" role="img" aria-label="Travessa de limão siciliano com frutas vermelhas e chantilly">
-          <defs><clipPath id="recorte-limao"><path d="M60 290 C66 250 110 220 160 204 L198 188 L215 180 L203 166 L222 152 L238 148 L268 152 L272 136 L297 131 L306 145 Q330 130 352 140 L368 142 L366 120 Q378 98 402 95 Q426 98 431 120 L452 116 L470 112 L476 124 L500 130 L524 123 L530 133 Q562 134 569 165 C620 178 664 208 677 236 Q684 252 680 268 Q668 298 645 318 L634 364 Q626 386 598 406 Q530 456 440 488 Q390 502 330 504 Q240 504 180 488 Q138 474 116 440 Q100 412 88 366 Q60 336 60 290Z"/></clipPath></defs>
-          <image href="imagens/limao.jpg" width="736" height="604" clip-path="url(#recorte-limao)"/>
-        </svg>
-        <button class="ponto" type="button" style="left:51%;top:27%" aria-label="Ver as frutas"></button>
-        <button class="ponto" type="button" style="left:13%;top:57%" aria-label="Ver o creme"></button>
-        <button class="ponto" type="button" style="left:36%;top:84%" aria-label="Ver as camadas"></button>
-      </div>
-      <div class="ficha" aria-live="polite">
-        <strong></strong><p></p>
-        <a href="#sabores" data-abrir="limao">Escolher este sabor <span aria-hidden="true">→</span></a>
+      <p class="saudacao">Boas Festas</p>
+      <button class="palco" type="button" aria-label="Ver outro sabor">
+        <span class="chao"></span>
+        <img class="foto-parada" src="imagens/travessa-3d.webp" width="762" height="549" alt="" loading="lazy">
+      </button>
+      <div class="legenda-topo">
+        <p class="nome-topo" aria-live="polite">Limão siciliano com frutas vermelhas</p>
+        <p class="dica-topo">Toque na sobremesa para ver outro sabor</p>
       </div>
     </div>
+    <canvas class="cena3d" aria-hidden="true"></canvas>
   </section>
 
   <section class="sabores" id="sabores">
@@ -130,5 +123,7 @@
 
 <script src="dados.js"></script>
 <script src="app.js"></script>
+<script src="modelos3d.js"></script>
+<script src="topo3d.js"></script>
 </body>
 </html>
