@@ -1,7 +1,7 @@
 :root{
   --marshmallow:#fffbe9; --laco:#8f0500; --pinheiro:#044529; --biscoito:#ffecc5; --cacau:#562400;
-  --titulo:"Playfair Display",Georgia,serif;
-  --cursiva:"Great Vibes","Brush Script MT",cursive;
+  --titulo:"Berkshire Swash",Georgia,serif;
+  --cursiva:"Playball","Brush Script MT",cursive;
   --texto:"Jost","Segoe UI",sans-serif;
   --lado:clamp(20px,5vw,72px);
 }
@@ -81,15 +81,16 @@ h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);p
 .sabores{--fundo:var(--marshmallow);background:var(--fundo);overflow-x:clip}
 .sabores h2,.pedido h2{color:var(--pinheiro)}
 .catalogo{margin-top:clamp(10px,2svh,22px)}
-.lista-sabores{--largura:280px;--passo:calc(var(--largura)*.98);--tempo:.55s cubic-bezier(.22,.7,.3,1);
+.lista-sabores{--largura:min(320px,36vw);--passo:calc(var(--largura)*.9 + 10px);--tempo:.55s cubic-bezier(.22,.7,.3,1);
   display:grid;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .lista-sabores.arrastando{cursor:grabbing}
 .sabor{--r:9px;grid-area:1/1;position:relative;isolation:isolate;display:flex;flex-direction:column;width:var(--largura);padding:20px;z-index:calc(3 - var(--longe));
-  transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--longe)*.09));
+  /* o do meio em tamanho cheio; vizinhos a 80% e pontas a 70% */
+  --perto:min(var(--longe),1);
+  transform:translate3d(calc(var(--d)*(var(--passo) - (var(--longe) - var(--perto))*var(--largura)*.078) + var(--arraste,0px)),0,0) scale(calc(1 - var(--longe)*.1 - var(--perto)*.1));
   will-change:transform;transition:transform var(--tempo),opacity var(--tempo)}
 .arrastando .sabor{transition:none}
-.sabor.salto{transition:none;animation:chegar .5s}
-@keyframes chegar{from{opacity:0}}
+.sabor[style*="--longe: 3"],.sabor[style*="--longe: 4"]{opacity:0;pointer-events:none}
 /* Bolinhas em volta formam a borda de biscoito: bege embaixo, vermelho por cima no escolhido */
 .sabor::before,.sabor::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--biscoito);
   --onda:radial-gradient(50% 50%,#000 96%,#0000) 0 0/calc(var(--r)*2) calc(var(--r)*2) round,linear-gradient(#000 0 0) 50%/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat;
@@ -101,7 +102,7 @@ h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);p
 .sabor.aberto{color:var(--marshmallow)}
 .cabeca{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:inherit}
 .janela{display:block;overflow:hidden;border-radius:28px 5px 28px 5px;background:#fff}
-.janela img{display:block;width:100%;height:clamp(100px,21svh,180px);object-fit:contain}
+.janela img{display:block;width:100%;height:clamp(100px,22.5svh,200px);object-fit:contain}
 .cabeca .nome{display:flex;align-items:center;min-height:2.3em;margin:8px 6px 0;font:600 22px/1.15 var(--titulo);overflow-wrap:break-word}
 .detalhe{display:flex;flex-direction:column;flex:1;padding:0 6px 4px}
 .detalhe p{margin:3px 0 10px;font-size:17px;line-height:1.3}
@@ -120,22 +121,22 @@ h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);p
 .controles{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
 .seta{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--biscoito);color:var(--laco);display:grid;place-items:center;transition:background-color .2s}
 .seta:hover{background:#ffdf9f}
+.seta:disabled{opacity:.35;background:var(--biscoito);cursor:default}
 .controles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pontinhos{display:flex}
 .pontinhos button{width:30px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
 .pontinhos button::before{content:"";width:10px;height:10px;border-radius:50%;background:#dcb98a}
 .pontinhos [aria-current=true]::before{background:var(--laco);scale:1.35}
-/* Telas largas: 5 cards inteiros. Médias: 3. Celular: 1. Nenhum fica cortado na beirada. */
+/* Telas largas: 5 cards inteiros. Médias: 3. Celular: 1, com a pontinha do anterior e do próximo. */
 @media(max-width:1349px){.sabor[style*="--longe: 2"]{opacity:0;pointer-events:none}}
-@media(max-width:859px){.lista-sabores{--largura:33vw}}
 @media(max-width:759px){
-  .lista-sabores{--largura:min(320px,84vw);--passo:calc(50vw + var(--largura)/2 + 12px)}
-  .sabor{transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0)}
+  .lista-sabores{--largura:min(320px,84vw);--passo:min(calc(50vw + var(--largura)*.44 - 18px),calc(var(--largura)*.94 + 40px))}
+  .sabor{transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--perto)*.12))}
 }
 /* Celular deitado: foto de um lado, escolhas do outro */
 @media(max-height:480px) and (min-width:560px){
-  .lista-sabores{--largura:min(540px,84vw);--passo:calc(50vw + var(--largura)/2 + 12px)}
-  .sabor{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0)}
+  .lista-sabores{--largura:min(540px,84vw);--passo:min(calc(50vw + var(--largura)*.44 - 18px),calc(var(--largura)*.94 + 40px))}
+  .sabor{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--perto)*.12))}
   .janela img{height:34svh}
 }
 
@@ -373,3 +374,18 @@ section{padding-top:clamp(22px,4svh,60px)}
   .tamanhos button{min-height:50px}
   .cabeca .nome{min-height:0;margin-top:6px}
 }
+/* Botão do sabor: menor, dourado e com a letra dos títulos */
+.detalhe .botao,.aberto .detalhe .botao{align-self:center;width:auto;min-height:40px;margin-top:12px;padding:4px 22px;border-radius:20px;background:#f0c064;color:var(--cacau);font:600 17px/1.2 var(--titulo)}
+.aberto .detalhe .botao:hover{background:#f8d488}
+@media(max-height:480px) and (min-width:560px){.detalhe .botao,.aberto .detalhe .botao{min-height:36px;margin-top:6px}}
+/* No card vermelho (escolhido) o botão fica verde */
+.detalhe .botao{transition:background-color .35s,color .35s}
+.aberto .detalhe .botao{background:var(--pinheiro);color:var(--marshmallow)}
+.aberto .detalhe .botao:hover{background:#06583a}
+
+/* Letras natalinas: Berkshire Swash nos títulos, Playball na cursiva */
+h1,h2,.marca,.nome,.item h3,.ficha strong,.foto p,.detalhe .botao{font-synthesis:none;font-weight:400}
+h1 span{font-size:1.72em;line-height:1;padding:.04em 0 .12em}
+.marca span{font-size:1.3em}
+.selo-arte .selo-titulo{font-size:14.5cqi}
+.total strong{font-family:Jost,sans-serif;font-weight:600}

@@ -5,7 +5,7 @@ const linkZap = texto => `https://wa.me/${LOJA.whatsapp.replace(/\D/g, "")}?text
 
 // "atual" é a sobremesa que está sendo montada; "guardados" são as já adicionadas.
 const novo = sabor => ({ sabor, tamanho: null, travessa: "classica", qtd: 1 });
-let atual = novo("morango"); // sabor que já começa aberto
+let atual = novo(SABORES[0].id); // começa no primeiro sabor da lista
 const guardados = [];
 
 const saborDe = i => SABORES.find(s => s.id === i.sabor);
@@ -19,7 +19,7 @@ const foto = (src, [x, y, l, a], tam = [900, 1600]) =>
 /* ---------- Desenho das travessas, pintado com o sabor escolhido ---------- */
 const pe = y => `<path d="M94 ${y}V150M106 ${y}V150"/><ellipse cx="100" cy="156" rx="36" ry="7"/>`;
 const puxador = y => `<path d="M100 ${y}v-8M90 ${y - 10}h20" stroke-width="5"/>`;
-const letreiro = y => `<text x="100" y="${y}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="25" fill="#8f0500" stroke="#fffbe9" stroke-width="4" paint-order="stroke">Boas Festas</text>`;
+const letreiro = y => `<text x="100" y="${y}" text-anchor="middle" font-family="Playball, cursive" font-size="21" fill="#8f0500" stroke="#fffbe9" stroke-width="4" paint-order="stroke">Boas Festas</text>`;
 // dentro: área da sobremesa; y0/y1: topo e fundo dela; x0/x1: largura do topo
 const DESENHOS = {
   classica: { dentro: "M26 78H174L160 134Q100 146 40 134Z", y0: 78, y1: 142, x0: 32, x1: 168,
@@ -87,12 +87,9 @@ $(".lista-travessas").innerHTML = TRAVESSAS.map(t => `
 // "vista" é o card que está no meio. Passear pelos cards não muda um tamanho já escolhido.
 let vista = SABORES.indexOf(saborDe(atual));
 function atualizarSabor() {
-  const n = SABORES.length, meio = Math.floor(n / 2);
   $$(".sabor").forEach((el, i) => {
     const aberto = i === vista, escolhido = el.dataset.sabor === atual.sabor;
-    // Distância até o meio, em círculo: quem sai pela esquerda volta pela direita.
-    const d = (i - vista + n + meio) % n - meio, antes = +el.style.getPropertyValue("--d");
-    el.classList.toggle("salto", Math.abs(d - antes) > meio);
+    const d = i - vista; // distância até o meio
     el.style.setProperty("--d", d);
     el.style.setProperty("--longe", Math.abs(d));
     el.classList.toggle("aberto", aberto);
@@ -102,6 +99,8 @@ function atualizarSabor() {
     $(".proximo", el).textContent = "Quero este sabor";
   });
   $$(".pontinhos button").forEach((b, i) => b.setAttribute("aria-current", i === vista));
+  $(".volta").disabled = vista === 0;
+  $(".vai").disabled = vista === SABORES.length - 1;
 }
 function pintarTravessas() {
   $$(".travessa").forEach(el => $(".selo>span", el).innerHTML = desenho(el.dataset.travessa, saborDe(atual)));
@@ -163,7 +162,7 @@ const irPara = id => $(id).scrollIntoView();
 /* ---------- Cliques ---------- */
 let pintura;
 function verSabor(i) {
-  vista = (i + SABORES.length) % SABORES.length;
+  vista = Math.max(0, Math.min(SABORES.length - 1, i)); // tem começo e fim
   if (!atual.tamanho) atual.sabor = SABORES[vista].id;
   atualizarSabor();
   // Os desenhos das travessas só mudam de cor depois que o card parou: deixa o movimento leve.
@@ -177,19 +176,23 @@ $$(".seta").forEach(b => b.addEventListener("click", () => { verSabor(vista + (b
 $$(".pontinhos button").forEach((b, i) => b.addEventListener("click", () => { verSabor(i); }));
 
 // Arrastar com o dedo ou com o mouse
-let inicio = null, arrastou = false;
-lista.addEventListener("pointerdown", e => { if (e.button === 0) inicio = e.clientX; arrastou = false; });
+let inicio = null, arrastou = false, fimDoArraste;
+lista.addEventListener("pointerdown", e => { clearTimeout(fimDoArraste); if (e.button === 0) inicio = e.clientX; arrastou = false; });
 addEventListener("pointermove", e => {
   if (inicio === null) return;
   const dx = e.clientX - inicio;
   if (!arrastou && Math.abs(dx) > 8) { arrastou = true; lista.classList.add("arrastando"); }
-  if (arrastou) lista.style.setProperty("--arraste", dx + "px");
+  if (arrastou) {
+    // No primeiro e no último o card resiste: mostra que acabou.
+    const acabou = dx > 0 ? vista === 0 : vista === SABORES.length - 1;
+    lista.style.setProperty("--arraste", dx * (acabou ? .25 : 1) + "px");
+  }
 });
 const soltar = e => {
   if (inicio === null) return;
   const dx = e.clientX - inicio;
   inicio = null;
-  setTimeout(() => arrastou = false, 60); // o clique que vem logo depois do arraste não conta
+  fimDoArraste = setTimeout(() => arrastou = false, 60); // o clique que vem logo depois do arraste não conta
   lista.classList.remove("arrastando");
   lista.style.removeProperty("--arraste");
   if (arrastou && e.type === "pointerup" && Math.abs(dx) > 45) verSabor(vista + (dx < 0 ? 1 : -1));
