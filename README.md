@@ -1,1 +1,28 @@
-# site-para-uma-loja-de-sobremesa-na-travessa
+# Sobremesa na Travessa
+
+Site de uma loja de sobremesas na travessa, com tema de Natal. A pessoa escolhe o sabor, o tamanho e a travessa, e o pedido abre pronto no WhatsApp.
+
+## Como abrir
+
+Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
+
+## Como editar
+
+Tudo o que muda no dia a dia está em `dados.js`:
+
+- `LOJA.whatsapp`: número da loja, só com números (55 + DDD + número). Enquanto estiver vazio, o WhatsApp pede para escolher um contato.
+- `TAMANHOS`: nomes e quantas pessoas cada tamanho serve.
+- `SABORES`: nome, descrição, preços e foto de cada sobremesa.
+- `TRAVESSAS`: nome, valor adicional e foto de cada travessa.
+
+Os preços atuais são fictícios. Troque pelos valores reais antes de divulgar.
+
+## Arquivos
+
+| Arquivo | O que faz |
+| --- | --- |
+| `index.html` | Estrutura da página |
+| `estilo.css` | Cores, letras e ajuste para celular, tablet e computador |
+| `app.js` | Carrossel de sabores, pedido e mensagem do WhatsApp |
+| `dados.js` | Preços, sabores, travessas e número do WhatsApp |
+| `imagens/` | Fotos e estampas |
