@@ -390,7 +390,7 @@ h2{letter-spacing:.01em;line-height:1.2}
 .sem3d .cena3d,.sem3d .dica-topo{display:none}
 .legenda-topo{margin:10px -40px 0}
 .legenda-topo p{margin:0}
-.nome-topo{white-space:nowrap;font:800 clamp(14px,4vw,21px)/1.25 Besley,Georgia,serif;color:#fff;transition:opacity .35s,transform .35s}
+.nome-topo{white-space:nowrap;font:400 clamp(16px,4.7vw,27px)/1.2 var(--titulo);color:#fff;transition:opacity .35s,transform .35s}
 .nome-topo.trocando{opacity:0;transform:translateY(8px)}
 .legenda-topo .dica-topo{margin-top:4px;font:200 17px/1.3 Antonio,"Arial Narrow",sans-serif;letter-spacing:.05em;color:#fff}
 .floquinho{position:fixed;z-index:30;width:18px;height:18px;margin:-9px;color:var(--marshmallow);pointer-events:none}
@@ -456,3 +456,5 @@ h2{letter-spacing:.01em;line-height:1.2}
 .tirar:hover{background:var(--marshmallow)}
 .mais-uma{padding:8px 20px;border-radius:8px;background:var(--biscoito);text-decoration:none}
 .mais-uma:hover{background:#ffdf9f}
+/* Com o topo em duas colunas o nome acompanha a metade da tela */
+@media (min-width:821px),(max-height:480px) and (orientation:landscape){.nome-topo{font-size:clamp(16px,2.6vw,27px)}}
