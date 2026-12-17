@@ -10,6 +10,7 @@ const guardados = [];
 
 const saborDe = i => SABORES.find(s => s.id === i.sabor);
 const travessaDe = i => TRAVESSAS.find(t => t.id === i.travessa);
+const tamanhoDe = i => `${TAMANHOS[i.tamanho].nome} (${i.tamanho}) - ${TAMANHOS[i.tamanho].ml} ml`;
 const precoDe = i => (saborDe(i)[i.tamanho] + travessaDe(i).adicional) * i.qtd;
 const itens = () => atual.tamanho ? [...guardados, atual] : guardados;
 
@@ -103,7 +104,7 @@ $(".lista-sabores").innerHTML = SABORES.map(s => `
     <div class="detalhe">
       <p>${s.descricao}${s.ilustrativa ? `<small>Imagem ilustrativa</small>` : ""}</p>
       <div class="tamanhos" role="group" aria-label="Tamanho">${Object.entries(TAMANHOS).map(([t, v]) => `
-        <button type="button" data-tamanho="${t}"><b>${v.nome}${v.serve ? `<i>${v.serve}</i>` : ""}</b><span>${reais(s[t])}</span></button>`).join("")}
+        <button type="button" data-tamanho="${t}"><b>${v.nome}</b><em>${v.ml} ml</em>${v.serve ? `<i>${v.serve}</i>` : ""}<span>${reais(s[t])}</span></button>`).join("")}
       </div>
       <button class="botao proximo" type="button" aria-live="polite"></button>
     </div>
@@ -151,7 +152,7 @@ function atualizarPedido() {
   $("#itens").innerHTML = lista.length ? lista.map((i, k) => `
     <div class="item">
       <h3>${saborDe(i).nome}</h3><span class="preco">${reais(precoDe(i))}</span>
-      <p>Tamanho: ${TAMANHOS[i.tamanho].nome} (${i.tamanho})<br>Travessa: ${travessaDe(i).nome}</p>
+      <p>Tamanho: ${tamanhoDe(i)}<br>Travessa: ${travessaDe(i).nome}</p>
       <div class="qtd">
         <button type="button" data-k="${k}" data-d="-1" aria-label="${i.qtd > 1 ? "Diminuir" : "Remover"} ${saborDe(i).nome}">${i.qtd > 1 ? "−" : "Remover"}</button>
         <b>${i.qtd}</b>
@@ -173,7 +174,7 @@ function atualizarPedido() {
     enviar.target = "_blank";
     enviar.href = linkZap([
       "Olá! Quero fazer um pedido:", "",
-      ...lista.flatMap(i => [`*${i.qtd}x ${saborDe(i).nome}*`, `Tamanho: ${TAMANHOS[i.tamanho].nome} (${i.tamanho})`,
+      ...lista.flatMap(i => [`*${i.qtd}x ${saborDe(i).nome}*`, `Tamanho: ${tamanhoDe(i)}`,
         `Travessa: ${travessaDe(i).nome}`, `Valor: ${reais(precoDe(i))}`, ""]),
       `*Total: ${reais(total)}*`, ...(nome ? [`Nome: ${nome}`] : []), "", "Quero combinar a data e a entrega.",
     ].join("\n"));

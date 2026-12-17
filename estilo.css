@@ -499,3 +499,17 @@ h2{letter-spacing:.01em;line-height:1.2}
 h2{text-shadow:1px 3px 3px rgb(60 14 4/.24)}
 .abertura h1,.saudacao,.travessas h2,footer .marca{text-shadow:0 2px 1px rgb(0 0 0/.35),2px 7px 10px rgb(0 0 0/.5)}
 .total strong{text-shadow:1px 3px 3px rgb(60 14 4/.22)}
+
+/* Três tamanhos lado a lado, com a quantidade em destaque */
+.tamanhos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tamanhos button{padding:7px 2px;border-radius:14px 5px 14px 5px}
+.tamanhos b{font-size:14px}
+.tamanhos em{font-style:normal;font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
+.tamanhos i{font-size:13px}
+.tamanhos span{font-size:15px;font-weight:500}
+@media(max-width:359px){
+  .tamanhos{gap:4px}
+  .tamanhos button{padding-inline:0}
+  .tamanhos b,.tamanhos span{font-size:13px}
+  .tamanhos em{font-size:15px}
+}

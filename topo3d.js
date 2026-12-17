@@ -14,9 +14,10 @@
     { id: "uva", pecas: ["uva", "barrinha", "uva", "uva", "lasca", "uva", "uva"] },
     { id: "morango", pecas: ["morango", "metade", "barrinha", "morango", "lasca", "metade", "morango"] },
     { id: "ninho", pecas: ["bombom", "barrinha", "bombom", "lasca", "bombom"] },
-    { id: "brigadeiro", pecas: ["brigadeiro", "barrinha", "brigadeiro", "lasca", "brigadeiro"] },
+    { id: "abacaxi", pecas: ["abacaxi", "rodela", "pedaco0", "rodela", "abacaxi", "pedaco1", "rodela"] },
+    { id: "duo", pecas: ["morango", "uva", "metade", "uva", "barrinha", "uva", "morango", "lasca"] },
   ];
-  const TAMANHO = { mirtilo: .62, lasca: .7, barrinha: .92, uva: .9, floco: .85, estrela: .8, veludo: .85, laco: 1.15, arvore: 1.05, amora: .95 };
+  const TAMANHO = { abacaxi: 1.25, rodela: .95, pedaco0: .72, pedaco1: .72, mirtilo: .62, lasca: .7, barrinha: .92, uva: .9, floco: .85, estrela: .8, veludo: .85, laco: 1.15, arvore: 1.05, amora: .95 };
   // Veludo vermelho só no painel verde: no fundo vermelho ele some
   const NATAL = { verde: ["laco", "estrela", "veludo", "floco", "arvore"], vermelho: ["estrela", "floco"] };
   const FOCO = 1100, COLUNAS = 28, LINHAS = 18, DURACAO = 2300;

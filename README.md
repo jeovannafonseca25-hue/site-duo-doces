@@ -11,7 +11,7 @@ Abra o arquivo `index.html` no navegador. Não precisa instalar nada.
 Tudo o que muda no dia a dia está em `dados.js`:
 
 - `LOJA.whatsapp`: número da loja, só com números (55 + DDD + número). Enquanto estiver vazio, o WhatsApp pede para escolher um contato.
-- `TAMANHOS`: nomes e quantas pessoas cada tamanho serve.
+- `TAMANHOS`: nome, quantidade em ml e quantas pessoas cada tamanho serve.
 - `SABORES`: nome, descrição, preços e foto de cada sobremesa.
 - `TRAVESSAS`: nome e valor adicional de cada travessa.
 

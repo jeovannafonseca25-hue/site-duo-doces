@@ -8,11 +8,13 @@ const LOJA = {
   whatsapp: "5563992050316",
 };
 
+// "ml" é a quantidade de cada tamanho: aparece no card, no pedido e na mensagem do WhatsApp.
 // Escreva quantas pessoas cada tamanho serve, por exemplo "Serve 6 pessoas".
 // Vazio = não aparece no site.
 const TAMANHOS = {
-  P: { nome: "Pequena", serve: "" },
-  G: { nome: "Grande", serve: "" },
+  P: { nome: "Pequena", ml: 750, serve: "" },
+  M: { nome: "Média", ml: 1000, serve: "" },
+  G: { nome: "Grande", ml: 2000, serve: "" },
 };
 
 // PREÇOS FICTÍCIOS: troque pelos valores reais antes de divulgar.
@@ -23,37 +25,44 @@ const SABORES = [
   {
     id: "uva", nome: "Bombom de uva",
     descricao: "Uvas verdes inteiras, creme branco e cobertura de chocolate.",
-    P: 45, G: 75,
+    P: 45, M: 58, G: 75,
     foto: "imagens/uva.webp",
     cores: { creme: "#fff3d0", meio: "#f3e2b0", fruta: "#a9b93a", topo: "#562400", enfeite: "#b9c94a" },
   },
   {
     id: "morango", nome: "Bombom de morango",
     descricao: "Morangos, creme branco e chocolate picado por cima.",
-    P: 45, G: 75,
+    P: 45, M: 58, G: 75,
     foto: "imagens/morango.webp",
     cores: { creme: "#fff3d0", meio: "#f6d3c0", fruta: "#c8281c", topo: "#562400", enfeite: "#f0604c" },
   },
   {
+    id: "duo", nome: "Bombom de morango e uva",
+    descricao: "Metade morango, metade uva verde, com creme e chocolate.",
+    P: 50, M: 65, G: 85,
+    foto: "imagens/duo.webp",
+    cores: { creme: "#ffe9b0", meio: "#f3e2b0", fruta: "#c8281c", topo: "#562400", enfeite: "#b9c94a" },
+  },
+  {
     id: "ninho", nome: "Ninho com creme de avelã",
     descricao: "Creme de Ninho em camadas com creme de avelã.",
-    P: 50, G: 85,
+    P: 50, M: 65, G: 85,
     foto: "imagens/ninho.webp",
     cores: { creme: "#ffe9b0", meio: "#7a3d17", fruta: "#562400", topo: "#fffbe9", enfeite: "#7a3d17" },
   },
   {
     id: "limao", nome: "Limão siciliano com frutas vermelhas",
     descricao: "Creme de limão siciliano, chantilly e frutas vermelhas.",
-    P: 50, G: 85,
+    P: 50, M: 65, G: 85,
     foto: "imagens/limao.webp",
     cores: { creme: "#ffef9f", meio: "#6d1430", fruta: "#3f0d22", topo: "#fffbe9", enfeite: "#e2455a" },
   },
   {
-    id: "brigadeiro", nome: "Brigadeiro",
-    descricao: "Brigadeiro cremoso por dentro e brigadeiros enrolados por cima.",
-    P: 42, G: 70,
-    foto: "imagens/brigadeiro.webp",
-    cores: { creme: "#8a4a22", meio: "#562400", fruta: "#2f1200", topo: "#6b3110", enfeite: "#2f1200" },
+    id: "abacaxi", nome: "Abacaxi",
+    descricao: "Abacaxi em calda, creme branco, creme amarelo e chantilly.",
+    P: 42, M: 54, G: 70,
+    foto: "imagens/abacaxi.webp",
+    cores: { creme: "#fffbe9", meio: "#ffe9b0", fruta: "#e0a11c", topo: "#fffbe9", enfeite: "#f2b632" },
   },
 ];
 
