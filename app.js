@@ -1,0 +1,306 @@
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reais = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const linkZap = texto => `https://wa.me/${LOJA.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
+
+// "atual" é a sobremesa que está sendo montada; "guardados" são as já adicionadas.
+const novo = sabor => ({ sabor, tamanho: null, travessa: "classica", qtd: 1 });
+let atual = novo("morango"); // sabor que já começa aberto
+const guardados = [];
+
+const saborDe = i => SABORES.find(s => s.id === i.sabor);
+const travessaDe = i => TRAVESSAS.find(t => t.id === i.travessa);
+const precoDe = i => (saborDe(i)[i.tamanho] + travessaDe(i).adicional) * i.qtd;
+const itens = () => atual.tamanho ? [...guardados, atual] : guardados;
+
+const foto = (src, [x, y, l, a], tam = [900, 1600]) =>
+  `<svg viewBox="${x} ${y} ${l} ${a}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${src}" width="${tam[0]}" height="${tam[1]}"/></svg>`;
+
+/* ---------- Desenho das travessas, pintado com o sabor escolhido ---------- */
+const pe = y => `<path d="M94 ${y}V150M106 ${y}V150"/><ellipse cx="100" cy="156" rx="36" ry="7"/>`;
+const puxador = y => `<path d="M100 ${y}v-8M90 ${y - 10}h20" stroke-width="5"/>`;
+const letreiro = y => `<text x="100" y="${y}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="25" fill="#8f0500" stroke="#fffbe9" stroke-width="4" paint-order="stroke">Boas Festas</text>`;
+// dentro: área da sobremesa; y0/y1: topo e fundo dela; x0/x1: largura do topo
+const DESENHOS = {
+  classica: { dentro: "M26 78H174L160 134Q100 146 40 134Z", y0: 78, y1: 142, x0: 32, x1: 168,
+    traco: `<path d="M26 78 40 134Q100 146 160 134L174 78M55 84l6 52M85 84l3 55M115 84l-3 55M145 84l-6 52"/><path d="M16 78H184" stroke-width="5"/>` },
+  redonda: { dentro: "M30 62H170V128Q100 148 30 128Z", y0: 78, y1: 140, x0: 36, x1: 164,
+    traco: `<path d="M30 60V128Q100 148 170 128V60"/><path d="M24 48Q100 36 176 48V60Q100 70 24 60Z"/>${letreiro(118)}` },
+  quadrada: { dentro: "M24 62H148V144H24Z", y0: 78, y1: 144, x0: 28, x1: 144,
+    traco: `<path d="M24 62V144H148V62M148 144 180 124V46"/><path d="M18 50H154V62H18ZM18 50 50 34H186L154 50M186 34V45L154 62"/><g transform="translate(-14 0)">${letreiro(120)}</g>` },
+  bomboniere: { dentro: "M36 72H164V140Q100 156 36 140Z", y0: 84, y1: 150, x0: 42, x1: 158,
+    traco: `<path d="M36 72V140Q100 156 164 140V72M28 70H172M46 69Q100 8 154 69"/>${puxador(37)}` },
+  taca: { dentro: "M36 34H164Q166 106 100 110Q34 106 36 34Z", y0: 48, y1: 110, x0: 44, x1: 156,
+    traco: `<path d="M36 34Q34 106 100 110Q166 106 164 34M30 33H170M95 111V150M105 111V150"/><ellipse cx="100" cy="130" rx="16" ry="5"/><ellipse cx="100" cy="156" rx="34" ry="7"/>` },
+  alta: { dentro: "M44 60H156V118Q100 130 44 118Z", y0: 71, y1: 125, x0: 50, x1: 150,
+    traco: `<path d="M44 60V118Q100 130 156 118V60M36 58H164M56 57Q100 6 144 57"/>${puxador(30)}${pe(125)}` },
+  conica: { dentro: "M36 60H164V114Q100 126 36 114Z", y0: 71, y1: 121, x0: 42, x1: 158,
+    traco: `<path d="M36 60V114Q100 126 164 114V60M28 58H172L160 44 106 30H94L40 44Z"/>${puxador(29)}${pe(121)}` },
+  larga: { dentro: "M22 66H178V114Q100 130 22 114Z", y0: 77, y1: 123, x0: 28, x1: 172,
+    traco: `<path d="M22 66V114Q100 130 178 114V66M14 64H186Q182 44 150 42H50Q18 44 14 64Z"/>${puxador(41)}${pe(123)}` },
+};
+let contador = 0;
+function desenho(travessa, sabor) {
+  const d = DESENHOS[travessa], c = sabor.cores, id = "v" + ++contador, h = d.y1 - d.y0;
+  const onda = (f, cor) =>
+    `<path fill="${cor}" d="M0 ${d.y0 + h * f}q12.5-7 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0V180H0Z"/>`;
+  const bolas = (n, y, r, cor, a, b) => Array.from({ length: n }, (_, i) =>
+    `<circle cx="${a + (b - a) * (i + .5) / n}" cy="${y}" r="${r}" fill="${cor}"/>`).join("");
+  return `<svg viewBox="0 4 200 164" aria-hidden="true">
+    <clipPath id="${id}"><path d="${d.dentro}"/></clipPath>
+    ${bolas(8, d.y0 - 2, 6.5, c.enfeite, d.x0, d.x1)}
+    <g clip-path="url(#${id})"><rect y="${d.y0}" width="200" height="180" fill="${c.topo}"/>
+      ${onda(.2, c.creme)}${onda(.46, c.meio)}${bolas(11, d.y0 + h * .6, 6, c.fruta, d.x0 - 4, d.x1 + 4)}${onda(.74, c.creme)}</g>
+    <g fill="none" stroke="#ffecc5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d.traco}</g></svg>`;
+}
+
+/* ---------- Montagem da página ---------- */
+$(".lista-sabores").innerHTML = SABORES.map(s => `
+  <article class="sabor" data-sabor="${s.id}">
+    <span class="linha"></span>
+    <button class="cabeca" type="button">
+      <span class="janela"><img src="${s.foto}" alt="" draggable="false"></span>
+      <span class="nome">${s.nome}</span>
+    </button>
+    <div class="detalhe">
+      <p>${s.descricao}${s.ilustrativa ? `<small>Imagem ilustrativa</small>` : ""}</p>
+      <div class="tamanhos" role="group" aria-label="Tamanho">${Object.entries(TAMANHOS).map(([t, v]) => `
+        <button type="button" data-tamanho="${t}"><b>${v.nome}${v.serve ? `<i>${v.serve}</i>` : ""}</b><span>${reais(s[t])}</span></button>`).join("")}
+      </div>
+      <button class="botao proximo" type="button" aria-live="polite"></button>
+    </div>
+  </article>`).join("");
+
+$(".pontinhos").innerHTML = SABORES.map(s => `<button type="button" aria-label="Ver ${s.nome}"></button>`).join("");
+
+$(".lista-travessas").innerHTML = TRAVESSAS.map(t => `
+  <div class="travessa" data-travessa="${t.id}">
+    <button type="button" role="radio">
+      <span class="selo"><span></span></span>
+      <span class="nome">${t.nome}</span>
+      <span class="valor">${t.adicional ? "+ " + reais(t.adicional) : "Já incluída"}</span>
+    </button>
+    ${t.adicional ? `<button class="tirar" type="button" aria-label="Tirar: ${t.nome}">✕ Tirar esta travessa</button>` : ""}
+    ${t.foto ? `<button class="ver-foto" type="button" aria-label="Ver foto: ${t.nome}">Ver foto</button>` : ""}
+  </div>`).join("");
+
+// "vista" é o card que está no meio. Passear pelos cards não muda um tamanho já escolhido.
+let vista = SABORES.indexOf(saborDe(atual));
+function atualizarSabor() {
+  const n = SABORES.length, meio = Math.floor(n / 2);
+  $$(".sabor").forEach((el, i) => {
+    const aberto = i === vista, escolhido = el.dataset.sabor === atual.sabor;
+    // Distância até o meio, em círculo: quem sai pela esquerda volta pela direita.
+    const d = (i - vista + n + meio) % n - meio, antes = +el.style.getPropertyValue("--d");
+    el.classList.toggle("salto", Math.abs(d - antes) > meio);
+    el.style.setProperty("--d", d);
+    el.style.setProperty("--longe", Math.abs(d));
+    el.classList.toggle("aberto", aberto);
+    $(".cabeca", el).setAttribute("aria-current", aberto);
+    $(".detalhe", el).inert = !aberto;
+    $$("[data-tamanho]", el).forEach(b => b.setAttribute("aria-pressed", escolhido && b.dataset.tamanho === atual.tamanho));
+    $(".proximo", el).textContent = "Quero este sabor";
+  });
+  $$(".pontinhos button").forEach((b, i) => b.setAttribute("aria-current", i === vista));
+}
+function pintarTravessas() {
+  $$(".travessa").forEach(el => $(".selo>span", el).innerHTML = desenho(el.dataset.travessa, saborDe(atual)));
+}
+
+function atualizarPedido() {
+  $$(".travessa").forEach(el => $("button", el).setAttribute("aria-checked", el.dataset.travessa === atual.travessa));
+  const lista = itens(), total = lista.reduce((s, i) => s + precoDe(i), 0), n = lista.reduce((s, i) => s + i.qtd, 0);
+
+  $("#itens").innerHTML = lista.length ? lista.map((i, k) => `
+    <div class="item">
+      <h3>${saborDe(i).nome}</h3><span class="preco">${reais(precoDe(i))}</span>
+      <p>Tamanho: ${TAMANHOS[i.tamanho].nome} (${i.tamanho})<br>Travessa: ${travessaDe(i).nome}</p>
+      <div class="qtd">
+        <button type="button" data-k="${k}" data-d="-1" aria-label="${i.qtd > 1 ? "Diminuir" : "Remover"} ${saborDe(i).nome}">${i.qtd > 1 ? "−" : "Remover"}</button>
+        <b>${i.qtd}</b>
+        <button type="button" data-k="${k}" data-d="1" aria-label="Aumentar ${saborDe(i).nome}">+</button>
+      </div>
+    </div>`).join("") : `<p class="vazio">Seu pedido ainda está vazio. Escolha um sabor e um tamanho para começar.<br><a href="#sabores">Ver os sabores</a></p>`;
+
+  $(".mais-uma").hidden = !atual.tamanho;
+  const mostra = lista.at(-1) || atual;
+  $(".selo-pedido>div").innerHTML = desenho(mostra.travessa, saborDe(mostra));
+  $(".total strong").textContent = reais(total);
+
+  const enviar = $(".enviar"), nome = $("#nome").value.trim();
+  enviar.classList.toggle("parado", !n);
+  if (n) {
+    enviar.target = "_blank";
+    enviar.href = linkZap([
+      "Olá! Quero fazer um pedido:", "",
+      ...lista.flatMap(i => [`*${i.qtd}x ${saborDe(i).nome}*`, `Tamanho: ${TAMANHOS[i.tamanho].nome} (${i.tamanho})`,
+        `Travessa: ${travessaDe(i).nome}`, `Valor: ${reais(precoDe(i))}`, ""]),
+      `*Total: ${reais(total)}*`, ...(nome ? [`Nome: ${nome}`] : []), "", "Quero combinar a data e a entrega.",
+    ].join("\n"));
+  } else {
+    enviar.removeAttribute("target");
+    enviar.href = "#sabores";
+  }
+  $(".nota").textContent = n ? "O WhatsApp abre com o pedido já escrito. É só tocar em enviar." : "Escolha um sabor e um tamanho antes de enviar.";
+
+  $(".barra span").textContent = n === 1 ? "1 sobremesa" : `${n} sobremesas`;
+  $(".barra strong").textContent = reais(total);
+  mostrarBarra();
+}
+
+let pedidoVisivel = false;
+function mostrarBarra() {
+  const temItens = itens().length > 0;
+  $(".barra").hidden = !temItens || pedidoVisivel;
+  document.body.classList.toggle("com-barra", temItens);
+}
+new IntersectionObserver(([e]) => { pedidoVisivel = e.isIntersecting; mostrarBarra(); },
+  { rootMargin: "0px 0px -25% 0px" }).observe($("#pedido"));
+
+const tudo = () => { atualizarSabor(); pintarTravessas(); atualizarPedido(); };
+const irPara = id => $(id).scrollIntoView();
+
+/* ---------- Cliques ---------- */
+let pintura;
+function verSabor(i) {
+  vista = (i + SABORES.length) % SABORES.length;
+  if (!atual.tamanho) atual.sabor = SABORES[vista].id;
+  atualizarSabor();
+  // Os desenhos das travessas só mudam de cor depois que o card parou: deixa o movimento leve.
+  clearTimeout(pintura);
+  pintura = setTimeout(() => { pintarTravessas(); atualizarPedido(); }, 650);
+}
+
+// Os cards só andam quando a pessoa rola, arrasta ou toca.
+const lista = $(".lista-sabores");
+$$(".seta").forEach(b => b.addEventListener("click", () => { verSabor(vista + (b.matches(".vai") ? 1 : -1)); }));
+$$(".pontinhos button").forEach((b, i) => b.addEventListener("click", () => { verSabor(i); }));
+
+// Arrastar com o dedo ou com o mouse
+let inicio = null, arrastou = false;
+lista.addEventListener("pointerdown", e => { if (e.button === 0) inicio = e.clientX; arrastou = false; });
+addEventListener("pointermove", e => {
+  if (inicio === null) return;
+  const dx = e.clientX - inicio;
+  if (!arrastou && Math.abs(dx) > 8) { arrastou = true; lista.classList.add("arrastando"); }
+  if (arrastou) lista.style.setProperty("--arraste", dx + "px");
+});
+const soltar = e => {
+  if (inicio === null) return;
+  const dx = e.clientX - inicio;
+  inicio = null;
+  setTimeout(() => arrastou = false, 60); // o clique que vem logo depois do arraste não conta
+  lista.classList.remove("arrastando");
+  lista.style.removeProperty("--arraste");
+  if (arrastou && e.type === "pointerup" && Math.abs(dx) > 45) verSabor(vista + (dx < 0 ? 1 : -1));
+};
+addEventListener("pointerup", soltar);
+addEventListener("pointercancel", soltar);
+
+// Rolagem para o lado no touchpad (ou Shift + rodinha do mouse): um card por gesto
+let somaRolagem = 0, ultimaRolagem = 0, travada = false;
+lista.addEventListener("wheel", e => {
+  const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+  if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+  e.preventDefault();
+  if (e.timeStamp - ultimaRolagem > 160) { somaRolagem = 0; travada = false; }
+  ultimaRolagem = e.timeStamp;
+  somaRolagem += dx;
+  if (!travada && Math.abs(somaRolagem) > 40) { travada = true; verSabor(vista + Math.sign(somaRolagem)); }
+}, { passive: false });
+
+lista.addEventListener("click", e => {
+  const card = e.target.closest(".sabor"), tam = e.target.closest("[data-tamanho]");
+  if (!card || arrastou) return;
+  if (tam) {
+    atual.sabor = card.dataset.sabor;
+    atual.tamanho = tam.dataset.tamanho;
+    tudo();
+  } else if (e.target.closest(".proximo")) {
+    if (atual.tamanho && atual.sabor === card.dataset.sabor) irPara("#travessas");
+    else $(".proximo", card).textContent = "Escolha o tamanho acima";
+  } else if (!card.matches(".aberto")) {
+    verSabor($$(".sabor").indexOf(card));
+  }
+});
+
+$(".lista-travessas").addEventListener("click", e => {
+  const el = e.target.closest(".travessa");
+  if (!el) return;
+  const t = TRAVESSAS.find(t => t.id === el.dataset.travessa);
+  if (e.target.closest(".ver-foto")) {
+    $(".foto-img").innerHTML = foto(t.foto, t.recorte, t.foto_tam);
+    $(".foto .aviso-foto").hidden = !t.ilustrativa;
+    $(".foto p").textContent = `${t.nome}: +\u00a0${reais(t.adicional)}`;
+    $(".foto").showModal();
+  } else if (e.target.closest(".tirar")) {
+    atual.travessa = "classica";
+    atualizarPedido();
+    $("[role=radio]", el).focus({ preventScroll: true });
+  } else if (e.target.closest("[role=radio]")) {
+    // Tocar de novo na travessa escolhida tira a escolha e volta para a clássica.
+    atual.travessa = atual.travessa === t.id ? "classica" : t.id;
+    atualizarPedido();
+  }
+});
+$(".lista-travessas").addEventListener("keydown", e => {
+  const passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!passo || !e.target.matches("[role=radio]")) return;
+  e.preventDefault();
+  const r = $$(".lista-travessas [role=radio]"), alvo = r[(r.indexOf(e.target) + passo + r.length) % r.length];
+  alvo.focus();
+  alvo.click();
+});
+$(".foto").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+$("#itens").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]");
+  if (!b) return;
+  const k = +b.dataset.k, item = itens()[k];
+  item.qtd += +b.dataset.d;
+  if (item.qtd < 1) {
+    if (item === atual) atual = novo(atual.sabor);
+    else guardados.splice(k, 1);
+  }
+  tudo();
+  $(`[data-k="${k}"][data-d="${b.dataset.d}"]`)?.focus({ preventScroll: true });
+});
+$(".mais-uma").addEventListener("click", () => {
+  guardados.push(atual);
+  atual = novo(atual.sabor);
+  tudo();
+  irPara("#sabores");
+});
+$("#nome").addEventListener("input", atualizarPedido);
+$$("[data-conversa]").forEach(a => a.href = linkZap("Olá! Quero saber mais sobre as sobremesas na travessa."));
+
+/* ---------- Pontos da foto de abertura ---------- */
+const PARTES = [
+  ["Frutas por cima", "Morangos, amoras e cerejas sobre o chantilly."],
+  ["Creme de limão", "Creme de limão siciliano até a borda."],
+  ["Camadas", "Frutas vermelhas no meio do creme."],
+];
+function parte(i) {
+  $$(".ponto").forEach((p, k) => p.setAttribute("aria-pressed", k === i));
+  $(".ficha strong").textContent = PARTES[i][0];
+  $(".ficha p").textContent = PARTES[i][1];
+}
+$$(".ponto").forEach((p, i) => p.addEventListener("click", () => parte(i)));
+$("[data-abrir]").addEventListener("click", e => {
+  verSabor(SABORES.findIndex(s => s.id === e.currentTarget.dataset.abrir));
+});
+
+parte(0);
+tudo();
+
+/* ---------- Efeito ao rolar ---------- */
+const aoRolar = new IntersectionObserver(vistos => vistos.filter(v => v.isIntersecting).forEach(({ target: el }, i) => {
+  aoRolar.unobserve(el);
+  el.style.setProperty("--atraso", i * 0.09 + "s");
+  el.classList.replace("espera", "surge");
+  el.addEventListener("animationend", e => { if (e.target === el) el.classList.remove("surge"); });
+}), { rootMargin: "0px 0px -10% 0px" });
+$$("section:not(.abertura) > h2, .apoio, .catalogo, .travessa, .travessas > .botao, .postal").forEach(el => {
+  el.classList.add("espera");
+  aoRolar.observe(el);
+});
