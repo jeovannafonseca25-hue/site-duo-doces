@@ -67,14 +67,15 @@ const SABORES = [
 ];
 
 // "adicional" é o valor somado ao preço da sobremesa (0 = incluída).
+// "ml" é quanto cabe na travessa. Sem "ml" (a clássica), aparecem as quantidades dos tamanhos.
 // O botão "Consultar" abre o WhatsApp com uma mensagem sobre a travessa; a foto é enviada por você na conversa.
 const TRAVESSAS = [
   { id: "classica", nome: "Clássica", adicional: 0 },
-  { id: "redonda", nome: "Redonda Boas Festas", adicional: 18 },
-  { id: "quadrada", nome: "Quadrada Boas Festas", adicional: 22 },
-  { id: "bomboniere", nome: "Bombonière com tampa", adicional: 25 },
-  { id: "taca", nome: "Taça de pé", adicional: 28 },
-  { id: "alta", nome: "Compoteira alta", adicional: 35 },
-  { id: "conica", nome: "Compoteira de tampa facetada", adicional: 38 },
-  { id: "larga", nome: "Compoteira larga", adicional: 38 },
+  { id: "redonda", nome: "Redonda Boas Festas", ml: 2200, adicional: 36 },
+  { id: "quadrada", nome: "Quadrada Boas Festas", ml: 2000, adicional: 34 },
+  { id: "bomboniere", nome: "Bombonière com tampa", ml: 1100, adicional: 30 },
+  { id: "taca", nome: "Taça de pé", ml: 1250, adicional: 28 },
+  { id: "alta", nome: "Compoteira alta", ml: 1400, adicional: 32 },
+  { id: "conica", nome: "Compoteira de tampa facetada", ml: 2200, adicional: 40 },
+  { id: "larga", nome: "Compoteira larga", ml: 1400, adicional: 34 },
 ];

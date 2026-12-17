@@ -11,6 +11,7 @@ const guardados = [];
 const saborDe = i => SABORES.find(s => s.id === i.sabor);
 const travessaDe = i => TRAVESSAS.find(t => t.id === i.travessa);
 const tamanhoDe = i => `${TAMANHOS[i.tamanho].nome} (${i.tamanho}) - ${TAMANHOS[i.tamanho].ml} ml`;
+const nomeTravessa = i => { const t = travessaDe(i); return t.nome + (t.ml ? ` - ${t.ml} ml` : ""); };
 const precoDe = i => (saborDe(i)[i.tamanho] + travessaDe(i).adicional) * i.qtd;
 const itens = () => atual.tamanho ? [...guardados, atual] : guardados;
 
@@ -117,6 +118,7 @@ $(".lista-travessas").innerHTML = TRAVESSAS.map(t => `
     <button type="button" role="radio">
       <span class="selo"><span></span></span>
       <span class="nome">${t.nome}</span>
+      <span class="ml">${t.ml || Object.values(TAMANHOS).map(v => v.ml).join(", ").replace(/, (\d+)$/, " ou $1")} ml</span>
       <span class="valor">${t.adicional ? "+ " + reais(t.adicional) : "Já incluída"}</span>
     </button>
     ${t.adicional ? `<button class="tirar" type="button" aria-label="Tirar: ${t.nome}">✕ Tirar esta travessa</button>` : ""}
@@ -152,7 +154,7 @@ function atualizarPedido() {
   $("#itens").innerHTML = lista.length ? lista.map((i, k) => `
     <div class="item">
       <h3>${saborDe(i).nome}</h3><span class="preco">${reais(precoDe(i))}</span>
-      <p>Tamanho: ${tamanhoDe(i)}<br>Travessa: ${travessaDe(i).nome}</p>
+      <p>Tamanho: ${tamanhoDe(i)}<br>Travessa: ${nomeTravessa(i)}</p>
       <div class="qtd">
         <button type="button" data-k="${k}" data-d="-1" aria-label="${i.qtd > 1 ? "Diminuir" : "Remover"} ${saborDe(i).nome}">${i.qtd > 1 ? "−" : "Remover"}</button>
         <b>${i.qtd}</b>
@@ -175,7 +177,7 @@ function atualizarPedido() {
     enviar.href = linkZap([
       "Olá! Quero fazer um pedido:", "",
       ...lista.flatMap(i => [`*${i.qtd}x ${saborDe(i).nome}*`, `Tamanho: ${tamanhoDe(i)}`,
-        `Travessa: ${travessaDe(i).nome}`, `Valor: ${reais(precoDe(i))}`, ""]),
+        `Travessa: ${nomeTravessa(i)}`, `Valor: ${reais(precoDe(i))}`, ""]),
       `*Total: ${reais(total)}*`, ...(nome ? [`Nome: ${nome}`] : []), "", "Quero combinar a data e a entrega.",
     ].join("\n"));
   } else {
