@@ -13,6 +13,36 @@ const travessaDe = i => TRAVESSAS.find(t => t.id === i.travessa);
 const precoDe = i => (saborDe(i)[i.tamanho] + travessaDe(i).adicional) * i.qtd;
 const itens = () => atual.tamanho ? [...guardados, atual] : guardados;
 
+/* ---------- Pedido guardado no aparelho da cliente ---------- */
+// Fica só no navegador dela (sem o nome) e vale por 7 dias depois da última mudança. Preços são sempre os de dados.js.
+const CHAVE = "travessa-pedido", VALIDADE = 7 * 24 * 60 * 60 * 1000;
+let salvo = "[]|false";
+function guardarPedido() {
+  const lista = itens().map(({ sabor, tamanho, travessa, qtd }) => ({ sabor, tamanho, travessa, qtd }));
+  const agora = JSON.stringify(lista) + "|" + !!atual.tamanho;
+  if (agora === salvo) return; // só abrir o site não renova o prazo
+  salvo = agora;
+  // Alguns navegadores bloqueiam o armazenamento: aí o site segue funcionando, só não guarda.
+  try {
+    if (lista.length) localStorage.setItem(CHAVE, JSON.stringify({ quando: Date.now(), montando: !!atual.tamanho, lista }));
+    else localStorage.removeItem(CHAVE);
+  } catch {}
+}
+function recuperarPedido() {
+  try {
+    const p = JSON.parse(localStorage.getItem(CHAVE));
+    if (!p) return;
+    if (!(Date.now() - p.quando < VALIDADE)) { localStorage.removeItem(CHAVE); return; }
+    // Sabor ou tamanho que saiu do site é ignorado; travessa que saiu vira a clássica
+    const lista = p.lista.filter(i => saborDe(i) && Object.hasOwn(TAMANHOS, i.tamanho) && Number.isInteger(i.qtd) && i.qtd > 0)
+      .map(i => ({ sabor: i.sabor, tamanho: i.tamanho, travessa: travessaDe(i) ? i.travessa : "classica", qtd: i.qtd }));
+    if (p.montando && lista.length) atual = lista.pop();
+    guardados.push(...lista);
+    vista = SABORES.indexOf(saborDe(atual));
+    salvo = JSON.stringify(itens()) + "|" + !!atual.tamanho;
+  } catch {}
+}
+
 /* ---------- Desenho das travessas, pintado com o sabor escolhido ---------- */
 const pe = y => `<path d="M94 ${y}V150M106 ${y}V150"/><ellipse cx="100" cy="156" rx="36" ry="7"/>`;
 const puxador = y => `<path d="M100 ${y}v-8M90 ${y - 10}h20" stroke-width="5"/>`;
@@ -130,6 +160,9 @@ function atualizarPedido() {
     </div>`).join("") : `<p class="vazio">Seu pedido ainda está vazio. Escolha um sabor e um tamanho para começar.<br><a href="#sabores">Ver os sabores</a></p>`;
 
   $(".mais-uma").hidden = !atual.tamanho;
+  $(".guardado").hidden = !n;
+  naoLimpar();
+  guardarPedido();
   const mostra = lista.at(-1) || atual;
   pintura3d($(".selo-pedido>div"), mostra.travessa, saborDe(mostra));
   $(".total strong").textContent = reais(total);
@@ -289,9 +322,31 @@ $(".mais-uma").addEventListener("click", () => {
   tudo();
   irPara("#sabores");
 });
+// Limpar pede um segundo toque, para ninguém apagar o pedido sem querer
+let esperaLimpar;
+function naoLimpar() {
+  clearTimeout(esperaLimpar);
+  $(".limpar").classList.remove("certeza");
+  $(".limpar").textContent = "Limpar pedido";
+}
+$(".limpar").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (!b.matches(".certeza")) {
+    b.classList.add("certeza");
+    b.textContent = "Toque de novo para limpar";
+    esperaLimpar = setTimeout(naoLimpar, 5000);
+    return;
+  }
+  guardados.length = 0;
+  atual = novo(SABORES[vista].id);
+  $("#nome").value = "";
+  tudo();
+  $("#itens a").focus({ preventScroll: true });
+});
 $("#nome").addEventListener("input", atualizarPedido);
 $$("[data-conversa]").forEach(a => a.href = linkZap("Olá! Quero saber mais sobre as sobremesas na travessa."));
 
+recuperarPedido();
 tudo();
 
 /* ---------- Efeito ao rolar ---------- */

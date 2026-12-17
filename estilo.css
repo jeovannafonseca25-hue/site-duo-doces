@@ -458,3 +458,9 @@ h2{letter-spacing:.01em;line-height:1.2}
 .mais-uma:hover{background:#ffdf9f}
 /* Com o topo em duas colunas o nome acompanha a metade da tela */
 @media (min-width:821px),(max-height:480px) and (orientation:landscape){.nome-topo{font-size:clamp(16px,2.6vw,27px)}}
+
+/* ---------- Pedido guardado no aparelho ---------- */
+.guardado{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:18px;font-size:16px}
+.guardado[hidden]{display:none}
+.limpar{min-height:44px;padding:4px 0;border:0;background:none;color:var(--laco);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.limpar.certeza{padding-inline:14px;border-radius:8px;background:var(--laco);color:var(--marshmallow);text-decoration:none}
