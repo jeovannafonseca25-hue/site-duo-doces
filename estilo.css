@@ -421,3 +421,32 @@ h2{letter-spacing:.01em;line-height:1.2}
   background:linear-gradient(rgb(255 236 197/.13),#0000 12% 88%,rgb(0 0 0/.24)),linear-gradient(rgb(20 0 0/var(--luz)),rgb(20 0 0/var(--luz))),var(--laco)}
 .face.verde::before{background:linear-gradient(rgb(255 236 197/.13),#0000 12% 88%,rgb(0 0 0/.24)),linear-gradient(rgb(0 16 8/var(--luz)),rgb(0 16 8/var(--luz))),var(--pinheiro)}
 .face>*{position:relative;transform:translateZ(var(--alto))}
+
+/* ---------- Botões com profundidade: borda de luz em cima, base mais escura e sombra no chão ---------- */
+.botao,.consultar,.tirar,.mais-uma,.seta,.tamanhos button,.qtd button{--fundo:rgb(60 14 4/.3);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -3px 0 rgb(40 8 0/.16),0 2px 3px var(--fundo),0 7px 14px -3px var(--fundo);
+  transition:background-color .25s,color .25s,translate .2s,box-shadow .2s}
+/* Sobre o verde e o vermelho a sombra precisa ser mais forte para aparecer */
+.abertura .botao,.travessas :is(.botao,.consultar,.tirar),.aberto .tamanhos button,.aberto .detalhe .botao,footer .botao,.barra .botao{--fundo:rgb(0 0 0/.42)}
+.tamanhos button,.seta,.qtd button{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 -2px 0 rgb(40 8 0/.12),0 1px 2px var(--fundo),0 4px 8px -2px var(--fundo)}
+.pontinhos button::before{box-shadow:0 1px 2px rgb(60 14 4/.35)}
+@media (hover:hover){
+  .botao:hover,.consultar:hover,.tirar:hover,.mais-uma:hover,.seta:not(:disabled):hover,.tamanhos button:hover,.qtd button:hover{translate:0 -2px;
+    box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -3px 0 rgb(40 8 0/.16),0 3px 4px var(--fundo),0 12px 18px -4px var(--fundo)}
+}
+/* Ao apertar, o botão afunda */
+:is(.botao,.consultar,.tirar,.mais-uma,.seta:not(:disabled),.tamanhos button,.qtd button):active{translate:0 2px;box-shadow:inset 0 2px 4px rgb(40 8 0/.28),0 1px 2px var(--fundo)}
+.seta:disabled{box-shadow:none}
+@media (prefers-reduced-motion:reduce){:is(.botao,.consultar,.tirar,.mais-uma,.seta,.tamanhos button,.qtd button):is(:hover,:active){translate:none}}
+/* Os que eram só contorno ganham um fundo, para a sombra ter de onde cair */
+.tamanhos button{background:#fff3d8}
+.aberto .tamanhos button{background:#a5170d}
+.tamanhos button:hover{background:#fffaf0}
+.aberto .tamanhos button:hover{background:#b3241a}
+.tamanhos [aria-pressed=true],.tamanhos [aria-pressed=true]:hover,.aberto .tamanhos [aria-pressed=true],.aberto .tamanhos [aria-pressed=true]:hover{background:var(--marshmallow)}
+.qtd button{background:#fff}
+.qtd button:hover{background:var(--pinheiro)}
+.tirar{background:#0c5737}
+.tirar:hover{background:var(--marshmallow)}
+.mais-uma{padding:8px 20px;border-radius:8px;background:var(--biscoito);text-decoration:none}
+.mais-uma:hover{background:#ffdf9f}
