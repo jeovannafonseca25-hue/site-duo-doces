@@ -1,7 +1,7 @@
 :root{
   --marshmallow:#fffbe9; --laco:#8f0500; --pinheiro:#044529; --biscoito:#ffecc5; --cacau:#562400;
   --titulo:"Berkshire Swash",Georgia,serif;
-  --cursiva:"Playball","Brush Script MT",cursive;
+  --cursiva:"Great Vibes","Brush Script MT",cursive;
   --texto:"Jost","Segoe UI",sans-serif;
   --lado:clamp(20px,5vw,72px);
 }
@@ -383,9 +383,26 @@ section{padding-top:clamp(22px,4svh,60px)}
 .aberto .detalhe .botao{background:var(--pinheiro);color:var(--marshmallow)}
 .aberto .detalhe .botao:hover{background:#06583a}
 
-/* Letras natalinas: Berkshire Swash nos títulos, Playball na cursiva */
+/* Letras natalinas: Berkshire Swash nos títulos */
 h1,h2,.marca,.nome,.item h3,.ficha strong,.foto p,.detalhe .botao{font-synthesis:none;font-weight:400}
-h1 span{font-size:1.72em;line-height:1;padding:.04em 0 .12em}
-.marca span{font-size:1.3em}
-.selo-arte .selo-titulo{font-size:14.5cqi}
 .total strong{font-family:Jost,sans-serif;font-weight:600}
+
+/* Besley nos nomes dos sabores e das travessas; Antonio (a Anton fina) nos títulos das etapas e nas frases logo abaixo */
+.cabeca .nome,.travessa .nome,.foto p,.item h3{font-family:Besley,Georgia,serif;font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em}
+.cabeca .nome{min-height:2.4em}
+h2,.apoio,.dica{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:400}
+h2{font-weight:300}
+h2{letter-spacing:.01em;line-height:1.2}
+.apoio,.dica{letter-spacing:.035em}
+
+/* Degradê de neve nos nomes: pontinhos à esquerda que somem até a letra ficar cheia */
+.cabeca .nome,.travessa .nome,.item h3{padding-block:.1em .14em;--neve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='30'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ddd'/%3E%3Cstop offset='.65' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='300' height='30'%3E%3Cpath fill='url(%23g)' d='M0 0H300V30H0z'/%3E%3Cg stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='.9' d='M89.3 12.9h0M17.6 8.2h0M16.5 11.0h0M121.7 8.5h0M70.0 27.2h0M119.0 21.2h0M105.2 9.9h0M0.5 18.5h0M146.8 20.6h0M35.5 14.7h0M191.1 27.7h0M56.4 29.1h0M79.9 6.7h0M15.7 23.1h0M149.5 1.0h0M11.1 26.5h0M119.5 7.0h0M126.8 6.0h0M40.6 14.9h0M197.9 12.9h0M204.3 28.8h0M25.5 0.3h0M57.6 4.0h0M81.8 19.4h0M94.3 0.1h0M107.3 2.4h0M169.0 26.2h0M130.2 11.9h0M35.1 18.8h0M177.5 22.5h0M75.3 6.7h0M15.8 20.7h0M197.9 24.1h0M215.9 4.6h0M13.3 2.8h0M51.4 2.0h0M129.3 16.3h0M36.6 2.0h0M37.6 1.6h0M97.3 25.9h0M58.7 0.7h0M48.4 6.3h0M46.4 1.6h0M27.4 19.0h0M29.9 25.2h0M11.2 3.1h0M55.7 24.4h0M285.3 9.2h0M170.2 13.2h0M134.0 13.0h0M234.3 25.2h0M87.0 2.2h0M42.3 22.8h0M21.8 5.4h0M2.9 3.4h0M26.4 8.6h0M202.7 18.9h0M48.1 26.7h0M228.0 16.8h0M274.6 27.5h0M109.0 21.0h0M23.8 9.1h0M116.8 0.4h0M240.4 24.6h0M121.2 1.3h0M9.7 4.6h0M108.3 16.1h0M0.6 15.4h0M46.5 14.9h0M30.3 0.7h0M20.2 10.8h0M151.1 21.8h0M4.3 1.2h0M123.4 25.5h0M73.3 18.1h0M105.1 15.5h0M15.4 8.1h0M37.8 17.5h0M33.9 15.0h0M210.5 22.2h0M14.7 14.3h0M29.4 16.1h0M47.4 22.2h0M55.1 17.0h0M56.9 22.0h0M75.4 25.7h0M137.1 15.0h0M9.3 14.8h0M151.6 9.6h0M149.5 22.6h0M43.4 27.2h0M1.0 13.0h0M216.4 15.0h0M114.9 6.4h0M170.8 29.4h0M58.3 17.6h0M226.9 24.6h0M178.3 19.1h0M79.9 9.7h0M153.2 24.4h0M191.6 25.3h0M28.3 26.8h0M65.6 3.8h0M148.7 1.7h0M212.2 6.9h0M57.4 13.5h0M176.7 26.5h0M199.9 21.7h0M190.0 24.6h0M89.2 23.8h0M2.9 29.4h0M55.7 29.0h0M66.5 0.5h0M27.9 3.5h0M63.1 6.1h0M210.3 16.7h0M23.9 8.7h0M79.1 10.4h0M206.6 13.3h0M282.9 10.9h0M149.5 24.3h0M53.7 9.5h0M112.9 26.1h0M24.3 6.4h0M268.0 3.8h0M39.4 14.4h0M278.9 15.4h0M10.9 25.9h0M186.7 25.5h0M121.6 13.9h0M42.8 12.3h0M245.4 27.3h0M253.8 26.8h0M114.7 16.5h0M22.8 9.9h0M29.0 28.2h0M21.3 9.4h0M72.8 22.6h0M83.0 9.5h0M243.5 12.9h0M136.3 15.9h0M130.4 18.4h0M204.8 23.1h0M113.5 27.3h0M89.5 19.7h0M126.2 15.5h0M110.0 15.2h0M230.0 2.3h0M15.1 5.8h0M114.6 16.6h0M215.0 13.7h0M222.9 1.6h0M46.6 4.3h0M22.4 14.7h0M45.8 0.6h0M73.4 9.0h0M118.2 18.6h0M88.5 2.6h0M8.9 27.4h0M26.9 0.6h0M49.4 24.7h0M30.8 11.2h0M94.0 5.3h0M241.0 14.3h0M56.0 14.5h0M1.0 8.3h0M207.7 8.0h0M13.8 10.3h0M85.9 25.6h0M157.1 21.2h0M129.4 7.4h0M78.1 21.0h0M32.1 11.1h0M24.5 23.1h0M66.6 17.7h0M86.9 6.9h0M52.9 24.1h0M297.9 18.6h0M10.5 13.6h0M93.8 14.8h0M46.6 16.3h0M55.1 25.8h0M94.2 29.7h0M120.9 14.8h0M32.2 4.5h0M1.8 27.4h0M167.1 25.1h0M231.6 17.2h0M1.2 1.1h0M86.8 13.2h0M76.0 23.4h0M38.1 15.2h0M123.7 0.3h0M93.7 17.2h0M108.7 13.6h0M219.8 27.0h0M23.2 11.3h0M92.3 13.0h0M210.9 21.4h0M52.6 18.6h0M208.1 12.6h0M148.2 27.6h0M123.5 6.1h0M32.3 20.6h0M45.5 14.3h0M7.5 1.1h0M238.0 29.4h0M202.5 2.5h0M171.9 18.1h0M87.7 29.0h0M153.2 16.5h0M93.0 6.0h0M2.0 16.2h0M267.7 28.6h0M19.3 8.4h0M129.1 19.3h0M86.1 22.5h0M60.9 27.7h0M12.9 18.4h0M202.6 16.0h0M138.2 17.4h0M116.5 25.2h0M18.4 19.5h0M120.0 8.4h0M55.3 26.9h0M69.0 5.3h0M8.9 7.8h0M18.4 18.1h0M37.2 14.3h0M106.0 3.4h0M32.4 20.8h0M119.1 13.4h0M67.2 10.9h0M23.1 14.4h0M97.9 16.5h0M85.5 13.0h0M144.7 2.9h0M15.4 6.8h0M50.8 9.4h0M57.3 25.6h0M19.2 27.5h0M30.4 1.8h0M161.6 0.8h0M229.2 23.1h0M260.9 14.1h0M11.3 9.2h0M4.2 16.9h0M181.5 2.8h0M162.9 15.8h0M21.6 29.2h0M111.1 18.0h0M88.1 0.0h0M96.4 2.1h0M76.4 23.8h0M265.3 0.4h0M117.0 10.0h0M27.7 17.1h0M43.1 2.1h0M152.7 16.3h0M217.9 6.3h0M262.2 0.7h0M3.3 10.1h0M16.4 26.4h0M55.3 29.4h0M18.8 5.5h0M86.1 12.3h0M112.5 6.8h0M157.7 13.8h0M5.7 12.2h0M155.2 27.8h0M144.0 11.5h0M165.3 11.8h0M175.8 16.4h0M82.4 26.3h0M245.9 24.8h0M54.3 10.7h0M35.2 2.0h0M232.6 3.0h0M166.7 10.4h0M6.7 8.7h0M197.0 3.3h0M104.5 5.8h0'/%3E%3Cpath stroke-width='1.3' d='M0.0 27.6h0M100.6 25.1h0M23.3 12.2h0M43.3 13.7h0M82.6 0.3h0M7.8 9.0h0M11.1 4.1h0M119.1 12.5h0M63.0 18.1h0M0.4 4.0h0M207.9 26.9h0M220.1 17.9h0M8.9 14.1h0M96.9 14.4h0M61.6 19.3h0M95.4 13.8h0M238.7 24.9h0M116.8 10.4h0M36.5 6.1h0M8.5 25.2h0M198.2 3.1h0M20.1 19.1h0M202.7 14.0h0M26.8 1.8h0M66.5 10.8h0M204.2 25.9h0M207.6 18.4h0M171.5 19.0h0M92.6 11.7h0M65.9 18.7h0M173.7 28.2h0M49.6 11.0h0M46.0 15.5h0M115.7 13.4h0M8.9 2.5h0M173.2 20.3h0M60.9 0.3h0M61.9 19.1h0M34.2 5.1h0M194.7 7.9h0M53.1 26.5h0M120.4 5.5h0M63.4 28.7h0M123.1 29.6h0M20.0 13.7h0M61.7 1.7h0M123.7 14.8h0M38.3 7.1h0M252.2 20.0h0M167.3 17.8h0M30.2 23.9h0M117.9 5.9h0M40.1 9.7h0M121.3 5.1h0M124.6 3.5h0M178.2 24.4h0M134.0 4.8h0M128.2 5.8h0M90.7 8.2h0M230.8 1.0h0M142.5 25.6h0M88.9 10.3h0M49.1 14.4h0M22.6 18.3h0M248.7 18.8h0M74.0 21.5h0M157.1 15.5h0M248.1 10.7h0M105.6 18.0h0M119.3 28.8h0M67.2 16.6h0M22.2 18.3h0M19.1 3.3h0M1.4 24.6h0M140.8 23.3h0M201.8 27.4h0M57.4 25.1h0M106.0 10.8h0M22.6 6.5h0M32.8 4.7h0M196.1 6.4h0M244.5 2.9h0M203.5 12.5h0M60.6 22.7h0M123.3 8.7h0M129.5 18.1h0M116.3 6.1h0M44.2 18.6h0M43.0 21.9h0M226.5 9.3h0M123.2 27.4h0M32.8 6.0h0M206.7 13.7h0M169.5 19.9h0M101.7 29.9h0M61.3 12.0h0M107.5 25.9h0M47.9 17.5h0M27.6 5.4h0M152.5 13.3h0M94.7 1.1h0M136.3 29.2h0M122.5 5.2h0M170.3 25.4h0M17.1 21.7h0M119.9 22.8h0M99.1 12.3h0M223.5 17.2h0M35.2 18.5h0M207.1 24.2h0M16.2 16.2h0M128.6 28.1h0M193.9 1.4h0M2.1 28.1h0M19.8 24.8h0M21.8 3.2h0M86.4 28.1h0M159.0 23.0h0M5.6 24.2h0M91.1 11.3h0M147.1 7.5h0M189.0 19.5h0M173.7 1.7h0M69.7 14.9h0M8.7 4.4h0M63.6 0.6h0M86.5 21.8h0M122.6 3.2h0M0.1 19.8h0M13.4 18.5h0M159.2 25.2h0M83.1 27.5h0M53.6 5.7h0M58.0 0.2h0M9.7 4.6h0M201.2 24.3h0M39.9 8.8h0M100.2 29.6h0M106.9 1.1h0M91.8 9.1h0M29.6 23.6h0M187.5 13.0h0'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cpath mask='url(%23m)' d='M0 0H300V30H0z'/%3E%3C/svg%3E") 0 0/300px 30px repeat-y,linear-gradient(90deg,#0000 300px,#000 0);-webkit-mask:var(--neve);mask:var(--neve)}
+.travessa .nome{font-size:19px;overflow-wrap:break-word}
+@media(max-width:559px){.travessa .nome{font-size:17px}}
+
+/* Textos de apoio bem finos, para não brigar com os títulos e nomes */
+.abertura-texto>p,.detalhe p,.travessa .valor{font-weight:300}
+.apoio,.dica{font-weight:200}
+.acoes .botao{font-weight:400}
+.abertura-texto>p{color:#fff;opacity:1;text-shadow:0 0 .6px #fff,0 1px 5px #00291a}
+.aberto .detalhe p,.travessa .valor,.apoio{color:#fff;opacity:1;text-shadow:0 0 .6px #fff}

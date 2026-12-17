@@ -19,7 +19,7 @@ const foto = (src, [x, y, l, a], tam = [900, 1600]) =>
 /* ---------- Desenho das travessas, pintado com o sabor escolhido ---------- */
 const pe = y => `<path d="M94 ${y}V150M106 ${y}V150"/><ellipse cx="100" cy="156" rx="36" ry="7"/>`;
 const puxador = y => `<path d="M100 ${y}v-8M90 ${y - 10}h20" stroke-width="5"/>`;
-const letreiro = y => `<text x="100" y="${y}" text-anchor="middle" font-family="Playball, cursive" font-size="21" fill="#8f0500" stroke="#fffbe9" stroke-width="4" paint-order="stroke">Boas Festas</text>`;
+const letreiro = y => `<text x="100" y="${y}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="25" fill="#8f0500" stroke="#fffbe9" stroke-width="4" paint-order="stroke">Boas Festas</text>`;
 // dentro: área da sobremesa; y0/y1: topo e fundo dela; x0/x1: largura do topo
 const DESENHOS = {
   classica: { dentro: "M26 78H174L160 134Q100 146 40 134Z", y0: 78, y1: 142, x0: 32, x1: 168,
