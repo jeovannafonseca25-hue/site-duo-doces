@@ -182,7 +182,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 @media(max-width:620px){
   nav a:not(:last-child){display:none}
   nav a{padding-right:0}
-  .topo .marca{font-size:17px}
+  .topo .marca{font-size:20px}
   .acoes .botao,.travessas>.botao{width:100%}
   .selo{padding:13px;--r:5px}
   .selo>span{padding:8px 5px 32px}
@@ -216,7 +216,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 [aria-checked=true]~.tirar{display:block}
 @media(max-width:620px){
   .topo,.face{gap:8px}
-  .topo .marca{font-size:15px}
+  .topo .marca{font-size:19px}
   .carrinho{gap:6px;padding-left:0;font-size:18px}
   .carrinho svg{width:23px;height:23px}
 }
@@ -289,7 +289,7 @@ section{padding-top:clamp(22px,4svh,60px)}
 /* Celulares bem estreitos */
 @media(max-width:350px){
   .topo,.face{padding-inline:14px}
-  .topo .marca{font-size:13px}
+  .topo .marca{font-size:18px}
   .carrinho{font-size:16px}
   .acoes .botao{padding-inline:7px;font-size:13px}
   .acoes .claro{padding-inline:9px}

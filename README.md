@@ -1,6 +1,6 @@
-# Sobremesa na Travessa
+# Duo Doces
 
-Site de uma loja de sobremesas na travessa, com tema de Natal. A pessoa escolhe o sabor, o tamanho e a travessa, e o pedido abre pronto no WhatsApp.
+Site da Duo Doces, loja de sobremesas na travessa, com tema de Natal. A pessoa escolhe o sabor, o tamanho e a travessa, e o pedido abre pronto no WhatsApp.
 
 ## Como abrir
 
