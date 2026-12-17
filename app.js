@@ -13,9 +13,6 @@ const travessaDe = i => TRAVESSAS.find(t => t.id === i.travessa);
 const precoDe = i => (saborDe(i)[i.tamanho] + travessaDe(i).adicional) * i.qtd;
 const itens = () => atual.tamanho ? [...guardados, atual] : guardados;
 
-const foto = (src, [x, y, l, a], tam = [900, 1600]) =>
-  `<svg viewBox="${x} ${y} ${l} ${a}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${src}" width="${tam[0]}" height="${tam[1]}"/></svg>`;
-
 /* ---------- Desenho das travessas, pintado com o sabor escolhido ---------- */
 const pe = y => `<path d="M94 ${y}V150M106 ${y}V150"/><ellipse cx="100" cy="156" rx="36" ry="7"/>`;
 const puxador = y => `<path d="M100 ${y}v-8M90 ${y - 10}h20" stroke-width="5"/>`;
@@ -92,7 +89,7 @@ $(".lista-travessas").innerHTML = TRAVESSAS.map(t => `
       <span class="valor">${t.adicional ? "+ " + reais(t.adicional) : "Já incluída"}</span>
     </button>
     ${t.adicional ? `<button class="tirar" type="button" aria-label="Tirar: ${t.nome}">✕ Tirar esta travessa</button>` : ""}
-    ${t.foto ? `<button class="ver-foto" type="button" aria-label="Ver foto: ${t.nome}">Ver foto</button>` : ""}
+    ${t.adicional ? `<a class="consultar" href="${linkZap(`Olá! Quero consultar a travessa ${t.nome}. Pode me mandar a foto dela?`)}" target="_blank" rel="noopener" aria-label="Consultar no WhatsApp: ${t.nome}"><svg aria-hidden="true"><use href="#whats"/></svg>Consultar</a>` : ""}
   </div>`).join("");
 
 // "vista" é o card que está no meio. Passear pelos cards não muda um tamanho já escolhido.
@@ -243,12 +240,7 @@ $(".lista-travessas").addEventListener("click", e => {
   const el = e.target.closest(".travessa");
   if (!el) return;
   const t = TRAVESSAS.find(t => t.id === el.dataset.travessa);
-  if (e.target.closest(".ver-foto")) {
-    $(".foto-img").innerHTML = foto(t.foto, t.recorte, t.foto_tam);
-    $(".foto .aviso-foto").hidden = !t.ilustrativa;
-    $(".foto p").textContent = `${t.nome}: +\u00a0${reais(t.adicional)}`;
-    $(".foto").showModal();
-  } else if (e.target.closest(".tirar")) {
+  if (e.target.closest(".tirar")) {
     atual.travessa = "classica";
     atualizarPedido();
     $("[role=radio]", el).focus({ preventScroll: true });
@@ -266,7 +258,6 @@ $(".lista-travessas").addEventListener("keydown", e => {
   alvo.focus();
   alvo.click();
 });
-$(".foto").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 $("#itens").addEventListener("click", e => {
   const b = e.target.closest("[data-k]");
@@ -322,4 +313,52 @@ function flocos(x, y, n) {
       { transform: `translate(${dx * 1.15}px,${dy + 55}px) rotate(220deg) scale(.6)`, opacity: 0 },
     ], { duration: 1000 + Math.random() * 400, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => el.remove();
   }
+}
+
+/* ---------- Cabeçalho em 3D ---------- */
+// O cabeçalho é um bloco com duas faces: vermelha e verde. Ele inclina com a rolagem e vira quando muda a parte da página.
+if (!semMovimento) {
+  const topo = $(".topo"), faces = [document.createElement("div"), null];
+  faces[0].className = "face";
+  faces[0].append(...topo.childNodes);
+  faces[1] = faces[0].cloneNode(true);
+  faces[1].classList.add("verde");
+  topo.append(...faces);
+  topo.classList.add("bloco");
+  const partes = $$(".sabores,.travessas,.pedido");
+  let giro = 0, forca = 0, inclina = 0, alvo = 0, rolagem = scrollY, antes = 0, quadro = 0;
+
+  const mostrar = () => {
+    const lado = topo.offsetHeight / 2, parado = !quadro;
+    faces.forEach((face, i) => {
+      const volta = giro + inclina, perto = 2 * Math.round((volta - i) / 2) + i, a = (volta - perto) * 90, s = Math.abs(Math.sin(a * Math.PI / 180));
+      face.style.visibility = Math.abs(a) < 89.5 ? "" : "hidden";
+      face.style.transform = parado ? "" : `translateZ(${-lado}px) rotateX(${a}deg) translateZ(${lado}px)`;
+      face.style.setProperty("--luz", (s * .6).toFixed(3));
+      face.style.setProperty("--alto", parado ? "0px" : `${(s * 26).toFixed(1)}px`);
+      face.inert = alvo % 2 !== i;
+    });
+  };
+  const girar = agora => {
+    const dt = Math.max(.001, Math.min(.034, (agora - antes) / 1000)), y = scrollY;
+    antes = agora;
+    // Mola: passa um pouquinho do ponto e volta
+    forca += ((alvo - giro) * 95 - forca * 13) * dt;
+    giro += forca * dt;
+    const empurra = Math.max(-.2, Math.min(.2, (y - rolagem) / dt / 9000));
+    rolagem = y;
+    inclina += (empurra - inclina) * Math.min(1, dt * (Math.abs(empurra) > Math.abs(inclina) ? 14 : 6));
+    if (Math.abs(alvo - giro) + Math.abs(forca) * .1 + Math.abs(inclina) < .003) { giro = alvo; forca = inclina = 0; quadro = 0; }
+    else quadro = requestAnimationFrame(girar);
+    mostrar();
+  };
+  const olhar = () => {
+    const linha = topo.offsetHeight + 60;
+    alvo = partes.filter(p => p.getBoundingClientRect().top < linha).length;
+    if (!quadro) { antes = performance.now(); quadro = requestAnimationFrame(girar); }
+  };
+  addEventListener("scroll", olhar, { passive: true });
+  addEventListener("resize", olhar);
+  mostrar();
+  olhar();
 }

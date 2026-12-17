@@ -4,8 +4,8 @@
    ============================================================ */
 const LOJA = {
   // Só números, com 55 + DDD + número. Exemplo: "5511999998888"
-  // Enquanto estiver vazio, o WhatsApp abre e pede para escolher um contato.
-  whatsapp: "",
+  // Se ficar vazio, o WhatsApp abre e pede para escolher um contato.
+  whatsapp: "5563992050316",
 };
 
 // Escreva quantas pessoas cada tamanho serve, por exemplo "Serve 6 pessoas".
@@ -58,14 +58,14 @@ const SABORES = [
 ];
 
 // "adicional" é o valor somado ao preço da sobremesa (0 = incluída).
-// "recorte" é a parte da foto que aparece: x, y, largura, altura.
+// O botão "Consultar" abre o WhatsApp com uma mensagem sobre a travessa; a foto é enviada por você na conversa.
 const TRAVESSAS = [
   { id: "classica", nome: "Clássica", adicional: 0 },
-  { id: "redonda", nome: "Redonda Boas Festas", adicional: 18, foto: "imagens/redonda.jpg", recorte: [20, 560, 700, 460] },
-  { id: "quadrada", nome: "Quadrada Boas Festas", adicional: 22, foto: "imagens/quadrada.jpg", recorte: [200, 405, 510, 262] },
-  { id: "bomboniere", nome: "Bombonière com tampa", adicional: 25, foto: "imagens/bomboniere.jpg", recorte: [70, 570, 660, 550] },
-  { id: "taca", nome: "Taça de pé", adicional: 28, foto: "imagens/taca-natal.jpg", foto_tam: [1200, 800], recorte: [230, 130, 740, 640], ilustrativa: true },
-  { id: "alta", nome: "Compoteira alta", adicional: 35, foto: "imagens/compoteira-alta.jpg", recorte: [90, 500, 700, 790] },
-  { id: "conica", nome: "Compoteira de tampa facetada", adicional: 38, foto: "imagens/compoteira-conica.jpg", recorte: [20, 385, 740, 755] },
-  { id: "larga", nome: "Compoteira larga", adicional: 38, foto: "imagens/compoteira-larga.jpg", recorte: [110, 475, 790, 735] },
+  { id: "redonda", nome: "Redonda Boas Festas", adicional: 18 },
+  { id: "quadrada", nome: "Quadrada Boas Festas", adicional: 22 },
+  { id: "bomboniere", nome: "Bombonière com tampa", adicional: 25 },
+  { id: "taca", nome: "Taça de pé", adicional: 28 },
+  { id: "alta", nome: "Compoteira alta", adicional: 35 },
+  { id: "conica", nome: "Compoteira de tampa facetada", adicional: 38 },
+  { id: "larga", nome: "Compoteira larga", adicional: 38 },
 ];

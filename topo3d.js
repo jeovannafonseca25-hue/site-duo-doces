@@ -260,7 +260,7 @@
   }
   function espalhar() {
     const A = abertura.getBoundingClientRect();
-    const livres = [...document.querySelectorAll(".abertura-texto>*,.saudacao,.legenda-topo")].map(e => { const r = e.getBoundingClientRect(); return [r.left - A.left - 16, r.top - A.top - 14, r.right - A.left + 16, r.bottom - A.top + 14]; });
+    const livres = [...document.querySelectorAll(".varal,.abertura-texto>*,.saudacao,.legenda-topo")].map(e => { const r = e.getBoundingClientRect(); return [r.left - A.left - 16, r.top - A.top - 14, r.right - A.left + 16, r.bottom - A.top + 14]; });
     const estreita = larg < 821, fator = Math.max(.6, Math.min(1.1, W / 520)), ponto = [];
     // No celular, as peças ficam só na parte vermelha
     const teto = estreita ? cy - W * .75 : 0;
