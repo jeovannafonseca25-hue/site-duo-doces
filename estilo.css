@@ -1,0 +1,375 @@
+:root{
+  --marshmallow:#fffbe9; --laco:#8f0500; --pinheiro:#044529; --biscoito:#ffecc5; --cacau:#562400;
+  --titulo:"Playfair Display",Georgia,serif;
+  --cursiva:"Great Vibes","Brush Script MT",cursive;
+  --texto:"Jost","Segoe UI",sans-serif;
+  --lado:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font:400 19px/1.5 var(--texto);color:var(--cacau);background:var(--marshmallow);-webkit-text-size-adjust:100%}
+body.com-barra{padding-bottom:88px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+h1,h2{font-variant-numeric:lining-nums;font-family:var(--titulo);font-weight:500;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.01em}
+section{position:relative;padding:clamp(48px,5vw,68px) var(--lado) clamp(60px,7vw,100px)}
+section>*{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Papel picotado: a borda dos selos */
+.selo-grande,.selo,.selo-pedido{
+  --r:7px;
+  --picote:radial-gradient(50% 50%,#0000 64%,#000 67%) calc(var(--r)*-1) calc(var(--r)*-1)/calc(var(--r)*2) calc(var(--r)*2) round,
+    linear-gradient(#000 0 0) 50%/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat;
+  -webkit-mask:var(--picote);mask:var(--picote);
+}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:8px var(--lado);background:var(--laco);color:var(--marshmallow)}
+.marca{font:500 21px/1 var(--titulo);text-decoration:none;white-space:nowrap}
+.marca span{font:400 1.6em/1 var(--cursiva);color:var(--biscoito)}
+nav{display:flex;gap:8px}
+nav a{text-decoration:none;padding:10px 14px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 30px;
+  border:0;border-radius:8px;font-weight:600;font-size:20px;line-height:1.2;text-decoration:none;text-align:center;transition:background-color .2s,color .2s}
+.claro{background:var(--marshmallow);color:var(--laco)}
+.claro:hover{background:var(--biscoito)}
+.verde{background:var(--pinheiro);color:var(--marshmallow)}
+.verde:hover{background:#06603a}
+.botao svg,.link-conversa svg{width:26px;height:26px;flex:none}
+.link-conversa{display:inline-flex;align-items:center;gap:10px;min-height:48px;text-underline-offset:5px}
+
+/* Abertura */
+.abertura{background:var(--laco);color:var(--marshmallow);overflow:hidden;
+  padding-block:clamp(28px,4vw,56px) clamp(64px,7vw,100px);
+  padding-inline:max(var(--lado),calc((100% - 1240px)/2));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.abertura::after{content:"";position:absolute;inset:-260px 0 0;max-width:none;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle at 40px 60px,var(--marshmallow) 2px,#0000 2.6px),radial-gradient(circle at 190px 150px,var(--marshmallow) 1.4px,#0000 2px),
+    radial-gradient(circle at 110px 220px,var(--marshmallow) 2.4px,#0000 3px);background-size:260px 260px;animation:neve 16s linear infinite}
+@keyframes neve{to{transform:translateY(260px)}}
+.abertura>*{margin:0;min-width:0;z-index:1}
+.abertura::after{z-index:0}
+h1{font-size:clamp(40px,5.4vw,76px)}
+h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);padding:.13em 0 .1em;margin-left:-.04em}
+.abertura-texto>p{font-size:clamp(20px,1.7vw,23px);margin:14px 0 30px;max-width:24em}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+.vitrine{position:relative;width:min(100%,600px);justify-self:center;padding-bottom:70px}
+.selo-grande{--r:12px;width:74%;margin:auto;aspect-ratio:4/4.7;padding:26px;background:var(--biscoito);rotate:-3deg}
+.selo-arte{position:relative;height:100%;background:var(--pinheiro);color:var(--biscoito);text-align:center;overflow:hidden}
+.selo-arte svg{position:absolute;aspect-ratio:1}
+.selo-titulo{display:block;font:400 clamp(44px,5.4vw,76px)/1 var(--cursiva);padding-top:3%}
+.prato{position:absolute;left:0;right:0;bottom:84px;filter:drop-shadow(0 20px 18px rgb(30 4 0/.45))}
+.prato svg{display:block;width:100%}
+.ponto{position:absolute;width:48px;height:48px;margin:-24px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.ponto::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--laco);border:9px solid var(--marshmallow);background-clip:padding-box;box-sizing:content-box;transition:scale .2s,background-color .2s}
+.ponto:hover::before{scale:1.12}
+.ponto[aria-pressed=true]::before{background-color:var(--pinheiro);scale:1.2}
+.ficha{position:absolute;right:0;bottom:0;width:min(330px,88%);padding:18px 22px;border-radius:10px;background:var(--marshmallow);color:var(--cacau)}
+.ficha strong{font:600 23px/1.2 var(--titulo)}
+.ficha p{font-size:18px;margin:2px 0 4px}
+.ficha a{display:inline-flex;gap:8px;min-height:44px;align-items:center;font-weight:600;color:var(--laco);text-underline-offset:4px}
+
+/* Sabores: cards com borda ondulada. Todos têm o mesmo tamanho e só deslizam: movimento leve */
+.sabores{--fundo:var(--marshmallow);background:var(--fundo);overflow-x:clip}
+.sabores h2,.pedido h2{color:var(--pinheiro)}
+.catalogo{margin-top:clamp(10px,2svh,22px)}
+.lista-sabores{--largura:280px;--passo:calc(var(--largura)*.98);--tempo:.55s cubic-bezier(.22,.7,.3,1);
+  display:grid;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.lista-sabores.arrastando{cursor:grabbing}
+.sabor{--r:9px;grid-area:1/1;position:relative;isolation:isolate;display:flex;flex-direction:column;width:var(--largura);padding:20px;z-index:calc(3 - var(--longe));
+  transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--longe)*.09));
+  will-change:transform;transition:transform var(--tempo),opacity var(--tempo)}
+.arrastando .sabor{transition:none}
+.sabor.salto{transition:none;animation:chegar .5s}
+@keyframes chegar{from{opacity:0}}
+/* Bolinhas em volta formam a borda de biscoito: bege embaixo, vermelho por cima no escolhido */
+.sabor::before,.sabor::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--biscoito);
+  --onda:radial-gradient(50% 50%,#000 96%,#0000) 0 0/calc(var(--r)*2) calc(var(--r)*2) round,linear-gradient(#000 0 0) 50%/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat;
+  -webkit-mask:var(--onda);mask:var(--onda)}
+.sabor::after{background:var(--laco);opacity:0;transition:opacity .35s}
+.sabor.aberto::after{opacity:1}
+.linha{position:absolute;inset:12px;border:1px solid #c98a5e;border-radius:34px 8px 34px 8px;opacity:.6;pointer-events:none}
+.sabor:not(.aberto){cursor:pointer}
+.sabor.aberto{color:var(--marshmallow)}
+.cabeca{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:inherit}
+.janela{display:block;overflow:hidden;border-radius:28px 5px 28px 5px;background:#fff}
+.janela img{display:block;width:100%;height:clamp(100px,21svh,180px);object-fit:contain}
+.cabeca .nome{display:flex;align-items:center;min-height:2.3em;margin:8px 6px 0;font:600 22px/1.15 var(--titulo);overflow-wrap:break-word}
+.detalhe{display:flex;flex-direction:column;flex:1;padding:0 6px 4px}
+.detalhe p{margin:3px 0 10px;font-size:17px;line-height:1.3}
+.tamanhos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.tamanhos button{display:grid;justify-items:center;align-content:center;min-height:54px;padding:4px;border:1px solid currentColor;border-radius:18px 6px 18px 6px;background:none;line-height:1.2;transition:background-color .2s}
+.tamanhos button:hover{background:rgb(255 251 233/.18)}
+.tamanhos b{font-size:16px;font-weight:500;white-space:nowrap}
+.tamanhos i{display:block;font-style:normal;font-size:15px}
+.tamanhos span{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tamanhos [aria-pressed=true],.tamanhos [aria-pressed=true]:hover{background:var(--marshmallow);border-color:var(--marshmallow);color:var(--laco)}
+.tamanhos [aria-pressed=true] b::before{content:"✓\a0"}
+.detalhe .botao{width:100%;min-height:44px;margin-top:9px;padding:6px 10px;border-radius:22px;font-size:18px;background:#fff6df;color:var(--laco)}
+.aberto .detalhe .botao{background:var(--biscoito)}
+.aberto .detalhe .botao:hover{background:var(--marshmallow)}
+.dica{margin-top:8px;text-align:center;font-size:16px}
+.controles{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
+.seta{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--biscoito);color:var(--laco);display:grid;place-items:center;transition:background-color .2s}
+.seta:hover{background:#ffdf9f}
+.controles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pontinhos{display:flex}
+.pontinhos button{width:30px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.pontinhos button::before{content:"";width:10px;height:10px;border-radius:50%;background:#dcb98a}
+.pontinhos [aria-current=true]::before{background:var(--laco);scale:1.35}
+/* Telas largas: 5 cards inteiros. Médias: 3. Celular: 1. Nenhum fica cortado na beirada. */
+@media(max-width:1349px){.sabor[style*="--longe: 2"]{opacity:0;pointer-events:none}}
+@media(max-width:859px){.lista-sabores{--largura:33vw}}
+@media(max-width:759px){
+  .lista-sabores{--largura:min(320px,84vw);--passo:calc(50vw + var(--largura)/2 + 12px)}
+  .sabor{transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0)}
+}
+/* Celular deitado: foto de um lado, escolhas do outro */
+@media(max-height:480px) and (min-width:560px){
+  .lista-sabores{--largura:min(540px,84vw);--passo:calc(50vw + var(--largura)/2 + 12px)}
+  .sabor{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0)}
+  .janela img{height:34svh}
+}
+
+/* Travessas */
+.travessas{--fundo:var(--pinheiro);background:var(--fundo);color:var(--marshmallow)}
+.apoio{margin-top:14px;font-size:21px}
+.lista-travessas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;margin-block:38px 44px}
+.travessa{display:flex;flex-direction:column}
+.travessa>[role=radio]{border:0;padding:0;background:none;text-align:left;width:100%}
+.selo{display:block;padding:18px;background:var(--biscoito);transition:background-color .2s}
+.selo>span{display:block;position:relative;background:var(--laco);padding:12px 10px 34px}
+.selo svg,.selo-pedido svg{display:block;width:100%}
+.travessa>[role=radio]:hover .selo{background:var(--marshmallow)}
+.travessa .nome{display:block;margin-top:12px;font:600 22px/1.2 var(--titulo)}
+.travessa .valor{display:block;margin-top:4px;font-weight:500}
+[aria-checked=true] .selo{background:var(--marshmallow)}
+[aria-checked=true] .selo>span::after{content:"✓ Escolhida";position:absolute;inset:auto 0 0;padding:4px;background:var(--marshmallow);color:var(--laco);font-weight:600;font-size:18px;line-height:1.3;text-align:center}
+.ver-foto{align-self:flex-start;min-height:44px;padding:4px 0;border:0;background:none;text-decoration:underline;text-underline-offset:5px}
+
+/* Pedido: cartão-postal */
+.pedido{--fundo:var(--biscoito);background:var(--fundo)}
+.postal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:38px;background:var(--marshmallow);border-radius:6px;padding-block:clamp(22px,3.4vw,48px)}
+.postal>div{padding-inline:clamp(20px,3.4vw,48px)}
+.postal-envio{border-left:2px solid var(--biscoito)}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding-bottom:20px;margin-bottom:20px;border-bottom:2px solid var(--biscoito)}
+.item h3{font:600 24px/1.2 var(--titulo);color:var(--laco)}
+.item .preco{font-weight:600;font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item p{grid-column:1/-1}
+.qtd{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:8px}
+.qtd button{min-width:48px;height:48px;padding:0 12px;border:2px solid var(--pinheiro);border-radius:8px;background:none;color:var(--pinheiro);font-weight:600}
+.qtd button:hover{background:var(--pinheiro);color:var(--marshmallow)}
+.qtd b{min-width:1.4em;text-align:center;font-size:22px}
+.vazio{font-size:21px}
+.vazio a{display:inline-block;margin-top:10px;font-weight:600;color:var(--laco);text-underline-offset:5px}
+.mais-uma{min-height:52px;padding:8px 0;border:0;background:none;font-weight:600;color:var(--pinheiro);text-decoration:underline;text-underline-offset:5px}
+.selo-pedido{width:170px;margin:0 0 20px auto;padding:13px;background:var(--pinheiro);--r:6px}
+.selo-pedido>div{background:var(--laco);padding:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;font-size:22px}
+.total strong{font:600 38px/1 var(--titulo);color:var(--pinheiro);font-variant-numeric:lining-nums}
+label{display:block;margin-bottom:6px;font-weight:500}
+input{width:100%;height:56px;padding:0 16px;border:2px solid var(--cacau);border-radius:8px;background:#fff;margin-bottom:16px}
+.enviar{width:100%;padding-inline:16px}
+.enviar.parado{background:#dfe3d3;color:var(--pinheiro)}
+.nota{margin-top:12px;font-size:18px}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:36px var(--lado);background:var(--laco);color:var(--marshmallow)}
+
+.barra{position:fixed;inset:auto 0 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--laco);color:var(--marshmallow);border-top:2px solid var(--biscoito)}
+.barra div{line-height:1.25}
+.barra span{display:block;font-size:17px}
+.barra strong{font-size:23px;font-weight:600}
+.barra .botao{min-height:56px;padding-inline:24px}
+
+.foto{margin:auto;width:min(560px,92vw);border:0;border-radius:10px;padding:18px;background:var(--marshmallow);color:var(--cacau)}
+.foto::backdrop{background:rgb(40 8 0/.75)}
+.foto svg{display:block;width:100%;max-height:60vh}
+.foto p{font:600 24px/1.2 var(--titulo);font-variant-numeric:lining-nums;margin:16px 0}
+.foto .botao{width:100%}
+
+@media(max-width:1000px){
+  .lista-travessas{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+}
+@media(max-width:820px){
+  .abertura{grid-template-columns:minmax(0,1fr);gap:34px}
+  .vitrine{padding-bottom:0}
+  .prato{top:0;bottom:auto;margin-top:18%}
+  .ficha{position:relative;width:100%;margin-top:22px}
+  .postal{grid-template-columns:minmax(0,1fr)}
+  .postal-envio{border-left:0;padding-top:24px}
+}
+@media(max-width:620px){
+  nav a:not(:last-child){display:none}
+  nav a{padding-right:0}
+  .topo .marca{font-size:17px}
+  .acoes .botao,.travessas>.botao{width:100%}
+  .selo{padding:13px;--r:5px}
+  .selo>span{padding:8px 5px 32px}
+  .travessa .nome{font-size:20px}
+  .selo-grande{padding:20px;--r:9px}
+  .selo-pedido{margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Ajustes: WhatsApp, carrinho, ver foto e tirar travessa */
+.whats{background:#25d366;color:#06301b}
+.whats:hover{background:#4be085}
+.whats svg{width:30px;height:30px}
+.enviar.whats.parado{background:#bfe8cd}
+.carrinho{display:inline-flex;align-items:center;gap:9px}
+.carrinho svg{width:26px;height:26px}
+.ver-foto,.tirar{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.ver-foto{border:0;background:var(--biscoito);color:var(--laco)}
+.ver-foto:hover{background:var(--marshmallow)}
+.tirar{display:none;border:2px solid var(--marshmallow);background:none}
+.tirar:hover{background:var(--marshmallow);color:var(--pinheiro)}
+[aria-checked=true]~.tirar{display:block}
+@media(max-width:620px){
+  .topo{gap:8px}
+  .topo .marca{font-size:15px}
+  .carrinho{gap:6px;padding-left:0;font-size:18px}
+  .carrinho svg{width:23px;height:23px}
+}
+.selo-titulo{white-space:nowrap}
+@media(max-width:400px){.selo-titulo{font-size:11vw}}
+.detalhe small{display:block;margin-top:4px;font-size:17px}
+.foto .aviso-foto{font:400 17px/1.3 var(--texto);margin-top:-8px}
+
+/* Efeito ao rolar: cada parte surge quando entra na tela */
+@media(prefers-reduced-motion:no-preference){
+  .espera{opacity:0}
+  .surge{animation:ao-rolar .75s cubic-bezier(.2,.8,.2,1) var(--atraso,0s) both}
+  @keyframes ao-rolar{from{opacity:0;translate:0 44px}}
+}
+
+/* Divisão das cores: cada fundo sobe sobre o anterior com cantos arredondados */
+:root{--canto:clamp(36px,5vw,72px)}
+.sabores,.travessas,.pedido,footer{position:relative;margin-top:calc(var(--canto)*-1);border-radius:var(--canto) var(--canto) 0 0}
+.abertura{padding-bottom:calc(clamp(40px,4vw,60px) + var(--canto))}
+.sabores,.travessas,.pedido{padding-bottom:calc(clamp(48px,5vw,76px) + var(--canto))}
+
+/* Topo em duas cores: verde atrás do nome, vermelho atrás do Boas Festas */
+.abertura::before{content:"";position:absolute;z-index:0;inset:0 50% 0 0;max-width:none;background:var(--pinheiro);border-radius:0 var(--canto) 0 0}
+@media(max-width:820px){
+  .abertura{padding-top:0}
+  .abertura::before{display:none}
+  .abertura-texto{margin-inline:calc(var(--lado)*-1);padding:34px var(--lado) 44px;background:var(--pinheiro);border-radius:0 0 var(--canto) var(--canto)}
+}
+
+/* Estampa de losangos atrás do nome */
+.abertura{isolation:isolate}
+.abertura::before{z-index:1;background:var(--pinheiro) url(imagens/losangos.svg) 0 0/112px 160px}
+@media(max-width:820px){.abertura-texto{background:var(--pinheiro) url(imagens/losangos.svg) 50% 0/98px 140px}}
+
+/* Vermelho liso com estrelinhas atrás do Boas Festas */
+.abertura{background:var(--laco) url(imagens/estrelas.svg) 100% 0/288px 340px}
+
+/* Botões do topo: menores; o de sabor com bordas assimétricas e linha vermelha */
+.acoes{gap:10px 12px}
+.acoes .botao{min-height:36px;padding:4px 13px;font-size:15px;gap:6px;white-space:nowrap}
+.acoes .whats svg{width:18px;height:18px}
+.acoes .claro{position:relative;padding-inline:17px;border-radius:18px 5px 18px 5px}
+.acoes .claro::after{content:"";position:absolute;inset:3px;border:1px solid var(--laco);border-radius:15px 3px 15px 3px;pointer-events:none}
+@media(max-width:620px){
+  .acoes{gap:6px}
+  .acoes .whats svg{width:18px;height:18px}
+  .acoes .botao{width:auto;min-height:40px;padding-inline:9px;gap:5px;font-size:14px}
+  .acoes .claro{padding-inline:11px}
+}
+
+/* Selo: ramos de pinheiro e moldura dourada */
+.selo-arte{background:var(--pinheiro) url(imagens/ramos.svg) 0 0/100% 100%}
+.selo-titulo{font-size:clamp(36px,4.3vw,60px);padding-top:8.5%}
+@media(max-width:400px){.selo-titulo{font-size:9.2vw}}
+
+/* Cabe na tela: tamanhos que acompanham também a altura */
+section{padding-top:clamp(22px,4svh,60px)}
+.sabores h2{font-size:clamp(21px,min(6vw,6svh),50px)}
+.sabores{padding-top:clamp(14px,2.4svh,56px);padding-bottom:calc(clamp(14px,3svh,50px) + var(--canto))}
+@media(min-width:821px){
+  .abertura{padding-top:clamp(16px,3svh,50px);padding-bottom:calc(clamp(14px,3svh,50px) + var(--canto))}
+  .vitrine{width:min(100%,600px,max(330px,(100svh - 250px)*1.1))}
+}
+/* A frase e o quadrinho do topo crescem e diminuem junto com o selo */
+.selo-arte{container-type:inline-size}
+.selo-arte .selo-titulo{font-size:15.5cqi}
+.ficha{padding:12px 16px}
+.ficha strong{font-size:20px}
+.ficha p{font-size:16px;line-height:1.35}
+.ficha a{font-size:17px;min-height:40px}
+@media(min-width:821px){.ficha{width:max(240px,56%)}}
+/* Travessas e pedido: proporcionais à tela */
+.lista-travessas{max-width:min(1240px,max(720px,165svh));margin-block:clamp(16px,3svh,38px) clamp(20px,4svh,44px);gap:clamp(18px,3svh,34px) clamp(12px,1.8vw,24px)}
+.travessa{justify-content:flex-start}
+.travessa>[role=radio]{flex:none}
+.postal{margin-top:clamp(16px,3svh,38px);padding-block:clamp(18px,3.4svh,48px)}
+.selo-pedido{width:clamp(110px,20svh,170px);margin-bottom:14px}
+@media(min-width:600px) and (max-width:1000px){
+  .lista-travessas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .selo{padding:12px;--r:5px}
+  .selo>span{padding:8px 5px 32px}
+  .travessa .nome{font-size:18px}
+  .travessa .valor{font-size:17px}
+  .ver-foto,.tirar{min-height:46px;margin-top:8px;padding:6px 8px;font-size:17px;line-height:1.2}
+}
+/* Celulares bem estreitos */
+@media(max-width:350px){
+  .topo{padding-inline:14px}
+  .topo .marca{font-size:13px}
+  .carrinho{font-size:16px}
+  .acoes .botao{padding-inline:7px;font-size:13px}
+  .acoes .claro{padding-inline:9px}
+  .postal>div{padding-inline:14px}
+}
+/* Celular deitado */
+@media(max-height:480px) and (min-width:560px){
+  .topo{padding-block:2px}
+  html{scroll-padding-top:46px}
+  .dica{display:none}
+  .sabores{padding-top:8px}
+  .sabores h2{font-size:20px}
+  .catalogo{margin-top:4px}
+  .sabor{padding:14px 18px}
+  .linha{inset:9px}
+  .janela img{height:30svh}
+  .cabeca .nome{margin-top:4px;font-size:19px}
+  .detalhe p{margin:0 0 4px;font-size:16px;line-height:1.25}
+  .tamanhos button{min-height:46px}
+  .detalhe .botao{min-height:40px;margin-top:6px}
+  .seta,.pontinhos button{height:40px}
+}
+/* Deitado ou tablet pequeno: nome de um lado, sobremesa do outro */
+@media(min-width:640px) and (max-width:820px) and (max-height:480px){
+  .abertura{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .abertura-texto{align-self:stretch;margin-right:0;border-radius:0 0 var(--canto) 0;padding-block:20px}
+  .vitrine{padding-top:10px}
+  .ficha{margin-top:12px}
+}
+/* Retoques */
+.lista-travessas{margin-left:max(0px,calc((100% - 1240px)/2))}
+.travessa>[role=radio]{margin-bottom:12px}
+.travessa .ver-foto{margin-top:auto}
+.travessa .tirar{margin:0 0 8px}
+@media(max-height:760px){
+  .barra{padding-block:6px max(6px,env(safe-area-inset-bottom))}
+  .barra .botao{min-height:46px;padding-block:6px}
+  body.com-barra{padding-bottom:60px}
+}
+@media(max-height:600px) and (max-width:559px){
+  .dica{display:none}
+  .janela img{height:88px}
+  .tamanhos button{min-height:50px}
+  .cabeca .nome{min-height:0;margin-top:6px}
+}
