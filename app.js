@@ -152,6 +152,18 @@ function atualizarPedido() {
 
   $(".barra span").textContent = n === 1 ? "1 sobremesa" : `${n} sobremesas`;
   $(".barra strong").textContent = reais(total);
+  // Número no carrinho do cabeçalho (são dois: um em cada face do bloco 3D)
+  $$(".carrinho").forEach(c => {
+    const conta = $(".conta", c), antes = conta.textContent, agora = n > 99 ? "99+" : String(n);
+    conta.hidden = !n;
+    conta.textContent = agora;
+    c.setAttribute("aria-label", n ? `Meu pedido: ${n} ${n === 1 ? "sobremesa" : "sobremesas"}` : "Meu pedido");
+    if (antes && antes !== agora) {
+      conta.classList.remove("pulou");
+      void conta.offsetWidth; // recomeça o pulinho
+      conta.classList.add("pulou");
+    }
+  });
   mostrarBarra();
 }
 
