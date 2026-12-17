@@ -396,3 +396,11 @@ h2{letter-spacing:.01em;line-height:1.2}
 .floquinho{position:fixed;z-index:30;width:18px;height:18px;margin:-9px;color:var(--marshmallow);pointer-events:none}
 @media(min-width:821px){.vitrine{width:min(100%,620px,max(300px,(100svh - 355px)/.64))}}
 @media(min-width:640px) and (max-width:820px) and (max-height:480px){.vitrine{width:min(100%,330px)}.saudacao{font-size:46px}}
+
+/* ---------- Selos em aquarela ---------- */
+.selo>span,.selo-pedido>div{background:url(imagens/aquarela/fundo.webp) center/100% 100%}
+.selo>span{aspect-ratio:1/1;display:grid;align-content:center;padding:0 4% 8%}
+.selo-pedido>div{display:grid;place-content:center;aspect-ratio:1/.92;padding:0 4%}
+.selo img,.selo-pedido img{display:block;width:100%;height:auto;animation:molhar .7s ease-out both}
+@keyframes molhar{from{opacity:0;filter:blur(5px)}}
+@media (prefers-reduced-motion:reduce){.selo img,.selo-pedido img{animation:none}}

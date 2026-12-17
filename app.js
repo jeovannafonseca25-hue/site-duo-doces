@@ -39,6 +39,17 @@ const DESENHOS = {
   larga: { dentro: "M22 66H178V114Q100 130 22 114Z", y0: 77, y1: 123, x0: 28, x1: 172,
     traco: `<path d="M22 66V114Q100 130 178 114V66M14 64H186Q182 44 150 42H50Q18 44 14 64Z"/>${puxador(41)}${pe(123)}` },
 };
+// Pintura em aquarela de cada travessa com o sabor. Se a imagem não existir (sabor novo), aparece o desenho.
+function pintura3d(lugar, travessa, sabor) {
+  const src = `imagens/aquarela/${travessa}-${sabor.id}.webp`, velha = $("img", lugar);
+  if (velha?.getAttribute("src") === src) return;
+  const img = new Image(520, 427);
+  img.alt = "";
+  img.onload = () => { if (lugar.dataset.src === src) lugar.replaceChildren(img); };
+  img.onerror = () => { if (lugar.dataset.src === src) lugar.innerHTML = desenho(travessa, sabor); };
+  lugar.dataset.src = src;
+  img.src = src;
+}
 let contador = 0;
 function desenho(travessa, sabor) {
   const d = DESENHOS[travessa], c = sabor.cores, id = "v" + ++contador, h = d.y1 - d.y0;
@@ -103,7 +114,7 @@ function atualizarSabor() {
   $(".vai").disabled = vista === SABORES.length - 1;
 }
 function pintarTravessas() {
-  $$(".travessa").forEach(el => $(".selo>span", el).innerHTML = desenho(el.dataset.travessa, saborDe(atual)));
+  $$(".travessa").forEach(el => pintura3d($(".selo>span", el), el.dataset.travessa, saborDe(atual)));
 }
 
 function atualizarPedido() {
@@ -123,7 +134,7 @@ function atualizarPedido() {
 
   $(".mais-uma").hidden = !atual.tamanho;
   const mostra = lista.at(-1) || atual;
-  $(".selo-pedido>div").innerHTML = desenho(mostra.travessa, saborDe(mostra));
+  pintura3d($(".selo-pedido>div"), mostra.travessa, saborDe(mostra));
   $(".total strong").textContent = reais(total);
 
   const enviar = $(".enviar"), nome = $("#nome").value.trim();

@@ -259,6 +259,16 @@ const MATERIAIS_3D = `
     c += vec3(6., 5., 4.4) * smoothstep(.86 - a * .6, .97 + a * .2, q) / (1. + a * a * 20.);
     return c;
   }
+  // Tinta aquarela: aguadas em degraus tortos, pigmento que se junta e borda mais escura
+  vec3 aquarela(vec3 c, vec3 o, float nv) {
+    float L = dot(c, vec3(.3, .55, .15)), mancha = ruido(o * 2.3 + 3.) * .65 + ruido(o * 6.5) * .35, grao = ruido(o * 34.);
+    float x = L * 4.2 + (mancha - .5) * 1.1 + (grao - .5) * .22, degrau = (floor(x) + smoothstep(.36, .64, fract(x))) / 4.2;
+    c *= mix(1., (degrau + .05) / (L + .05), .72);
+    c = pow(clamp(c, 0., 1.), vec3(.84)) * vec3(1.03, 1., .97);
+    float d = .86 + (mancha - .5) * 1.1 + (grao - .5) * .5 + .95 * smoothstep(.42, .12, nv); // pigmento
+    c = clamp(c, 0., 1.);
+    return clamp(c - (c - c * c) * (d - 1.), 0., 1.);
+  }
   vec3 pinta(int m, vec2 uv, vec3 o, vec3 n, vec3 tu, vec3 tv) {
     vec3 cor = vec3(.5), luz = normalize(vec3(-.5, -.68, .62)), brilhoCor = vec3(.045);
     float aspero = .3, passa = .25, forca = 1., felpa = 0., canto = 1.; vec3 dentro = vec3(0.);
@@ -355,7 +365,7 @@ const MATERIAIS_3D = `
     c += felpa * vec3(.5, .02, .035) * pow(1. - nv, 2.2) * (.35 + .65 * difusa);
     c *= m == 13 || m == 16 || m >= 20 ? mix(vec3(.74), vec3(1.2, 1.1, 1.02), smoothstep(.15, .6, cor.r)) : vec3(.72);
     c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14);
-    return pow(clamp(c, 0., 1.), vec3(1. / 2.2));
+    return aquarela(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), o, nv);
   }
   // Vidro: quase transparente, só com reflexos
   vec4 vidro(vec3 n, vec2 uv) {
@@ -365,4 +375,36 @@ const MATERIAIS_3D = `
     r = r / (1. + r * .6);
     float a = clamp(.035 + aba * .13 + f * .3 + max(r.r, r.b) * .5, 0., .92);
     return vec4(pow(r, vec3(1. / 1.7)) * a + vec3(.8, .8, .78) * aba * .07, a);
+  }`;
+
+// Pincel: passa sobre a travessa pronta e transforma a imagem em pintura
+const PINCEL_3D = `
+  in vec2 vUv; uniform sampler2D uFoto; uniform vec2 uPx; uniform float uEscala, uTreme; out vec4 cor;
+  float sorte2(vec2 p) { p = fract(p * vec2(.1031, .1173)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.); }
+  float nuvem(vec2 x) { vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(sorte2(i), sorte2(i + vec2(1, 0)), f.x), mix(sorte2(i + vec2(0, 1)), sorte2(i + vec2(1, 1)), f.x), f.y); }
+  float luz(vec4 c) { return dot(c.rgb, vec3(.3, .55, .15)); }
+  void main() {
+    vec2 e = uPx * uEscala, p = vUv / e;
+    if (texture(uFoto, vUv).a + texture(uFoto, vUv + 3.5 * e).a + texture(uFoto, vUv - 3.5 * e).a + texture(uFoto, vUv + vec2(3.5, -3.5) * e).a + texture(uFoto, vUv + vec2(-3.5, 3.5) * e).a < .004) { cor = vec4(0.); return; } // vazio: nem pinta
+    // Mão solta: o contorno treme um pouquinho
+    vec2 uv = vUv + (vec2(nuvem(p * .05), nuvem(p * .05 + 31.)) - .5) * 5. * uTreme * e + (vec2(nuvem(p * .21 + 9.), nuvem(p * .21 + 57.)) - .5) * 1.8 * uTreme * e;
+    // Pinceladas: cada ponto puxa a cor do lado mais uniforme
+    vec4 soma = vec4(0.); float pesos = 0.;
+    for (int k = 0; k < 4; k++) {
+      vec2 lado = vec2(k % 2 == 0 ? 1. : -1., k < 2 ? 1. : -1.); vec4 m = vec4(0.); float q = 0.;
+      for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) { vec4 c = texture(uFoto, uv + lado * vec2(i, j) * 1.15 * e); float l = luz(c); m += c; q += l * l; }
+      m /= 9.; float l = luz(m), v = max(0., q / 9. - l * l), w = (m.a * m.a + .001) / (1e-4 + v * v * 60. + v * .05);
+      soma += m * w; pesos += w;
+    }
+    vec4 c = soma / pesos; float a = texture(uFoto, uv).a;
+    if (c.a < .004) { cor = vec4(0.); return; }
+    vec3 t = clamp(c.rgb / c.a, 0., 1.);
+    // Pigmento acumulado nas beiradas, manchas de água e grão do papel
+    vec2 g = 1.7 * e; float gx = luz(texture(uFoto, uv + vec2(g.x, 0.))) - luz(texture(uFoto, uv - vec2(g.x, 0.))), gy = luz(texture(uFoto, uv + vec2(0., g.y))) - luz(texture(uFoto, uv - vec2(0., g.y)));
+    float beira = min(1., length(vec2(gx, gy)) * 1.4), agua = nuvem(p * .028 + 4.) * .6 + nuvem(p * .075) * .4, papel = nuvem(p * .55) * .5 + nuvem(p * 1.15 + 7.) * .5;
+    float d = 1. + (agua - .5) * 1. + (papel - .5) * .75 + beira * .6;
+    t = t - (t - t * t) * (d - 1.);
+    t = mix(vec3(luz(vec4(t, 1.))), t, 1.08 + .16 * smoothstep(.1, .4, luz(vec4(t, 1.)))); // cor viva, como tinta ainda molhada
+    t = mix(t, vec3(1., .97, .91), .1 * smoothstep(.55, .85, papel) * luz(vec4(t, 1.)));
+    cor = vec4(clamp(t, 0., 1.) * a, a);
   }`;

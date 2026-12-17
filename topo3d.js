@@ -46,7 +46,7 @@
       return vec4(q.x, -q.y, 0., w);
     }`;
 
-  let prato, peca, neve, borrao;
+  let prato, peca, neve, borrao, pincel;
   try {
     // A travessa 3D é desenhada numa folha, e a folha é feita de retalhos que se encaixam e se soltam
     prato = programa(`${CAMERA}
@@ -111,6 +111,7 @@
       void main() { gl_Position = projeta(iLugar.xyz); vMole = iLugar.z > 200. ? 1. : .35; gl_PointSize = iLugar.w * 2. * uPonto / gl_Position.w * (1. + vMole); }`, `
       in float vMole; out vec4 cor;
       void main() { float a = smoothstep(1., .75 - vMole * .75, length(gl_PointCoord * 2. - 1.)) * .85; cor = vec4(1., .985, .95, 1.) * a; }`);
+    pincel = programa(`out vec2 vUv; void main() { vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; vUv = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`, PINCEL_3D);
     borrao = programa(`out vec2 vUv; void main() { vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; vUv = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`, `
       in vec2 vUv; uniform sampler2D uFoto; uniform vec2 uPasso; out vec4 cor;
       void main() {
@@ -155,6 +156,7 @@
 
   // Telas menores onde as peças muito perto ou muito longe são desenhadas e desfocadas
   const folhas = [0, 1].map(() => ({ t: gl.createTexture(), q: gl.createFramebuffer() })), fundura = gl.createRenderbuffer();
+  const cheia = { t: gl.createTexture(), q: gl.createFramebuffer(), d: gl.createRenderbuffer() }; // peças nítidas, antes do pincel
   let lf = 0, af = 0;
   function medirFolhas() {
     lf = Math.max(2, Math.round(tela.width / 2)); af = Math.max(2, Math.round(tela.height / 2));
@@ -168,14 +170,23 @@
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
       if (!i) gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, fundura);
     });
+    gl.bindRenderbuffer(gl.RENDERBUFFER, cheia.d);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, tela.width, tela.height);
+    gl.bindTexture(gl.TEXTURE_2D, cheia.t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, tela.width, tela.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, cheia.q);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, cheia.t, 0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, cheia.d);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   // Duas folhas bem nítidas: a travessa que sai e a que entra
-  const bandejas = [0, 1].map(() => ({ t: gl.createTexture(), q: gl.createFramebuffer(), liso: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() }));
+  const bandejas = [0, 1].map(() => ({ t: gl.createTexture(), q: gl.createFramebuffer(), tela: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() }));
   const AMOSTRAS = Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), ALTO = .72;
+  const crua = { t: gl.createTexture(), q: gl.createFramebuffer() }; // a travessa antes do pincel
   let lb = 0, ab = 0;
   function medirBandejas() {
     const l = Math.min(1400, Math.round(W * Math.max(1.5, nitidez * 1.35)));
@@ -187,11 +198,13 @@
       gl.bindRenderbuffer(gl.RENDERBUFFER, b.d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, AMOSTRAS, gl.DEPTH_COMPONENT24, lb, ab);
       gl.bindFramebuffer(gl.FRAMEBUFFER, b.q);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, b.c); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, b.d);
-      gl.bindTexture(gl.TEXTURE_2D, b.t);
+    }
+    for (const [textura, quadro] of [[crua.t, crua.q], ...bandejas.map(b => [b.t, b.tela])]) {
+      gl.bindTexture(gl.TEXTURE_2D, textura);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, lb, ab, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       for (const [x, y] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, x, y);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, b.liso);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, b.t, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, quadro);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, textura, 0);
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
@@ -201,7 +214,7 @@
   // Só redesenha quando o ângulo muda; enquanto voa em pedaços, basta uma vez
   function assar(n, b, giro, voando) {
     const mudou = b.giro ? Math.max(...giro.map((g, i) => Math.abs(g - b.giro[i]))) : 9;
-    if (b.n === n && (mudou < .0016 || voando && mudou < .12)) return;
+    if (b.n === n && (mudou < .0035 || voando && mudou < .12)) return;
     b.n = n; b.giro = giro;
     const id = PRATOS[n].id, s = W * .468, grupos = new Map([["travessa-" + id, [[0, 0, 0, s, ...giro]]]]);
     for (const { m, p: [x, y, z], s: e, r } of MODELOS_3D.MONTAGEM[id]) {
@@ -217,13 +230,23 @@
     gl.depthMask(false);
     desenhaPecas(new Map([["aro", [[0, 0, 0, s, ...giro]]]]), 1);
     gl.depthMask(true);
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, b.q); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, b.liso);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, b.q); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, crua.q);
     gl.blitFramebuffer(0, 0, lb, ab, 0, 0, lb, ab, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    // Passa o pincel de aquarela
+    gl.bindFramebuffer(gl.FRAMEBUFFER, b.tela);
+    gl.useProgram(pincel.p);
+    gl.bindVertexArray(vaoVazio);
+    gl.disable(gl.BLEND);
+    gl.bindTexture(gl.TEXTURE_2D, crua.t);
+    gl.uniform2f(pincel.u.uPx, 1 / lb, 1 / ab);
+    gl.uniform1f(pincel.u.uEscala, lb / 720); gl.uniform1f(pincel.u.uTreme, 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
 
   /* ---------- Onde cada peça flutua ---------- */
-  let larg = 0, alt = 0, cx = 0, cy = 0, W = 0, nitidez = Math.min(devicePixelRatio || 1, 1.5), pecas = [];
+  let larg = 0, alt = 0, cx = 0, cy = 0, W = 0, nitidez = Math.min(devicePixelRatio || 1, 1.3), pecas = [];
   const sorteio = (a, b) => a + Math.random() * (b - a);
   function medir() {
     const A = abertura.getBoundingClientRect(), P = palco.getBoundingClientRect();
@@ -310,6 +333,20 @@
       gl.drawArraysInstanced(gl.TRIANGLES, 0, m.total, n);
     }
     gl.disable(gl.DEPTH_TEST);
+  }
+  // Desenha as peças numa folha e passa o pincel de aquarela por cima
+  function pintadas(grupos, sombra) {
+    if (!grupos.size) return;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, cheia.q);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    desenhaPecas(grupos, sombra);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.useProgram(pincel.p);
+    gl.bindVertexArray(vaoVazio);
+    gl.bindTexture(gl.TEXTURE_2D, cheia.t);
+    gl.uniform2f(pincel.u.uPx, 1 / tela.width, 1 / tela.height);
+    gl.uniform1f(pincel.u.uEscala, nitidez * .85); gl.uniform1f(pincel.u.uTreme, .6);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function desfocadas(grupos, sombra, raio) {
     if (!grupos.size) return;
@@ -408,15 +445,14 @@
       gl.uniform2f(pr.u.uTela, larg, alt); gl.uniform2f(pr.u.uCentro, cx, cy); gl.uniformMatrix3fv(pr.u.uGiro, false, giro); gl.uniform1f(pr.u.uReto, 0);
     };
     camera(peca);
-    desfocadas(longe, .85, 3);
-    desenhaPecas(tras, .94);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
+    desfocadas(longe, .9, 2);
+    pintadas(tras, .96);
     camera(prato); gl.bindVertexArray(vaoPrato);
     gl.uniformMatrix3fv(prato.u.uGiro, false, IGUAL);
     if (anterior >= 0 && foraA < 1) desenhaPrato(bandejas[0], foraA, t, sentido);
     if (foraB < 1) desenhaPrato(bandejas[1], foraB, t, -sentido);
-    desenhaPecas(frente, 1);
-    desfocadas(perto, 1, 7);
+    pintadas(frente, 1);
+    desfocadas(perto, 1, 4);
     camera(neve); gl.uniform1f(neve.u.uPonto, nitidez);
     gl.bindVertexArray(vaoNeve);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufNeve);
