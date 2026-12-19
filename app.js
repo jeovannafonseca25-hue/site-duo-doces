@@ -105,8 +105,9 @@ $(".lista-sabores").innerHTML = SABORES.map(s => `
     <div class="detalhe">
       <p>${s.descricao}${s.ilustrativa ? `<small>Imagem ilustrativa</small>` : ""}</p>
       <div class="tamanhos" role="group" aria-label="Tamanho">${Object.entries(TAMANHOS).map(([t, v]) => `
-        <button type="button" data-tamanho="${t}"><b>${v.nome}</b><em>${v.ml} ml</em>${v.serve ? `<i>${v.serve}</i>` : ""}<span>${reais(s[t])}</span></button>`).join("")}
+        <button type="button" data-tamanho="${t}" aria-label="${v.nome}, ${v.ml} ml${v.serve ? ", serve " + v.serve : ""}, ${reais(s[t])}"><em>${v.ml} ml</em><span>${reais(s[t])}</span></button>`).join("")}
       </div>
+      <p class="serve" aria-hidden="true"></p>
       <button class="botao proximo" type="button" aria-live="polite"></button>
     </div>
   </article>`).join("");
@@ -137,6 +138,8 @@ function atualizarSabor() {
     $(".cabeca", el).setAttribute("aria-current", aberto);
     $(".detalhe", el).inert = !aberto;
     $$("[data-tamanho]", el).forEach(b => b.setAttribute("aria-pressed", escolhido && b.dataset.tamanho === atual.tamanho));
+    const tam = escolhido && TAMANHOS[atual.tamanho];
+    $(".serve", el).textContent = tam && tam.serve ? `Serve ${tam.serve}` : "";
     $(".proximo", el).textContent = "Quero este sabor";
   });
   $$(".pontinhos button").forEach((b, i) => b.setAttribute("aria-current", i === vista));

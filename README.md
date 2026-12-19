@@ -15,7 +15,7 @@ Tudo o que muda no dia a dia está em `dados.js`:
 - `SABORES`: nome, descrição, preços e foto de cada sobremesa.
 - `TRAVESSAS`: nome e valor adicional de cada travessa.
 
-Os preços atuais são fictícios. Troque pelos valores reais antes de divulgar.
+Os preços, os tamanhos e quantas pessoas cada um serve ficam em `dados.js`.
 
 ## Arquivos
 
