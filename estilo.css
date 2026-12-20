@@ -1,9 +1,23 @@
+/* ==========================================================
+   Duo Doces: estilo do site
+   1. Cores, letras e base        6. Sabores (cards)
+   2. Botões                      7. Travessas
+   3. Selos                       8. Pedido
+   4. Cabeçalho                   9. Barra e rodapé
+   5. Abertura (topo)            10. Movimento
+   Cada parte traz logo abaixo os seus ajustes de celular e tablet.
+   ========================================================== */
+
+/* ---------- 1. Cores, letras e base ---------- */
 :root{
   --marshmallow:#fffbe9; --laco:#8f0500; --pinheiro:#044529; --biscoito:#ffecc5; --cacau:#562400;
   --titulo:"Berkshire Swash",Georgia,serif;
   --cursiva:"Great Vibes","Brush Script MT",cursive;
   --texto:"Jost","Segoe UI",sans-serif;
+  --nomes:Besley,Georgia,serif;
+  --etapas:Antonio,"Arial Narrow",sans-serif;
   --lado:clamp(20px,5vw,72px);
+  --canto:clamp(36px,5vw,72px); /* cantos arredondados onde uma cor sobe sobre a outra */
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -13,12 +27,53 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
-h1,h2{font-variant-numeric:lining-nums;font-family:var(--titulo);font-weight:500;line-height:1.1;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.01em}
-section{position:relative;padding:clamp(48px,5vw,68px) var(--lado) clamp(60px,7vw,100px)}
-section>*{max-width:1240px;margin-inline:auto}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
+/* Títulos: Berkshire Swash no h1; Antonio fina nos títulos das etapas e nas frases logo abaixo */
+h1,h2{font-variant-numeric:lining-nums;line-height:1.1;text-wrap:balance;font-synthesis:none}
+h1{font-family:var(--titulo);font-weight:400;font-size:clamp(40px,5.4vw,76px)}
+h2{font-family:var(--etapas);font-weight:300;font-size:clamp(32px,4.4vw,54px);letter-spacing:.01em;line-height:1.2;text-shadow:1px 3px 3px rgb(60 14 4/.24)}
+.apoio,.dica{font-family:var(--etapas);font-weight:200;letter-spacing:.035em}
+.abertura h1,.saudacao,.travessas h2,footer .marca{text-shadow:0 2px 1px rgb(0 0 0/.35),2px 7px 10px rgb(0 0 0/.5)}
+
+/* Nomes dos sabores, das travessas e do pedido: Besley, com pontinhos de neve à esquerda que somem até a letra ficar cheia */
+.cabeca .nome,.travessa .nome,.item h3{font-family:var(--nomes);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em;font-synthesis:none;padding-block:.1em .14em;
+  --neve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='30'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ddd'/%3E%3Cstop offset='.65' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='300' height='30'%3E%3Cpath fill='url(%23g)' d='M0 0H300V30H0z'/%3E%3Cg stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='.9' d='M89.3 12.9h0M17.6 8.2h0M16.5 11.0h0M121.7 8.5h0M70.0 27.2h0M119.0 21.2h0M105.2 9.9h0M0.5 18.5h0M146.8 20.6h0M35.5 14.7h0M191.1 27.7h0M56.4 29.1h0M79.9 6.7h0M15.7 23.1h0M149.5 1.0h0M11.1 26.5h0M119.5 7.0h0M126.8 6.0h0M40.6 14.9h0M197.9 12.9h0M204.3 28.8h0M25.5 0.3h0M57.6 4.0h0M81.8 19.4h0M94.3 0.1h0M107.3 2.4h0M169.0 26.2h0M130.2 11.9h0M35.1 18.8h0M177.5 22.5h0M75.3 6.7h0M15.8 20.7h0M197.9 24.1h0M215.9 4.6h0M13.3 2.8h0M51.4 2.0h0M129.3 16.3h0M36.6 2.0h0M37.6 1.6h0M97.3 25.9h0M58.7 0.7h0M48.4 6.3h0M46.4 1.6h0M27.4 19.0h0M29.9 25.2h0M11.2 3.1h0M55.7 24.4h0M285.3 9.2h0M170.2 13.2h0M134.0 13.0h0M234.3 25.2h0M87.0 2.2h0M42.3 22.8h0M21.8 5.4h0M2.9 3.4h0M26.4 8.6h0M202.7 18.9h0M48.1 26.7h0M228.0 16.8h0M274.6 27.5h0M109.0 21.0h0M23.8 9.1h0M116.8 0.4h0M240.4 24.6h0M121.2 1.3h0M9.7 4.6h0M108.3 16.1h0M0.6 15.4h0M46.5 14.9h0M30.3 0.7h0M20.2 10.8h0M151.1 21.8h0M4.3 1.2h0M123.4 25.5h0M73.3 18.1h0M105.1 15.5h0M15.4 8.1h0M37.8 17.5h0M33.9 15.0h0M210.5 22.2h0M14.7 14.3h0M29.4 16.1h0M47.4 22.2h0M55.1 17.0h0M56.9 22.0h0M75.4 25.7h0M137.1 15.0h0M9.3 14.8h0M151.6 9.6h0M149.5 22.6h0M43.4 27.2h0M1.0 13.0h0M216.4 15.0h0M114.9 6.4h0M170.8 29.4h0M58.3 17.6h0M226.9 24.6h0M178.3 19.1h0M79.9 9.7h0M153.2 24.4h0M191.6 25.3h0M28.3 26.8h0M65.6 3.8h0M148.7 1.7h0M212.2 6.9h0M57.4 13.5h0M176.7 26.5h0M199.9 21.7h0M190.0 24.6h0M89.2 23.8h0M2.9 29.4h0M55.7 29.0h0M66.5 0.5h0M27.9 3.5h0M63.1 6.1h0M210.3 16.7h0M23.9 8.7h0M79.1 10.4h0M206.6 13.3h0M282.9 10.9h0M149.5 24.3h0M53.7 9.5h0M112.9 26.1h0M24.3 6.4h0M268.0 3.8h0M39.4 14.4h0M278.9 15.4h0M10.9 25.9h0M186.7 25.5h0M121.6 13.9h0M42.8 12.3h0M245.4 27.3h0M253.8 26.8h0M114.7 16.5h0M22.8 9.9h0M29.0 28.2h0M21.3 9.4h0M72.8 22.6h0M83.0 9.5h0M243.5 12.9h0M136.3 15.9h0M130.4 18.4h0M204.8 23.1h0M113.5 27.3h0M89.5 19.7h0M126.2 15.5h0M110.0 15.2h0M230.0 2.3h0M15.1 5.8h0M114.6 16.6h0M215.0 13.7h0M222.9 1.6h0M46.6 4.3h0M22.4 14.7h0M45.8 0.6h0M73.4 9.0h0M118.2 18.6h0M88.5 2.6h0M8.9 27.4h0M26.9 0.6h0M49.4 24.7h0M30.8 11.2h0M94.0 5.3h0M241.0 14.3h0M56.0 14.5h0M1.0 8.3h0M207.7 8.0h0M13.8 10.3h0M85.9 25.6h0M157.1 21.2h0M129.4 7.4h0M78.1 21.0h0M32.1 11.1h0M24.5 23.1h0M66.6 17.7h0M86.9 6.9h0M52.9 24.1h0M297.9 18.6h0M10.5 13.6h0M93.8 14.8h0M46.6 16.3h0M55.1 25.8h0M94.2 29.7h0M120.9 14.8h0M32.2 4.5h0M1.8 27.4h0M167.1 25.1h0M231.6 17.2h0M1.2 1.1h0M86.8 13.2h0M76.0 23.4h0M38.1 15.2h0M123.7 0.3h0M93.7 17.2h0M108.7 13.6h0M219.8 27.0h0M23.2 11.3h0M92.3 13.0h0M210.9 21.4h0M52.6 18.6h0M208.1 12.6h0M148.2 27.6h0M123.5 6.1h0M32.3 20.6h0M45.5 14.3h0M7.5 1.1h0M238.0 29.4h0M202.5 2.5h0M171.9 18.1h0M87.7 29.0h0M153.2 16.5h0M93.0 6.0h0M2.0 16.2h0M267.7 28.6h0M19.3 8.4h0M129.1 19.3h0M86.1 22.5h0M60.9 27.7h0M12.9 18.4h0M202.6 16.0h0M138.2 17.4h0M116.5 25.2h0M18.4 19.5h0M120.0 8.4h0M55.3 26.9h0M69.0 5.3h0M8.9 7.8h0M18.4 18.1h0M37.2 14.3h0M106.0 3.4h0M32.4 20.8h0M119.1 13.4h0M67.2 10.9h0M23.1 14.4h0M97.9 16.5h0M85.5 13.0h0M144.7 2.9h0M15.4 6.8h0M50.8 9.4h0M57.3 25.6h0M19.2 27.5h0M30.4 1.8h0M161.6 0.8h0M229.2 23.1h0M260.9 14.1h0M11.3 9.2h0M4.2 16.9h0M181.5 2.8h0M162.9 15.8h0M21.6 29.2h0M111.1 18.0h0M88.1 0.0h0M96.4 2.1h0M76.4 23.8h0M265.3 0.4h0M117.0 10.0h0M27.7 17.1h0M43.1 2.1h0M152.7 16.3h0M217.9 6.3h0M262.2 0.7h0M3.3 10.1h0M16.4 26.4h0M55.3 29.4h0M18.8 5.5h0M86.1 12.3h0M112.5 6.8h0M157.7 13.8h0M5.7 12.2h0M155.2 27.8h0M144.0 11.5h0M165.3 11.8h0M175.8 16.4h0M82.4 26.3h0M245.9 24.8h0M54.3 10.7h0M35.2 2.0h0M232.6 3.0h0M166.7 10.4h0M6.7 8.7h0M197.0 3.3h0M104.5 5.8h0'/%3E%3Cpath stroke-width='1.3' d='M0.0 27.6h0M100.6 25.1h0M23.3 12.2h0M43.3 13.7h0M82.6 0.3h0M7.8 9.0h0M11.1 4.1h0M119.1 12.5h0M63.0 18.1h0M0.4 4.0h0M207.9 26.9h0M220.1 17.9h0M8.9 14.1h0M96.9 14.4h0M61.6 19.3h0M95.4 13.8h0M238.7 24.9h0M116.8 10.4h0M36.5 6.1h0M8.5 25.2h0M198.2 3.1h0M20.1 19.1h0M202.7 14.0h0M26.8 1.8h0M66.5 10.8h0M204.2 25.9h0M207.6 18.4h0M171.5 19.0h0M92.6 11.7h0M65.9 18.7h0M173.7 28.2h0M49.6 11.0h0M46.0 15.5h0M115.7 13.4h0M8.9 2.5h0M173.2 20.3h0M60.9 0.3h0M61.9 19.1h0M34.2 5.1h0M194.7 7.9h0M53.1 26.5h0M120.4 5.5h0M63.4 28.7h0M123.1 29.6h0M20.0 13.7h0M61.7 1.7h0M123.7 14.8h0M38.3 7.1h0M252.2 20.0h0M167.3 17.8h0M30.2 23.9h0M117.9 5.9h0M40.1 9.7h0M121.3 5.1h0M124.6 3.5h0M178.2 24.4h0M134.0 4.8h0M128.2 5.8h0M90.7 8.2h0M230.8 1.0h0M142.5 25.6h0M88.9 10.3h0M49.1 14.4h0M22.6 18.3h0M248.7 18.8h0M74.0 21.5h0M157.1 15.5h0M248.1 10.7h0M105.6 18.0h0M119.3 28.8h0M67.2 16.6h0M22.2 18.3h0M19.1 3.3h0M1.4 24.6h0M140.8 23.3h0M201.8 27.4h0M57.4 25.1h0M106.0 10.8h0M22.6 6.5h0M32.8 4.7h0M196.1 6.4h0M244.5 2.9h0M203.5 12.5h0M60.6 22.7h0M123.3 8.7h0M129.5 18.1h0M116.3 6.1h0M44.2 18.6h0M43.0 21.9h0M226.5 9.3h0M123.2 27.4h0M32.8 6.0h0M206.7 13.7h0M169.5 19.9h0M101.7 29.9h0M61.3 12.0h0M107.5 25.9h0M47.9 17.5h0M27.6 5.4h0M152.5 13.3h0M94.7 1.1h0M136.3 29.2h0M122.5 5.2h0M170.3 25.4h0M17.1 21.7h0M119.9 22.8h0M99.1 12.3h0M223.5 17.2h0M35.2 18.5h0M207.1 24.2h0M16.2 16.2h0M128.6 28.1h0M193.9 1.4h0M2.1 28.1h0M19.8 24.8h0M21.8 3.2h0M86.4 28.1h0M159.0 23.0h0M5.6 24.2h0M91.1 11.3h0M147.1 7.5h0M189.0 19.5h0M173.7 1.7h0M69.7 14.9h0M8.7 4.4h0M63.6 0.6h0M86.5 21.8h0M122.6 3.2h0M0.1 19.8h0M13.4 18.5h0M159.2 25.2h0M83.1 27.5h0M53.6 5.7h0M58.0 0.2h0M9.7 4.6h0M201.2 24.3h0M39.9 8.8h0M100.2 29.6h0M106.9 1.1h0M91.8 9.1h0M29.6 23.6h0M187.5 13.0h0'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cpath mask='url(%23m)' d='M0 0H300V30H0z'/%3E%3C/svg%3E") 0 0/300px 30px repeat-y,linear-gradient(90deg,#0000 300px,#000 0);-webkit-mask:var(--neve);mask:var(--neve)}
+
+/* Seções: cada fundo sobe sobre o anterior com cantos arredondados */
+section{position:relative;padding:clamp(22px,4svh,60px) var(--lado) clamp(60px,7vw,100px)}
+section>*{max-width:1240px;margin-inline:auto}
+.sabores,.travessas,.pedido,footer{position:relative;margin-top:calc(var(--canto)*-1);border-radius:var(--canto) var(--canto) 0 0}
+.travessas,.pedido{padding-bottom:calc(clamp(48px,5vw,76px) + var(--canto))}
+
+/* ---------- 2. Botões ---------- */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 30px;
+  border:0;border-radius:8px;font-weight:600;font-size:20px;line-height:1.2;text-decoration:none;text-align:center}
+.botao svg{width:26px;height:26px;flex:none}
+.claro{background:var(--marshmallow);color:var(--laco)}
+.claro:hover{background:var(--biscoito)}
+.verde{background:var(--pinheiro);color:var(--marshmallow)}
+.verde:hover{background:#06603a}
+.whats{background:#25d366;color:#06301b}
+.whats:hover{background:#4be085}
+.whats svg{width:30px;height:30px}
+
+/* Profundidade: borda de luz em cima, base mais escura e sombra no chão */
+.botao,.consultar,.tirar,.mais-uma,.seta,.tamanhos button,.qtd button{--fundo:rgb(60 14 4/.3);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -3px 0 rgb(40 8 0/.16),0 2px 3px var(--fundo),0 7px 14px -3px var(--fundo);
+  transition:background-color .25s,color .25s,translate .2s,box-shadow .2s}
+.tamanhos button,.seta,.qtd button{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 -2px 0 rgb(40 8 0/.12),0 1px 2px var(--fundo),0 4px 8px -2px var(--fundo)}
+/* Sobre o verde e o vermelho a sombra precisa ser mais forte para aparecer */
+.abertura .botao,.travessas :is(.botao,.consultar,.tirar),.aberto .tamanhos button,.aberto .detalhe .botao,footer .botao,.barra .botao{--fundo:rgb(0 0 0/.42)}
+@media (hover:hover){
+  .botao:hover,.consultar:hover,.tirar:hover,.mais-uma:hover,.seta:not(:disabled):hover,.tamanhos button:hover,.qtd button:hover{translate:0 -2px;
+    box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -3px 0 rgb(40 8 0/.16),0 3px 4px var(--fundo),0 12px 18px -4px var(--fundo)}
+}
+/* Ao apertar, o botão afunda */
+:is(.botao,.consultar,.tirar,.mais-uma,.seta:not(:disabled),.tamanhos button,.qtd button):active{translate:0 2px;box-shadow:inset 0 2px 4px rgb(40 8 0/.28),0 1px 2px var(--fundo)}
+@media (prefers-reduced-motion:reduce){:is(.botao,.consultar,.tirar,.mais-uma,.seta,.tamanhos button,.qtd button):is(:hover,:active){translate:none}}
+
+/* ---------- 3. Selos (travessas e pedido) ---------- */
 /* Papel picotado: a borda dos selos */
 .selo,.selo-pedido{
   --r:7px;
@@ -26,39 +81,141 @@ section>*{max-width:1240px;margin-inline:auto}
     linear-gradient(#000 0 0) 50%/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat;
   -webkit-mask:var(--picote);mask:var(--picote);
 }
+.selo svg,.selo-pedido svg{display:block;width:100%}
+/* Dentro do selo: fundo de aquarela e a pintura da travessa */
+.selo>span,.selo-pedido>div{background:url(imagens/aquarela/fundo.webp) center/100% 100%}
+.selo img,.selo-pedido img{display:block;width:100%;height:auto;animation:molhar .7s ease-out both}
+@keyframes molhar{from{opacity:0;filter:blur(5px)}}
+@media (prefers-reduced-motion:reduce){.selo img,.selo-pedido img{animation:none}}
+.sombra-selo{filter:drop-shadow(0 6px 7px rgb(60 14 4/.38))}
 
-/* Topo */
-.topo,.face{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;
+/* ---------- 4. Cabeçalho ---------- */
+.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:8px var(--lado);background:var(--laco);color:var(--marshmallow)}
-.marca{font:500 21px/1 var(--titulo);text-decoration:none;white-space:nowrap}
+.marca{font:400 21px/1 var(--titulo);font-synthesis:none;text-decoration:none;white-space:nowrap}
 .marca span{font:400 1.6em/1 var(--cursiva);color:var(--biscoito)}
+.topo .marca img{display:block;width:187px;height:auto}
 nav{display:flex;gap:8px}
 nav a{text-decoration:none;padding:10px 14px;white-space:nowrap}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.carrinho{display:inline-flex;align-items:center;gap:9px}
+.carrinho svg{width:26px;height:26px}
+/* Número de sobremesas no carrinho */
+.cesta{position:relative;display:inline-flex}
+.cesta:has(.conta:not([hidden])){margin-right:5px}
+.conta{position:absolute;top:-9px;right:-10px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#f0c064;color:#5c0300;font:700 13px/20px Jost,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 2px 4px rgb(0 0 0/.45)}
+@media (prefers-reduced-motion:no-preference){.conta.pulou{animation:pular .55s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes pular{0%{transform:scale(.4)}45%{transform:translateY(-5px) scale(1.4)}100%{transform:none}}
 
-.botao{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 30px;
-  border:0;border-radius:8px;font-weight:600;font-size:20px;line-height:1.2;text-decoration:none;text-align:center;transition:background-color .2s,color .2s}
-.claro{background:var(--marshmallow);color:var(--laco)}
-.claro:hover{background:var(--biscoito)}
-.verde{background:var(--pinheiro);color:var(--marshmallow)}
-.verde:hover{background:#06603a}
-.botao svg,.link-conversa svg{width:26px;height:26px;flex:none}
-.link-conversa{display:inline-flex;align-items:center;gap:10px;min-height:48px;text-underline-offset:5px}
+/* Bloco 3D com duas faces, vermelha e verde: gira ao passar de uma parte para outra (app.js) */
+.topo.bloco{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;padding:0;background:none;perspective:900px;overflow-x:clip}
+.face{position:relative;grid-area:1/1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px var(--lado);
+  background:none;color:var(--marshmallow);transform-style:preserve-3d;backface-visibility:hidden;--luz:0;--alto:0px}
+/* A cor vai além das laterais, para o bloco não mostrar as pontas ao girar */
+.face::before{content:"";position:absolute;inset:-1px -80px;backface-visibility:hidden;
+  background:linear-gradient(rgb(255 236 197/.13),#0000 12% 88%,rgb(0 0 0/.24)),linear-gradient(rgb(20 0 0/var(--luz)),rgb(20 0 0/var(--luz))),var(--laco)}
+.face.verde::before{background:linear-gradient(rgb(255 236 197/.13),#0000 12% 88%,rgb(0 0 0/.24)),linear-gradient(rgb(0 16 8/var(--luz)),rgb(0 16 8/var(--luz))),var(--pinheiro)}
+.face>*{position:relative;transform:translateZ(var(--alto))}
 
-/* Abertura */
-.abertura{background:var(--laco);color:var(--marshmallow);overflow:hidden;
-  padding-block:clamp(28px,4vw,56px) clamp(64px,7vw,100px);
-  padding-inline:max(var(--lado),calc((100% - 1240px)/2));
+@media(max-width:700px){.topo .marca img{width:146px}}
+@media(max-width:620px){
+  .topo,.face{gap:8px}
+  .topo .marca{font-size:19px}
+  nav a{padding-right:0}
+  nav a:not(:last-child){display:none}
+  .carrinho{gap:6px;padding-left:0;font-size:18px}
+  .carrinho svg{width:23px;height:23px}
+}
+@media(max-width:350px){
+  .topo,.face{padding-inline:14px}
+  .topo .marca{font-size:18px}
+  .carrinho{font-size:16px}
+}
+@media(max-height:480px) and (min-width:560px){
+  html{scroll-padding-top:46px}
+  .topo,.face{padding-block:2px}
+}
+
+/* ---------- 5. Abertura (topo da página) ---------- */
+/* Duas cores: verde com losangos atrás do nome, vermelho com estrelinhas atrás do Boas Festas */
+.abertura{position:relative;isolation:isolate;overflow:hidden;color:var(--marshmallow);
+  background:var(--laco) url(imagens/estrelas.svg) 100% 0/288px 340px;
+  padding:0 max(var(--lado),calc((100% - 1240px)/2)) calc(clamp(40px,4vw,60px) + var(--canto));
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.abertura::before{content:"";position:absolute;z-index:1;inset:0 50% 0 0;max-width:none;border-radius:0 var(--canto) 0 0;
+  background:var(--pinheiro) url(imagens/losangos.svg) 0 0/112px 160px}
 .abertura>*{margin:0;min-width:0;z-index:1}
-h1{font-size:clamp(40px,5.4vw,76px)}
+.abertura>.abertura-texto{position:relative;z-index:2}
 h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);padding:.13em 0 .1em;margin-left:-.04em}
-.abertura-texto>p{font-size:clamp(20px,1.7vw,23px);margin:14px 0 30px;max-width:24em}
-.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.abertura-texto h1{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.abertura-texto>p{font-size:clamp(20px,1.7vw,23px);font-weight:300;margin:14px 0 30px;max-width:24em;color:#fff;text-shadow:0 0 .6px #fff,0 1px 5px #00291a}
+/* Losangos que viram (app.js) */
+.losangos{position:absolute;inset:0;max-width:none;width:100%;height:100%;pointer-events:none}
+.abertura>.losangos{right:50%;width:50%;z-index:1}
+.abertura-texto>.losangos{z-index:-1}
 
+/* Botões do topo: pequenos; o de sabor com bordas assimétricas e linha vermelha */
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.acoes .botao{min-height:36px;padding:4px 13px;font-size:15px;font-weight:400;gap:6px;white-space:nowrap}
+.acoes .whats svg{width:18px;height:18px}
+.acoes .claro{position:relative;padding-inline:17px;border-radius:18px 5px 18px 5px}
+.acoes .claro::after{content:"";position:absolute;inset:3px;border:1px solid var(--laco);border-radius:15px 3px 15px 3px;pointer-events:none}
 
-/* Sabores: cards com borda ondulada. Todos têm o mesmo tamanho e só deslizam: movimento leve */
-.sabores{--fundo:var(--marshmallow);background:var(--fundo);overflow-x:clip}
+/* Vitrine: as peças voam e formam a sobremesa (topo3d.js) */
+.abertura>.cena3d{position:absolute;inset:0;max-width:none;width:100%;height:100%;z-index:1;pointer-events:none}
+.vitrine{position:relative;justify-self:center;width:min(100%,560px);text-align:center}
+.saudacao{margin:0;font:400 clamp(58px,6.4vw,92px)/1.1 var(--cursiva);color:#ffdf9c}
+.palco{position:relative;display:block;width:100%;aspect-ratio:1/.64;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:#0000}
+.chao{position:absolute;left:6%;right:6%;bottom:-2%;height:20%;background:radial-gradient(50% 50%,rgb(30 2 0/.62),#0000);opacity:0}
+.foto-parada{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.sem3d .foto-parada{display:block}
+.sem3d .chao{opacity:1}
+.sem3d .cena3d,.sem3d .dica-topo{display:none}
+.legenda-topo{margin:10px -40px 0}
+.legenda-topo p{margin:0}
+.nome-topo{white-space:nowrap;font:400 clamp(16px,4.7vw,27px)/1.2 var(--titulo);color:#fff;transition:opacity .35s,transform .35s}
+.nome-topo.trocando{opacity:0;transform:translateY(8px)}
+.legenda-topo .dica-topo{margin-top:4px;font:200 17px/1.3 var(--etapas);letter-spacing:.05em;color:#fff}
+
+/* Enfeites pendurados no canto direito */
+.abertura>.varal{position:absolute;top:0;right:0;z-index:3;width:clamp(112px,13.6vw,250px);max-width:none;height:auto;overflow:visible;pointer-events:none}
+.varal path{fill:none;stroke:#d9b478;stroke-width:1.4;stroke-linecap:round}
+.enfeite{pointer-events:auto;cursor:pointer}
+
+@media(min-width:821px){
+  .abertura{padding-top:clamp(16px,3svh,50px);padding-bottom:calc(clamp(14px,3svh,50px) + var(--canto))}
+  .vitrine{width:min(100%,620px,max(300px,(100svh - 355px)/.64))}
+}
+/* Com o topo em duas colunas o nome acompanha a metade da tela */
+@media (min-width:821px),(max-height:480px) and (orientation:landscape){.nome-topo{font-size:clamp(16px,2.6vw,27px)}}
+@media(max-width:820px){
+  .abertura{grid-template-columns:minmax(0,1fr);gap:34px}
+  .abertura::before{display:none}
+  .abertura-texto{margin-inline:calc(var(--lado)*-1);padding:34px var(--lado) 44px;border-radius:0 0 var(--canto) var(--canto);
+    background:var(--pinheiro) url(imagens/losangos.svg) 50% 0/98px 140px}
+  .abertura>.varal{width:clamp(96px,30vw,225px)}
+}
+@media(max-width:620px){
+  .acoes{gap:6px}
+  .acoes .botao{min-height:40px;padding-inline:9px;gap:5px;font-size:14px}
+  .acoes .claro{padding-inline:11px}
+}
+@media(max-width:350px){
+  .acoes .botao{padding-inline:7px;font-size:13px}
+  .acoes .claro{padding-inline:9px}
+}
+@media (max-height:480px) and (orientation:landscape){.abertura>.varal{width:12vw}}
+/* Deitado ou tablet pequeno: nome de um lado, sobremesa do outro */
+@media(min-width:640px) and (max-width:820px) and (max-height:480px){
+  .abertura{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .abertura-texto{align-self:stretch;margin-right:0;border-radius:0 0 var(--canto) 0;padding-block:20px}
+  .vitrine{width:min(100%,330px)}
+  .saudacao{font-size:46px}
+}
+
+/* ---------- 6. Sabores: cards com borda ondulada que deslizam para o lado ---------- */
+.sabores{--fundo:var(--marshmallow);background:var(--fundo);overflow-x:clip;padding-top:clamp(14px,2.4svh,56px);padding-bottom:calc(clamp(14px,3svh,50px) + var(--canto))}
+.sabores h2{font-size:clamp(21px,min(6vw,6svh),50px)}
 .sabores h2,.pedido h2{color:var(--pinheiro)}
 .catalogo{margin-top:clamp(10px,2svh,22px)}
 .lista-sabores{--largura:min(320px,36vw);--passo:calc(var(--largura)*.9 + 10px);--tempo:.55s cubic-bezier(.22,.7,.3,1);
@@ -71,6 +228,8 @@ h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);p
   will-change:transform;transition:transform var(--tempo),opacity var(--tempo)}
 .arrastando .sabor{transition:none}
 .sabor[style*="--longe: 3"],.sabor[style*="--longe: 4"]{opacity:0;pointer-events:none}
+.sabor:not(.aberto){cursor:pointer}
+.sabor.aberto{color:var(--marshmallow)}
 /* Bolinhas em volta formam a borda de biscoito: bege embaixo, vermelho por cima no escolhido */
 .sabor::before,.sabor::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--biscoito);
   --onda:radial-gradient(50% 50%,#000 96%,#0000) 0 0/calc(var(--r)*2) calc(var(--r)*2) round,linear-gradient(#000 0 0) 50%/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat;
@@ -78,444 +237,216 @@ h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);p
 .sabor::after{background:var(--laco);opacity:0;transition:opacity .35s}
 .sabor.aberto::after{opacity:1}
 .linha{position:absolute;inset:12px;border:1px solid #c98a5e;border-radius:34px 8px 34px 8px;opacity:.6;pointer-events:none}
-.sabor:not(.aberto){cursor:pointer}
-.sabor.aberto{color:var(--marshmallow)}
+
+/* Foto e nome */
 .cabeca{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:inherit}
+/* A borda é recortada, então a sombra vem de uma placa escondida atrás (leve: não pesa ao deslizar) */
+.cabeca::before{content:"";position:absolute;z-index:-2;inset:9px;border-radius:12px;box-shadow:0 3px 8px 4px rgb(60 14 4/.26),0 18px 28px 2px rgb(60 14 4/.3);transition:opacity .35s}
+.sabor:not(.aberto) .cabeca::before{opacity:.6}
 .janela{display:block;overflow:hidden;border-radius:28px 5px 28px 5px;background:#fff}
 .janela img{display:block;width:100%;height:clamp(100px,22.5svh,200px);object-fit:contain}
-.cabeca .nome{display:flex;align-items:center;min-height:2.3em;margin:8px 6px 0;font:600 22px/1.15 var(--titulo);overflow-wrap:break-word}
+.cabeca .nome{display:flex;align-items:center;min-height:2.4em;margin:8px 6px 0;overflow-wrap:break-word}
+
+/* Descrição, tamanhos e botão */
 .detalhe{display:flex;flex-direction:column;flex:1;padding:0 6px 4px}
-.detalhe p{margin:3px 0 10px;font-size:17px;line-height:1.3}
-.tamanhos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.tamanhos button{display:grid;justify-items:center;align-content:center;min-height:54px;padding:4px;border:1px solid currentColor;border-radius:18px 6px 18px 6px;background:none;line-height:1.2;transition:background-color .2s}
-.tamanhos button:hover{background:rgb(255 251 233/.18)}
-.tamanhos b{font-size:16px;font-weight:500;white-space:nowrap}
-.tamanhos i{display:block;font-style:normal;font-size:15px}
-.tamanhos span{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tamanhos [aria-pressed=true],.tamanhos [aria-pressed=true]:hover{background:var(--marshmallow);border-color:var(--marshmallow);color:var(--laco)}
-.tamanhos [aria-pressed=true] b::before{content:"✓\a0"}
-.detalhe .botao{width:100%;min-height:44px;margin-top:9px;padding:6px 10px;border-radius:22px;font-size:18px;background:#fff6df;color:var(--laco)}
-.aberto .detalhe .botao{background:var(--biscoito)}
-.aberto .detalhe .botao:hover{background:var(--marshmallow)}
+.detalhe p{margin:3px 0 10px;font-size:17px;font-weight:300;line-height:1.3}
+.aberto .detalhe p{color:#fff;opacity:1;text-shadow:0 0 .6px #fff}
+.detalhe small{display:block;margin-top:4px;font-size:17px}
+.tamanhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.tamanhos button{display:grid;justify-items:center;align-content:center;min-height:54px;padding:7px 2px;border:1px solid currentColor;border-radius:14px 5px 14px 5px;background:#fff3d8;line-height:1.2}
+.tamanhos button:hover{background:#fffaf0}
+.aberto .tamanhos button{background:#a5170d}
+.aberto .tamanhos button:hover{background:#b3241a}
+.tamanhos em{font-style:normal;font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
+.tamanhos span{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tamanhos [aria-pressed=true],.tamanhos [aria-pressed=true]:hover,.aberto .tamanhos [aria-pressed=true],.aberto .tamanhos [aria-pressed=true]:hover{background:var(--marshmallow);border-color:var(--marshmallow);color:var(--laco)}
+/* Quantas pessoas cada tamanho serve, embaixo de cada botão */
+.detalhe .serve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px;font-size:13px;line-height:1.2;text-align:center;opacity:.9}
+/* "Quero este sabor": dourado no card bege, verde no card vermelho */
+.detalhe .botao{align-self:center;width:auto;min-height:40px;margin-top:12px;padding:4px 22px;border-radius:20px;background:#f0c064;color:var(--cacau);font:400 17px/1.2 var(--titulo);font-synthesis:none;transition:background-color .35s,color .35s}
+.aberto .detalhe .botao{font-weight:600;background:var(--pinheiro);color:var(--marshmallow)}
+.aberto .detalhe .botao:hover{background:#06583a}
+
+/* Setas e pontinhos */
 .dica{margin-top:8px;text-align:center;font-size:16px}
 .controles{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
-.seta{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--biscoito);color:var(--laco);display:grid;place-items:center;transition:background-color .2s}
+.seta{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--biscoito);color:var(--laco);display:grid;place-items:center}
 .seta:hover{background:#ffdf9f}
-.seta:disabled{opacity:.35;background:var(--biscoito);cursor:default}
+.seta:disabled{opacity:.35;background:var(--biscoito);cursor:default;box-shadow:none}
 .controles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pontinhos{display:flex}
 .pontinhos button{width:30px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
-.pontinhos button::before{content:"";width:10px;height:10px;border-radius:50%;background:#dcb98a}
+.pontinhos button::before{content:"";width:10px;height:10px;border-radius:50%;background:#dcb98a;box-shadow:0 1px 2px rgb(60 14 4/.35)}
 .pontinhos [aria-current=true]::before{background:var(--laco);scale:1.35}
+
 /* Telas largas: 5 cards inteiros. Médias: 3. Celular: 1, com a pontinha do anterior e do próximo. */
 @media(max-width:1349px){.sabor[style*="--longe: 2"]{opacity:0;pointer-events:none}}
 @media(max-width:759px){
   .lista-sabores{--largura:min(320px,84vw);--passo:min(calc(50vw + var(--largura)*.44 - 18px),calc(var(--largura)*.94 + 40px))}
   .sabor{transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--perto)*.12))}
 }
+@media(max-width:359px){
+  .tamanhos{gap:4px}
+  .tamanhos button{padding-inline:0}
+  .tamanhos span{font-size:13px}
+  .tamanhos em{font-size:15px}
+  .detalhe .serve{gap:4px;font-size:12px}
+}
 /* Celular deitado: foto de um lado, escolhas do outro */
 @media(max-height:480px) and (min-width:560px){
   .lista-sabores{--largura:min(540px,84vw);--passo:min(calc(50vw + var(--largura)*.44 - 18px),calc(var(--largura)*.94 + 40px))}
-  .sabor{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--perto)*.12))}
-  .janela img{height:34svh}
+  .sabor{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 18px;transform:translate3d(calc(var(--d)*var(--passo) + var(--arraste,0px)),0,0) scale(calc(1 - var(--perto)*.12))}
+  .sabores{padding-top:8px}
+  .sabores h2{font-size:20px}
+  .catalogo{margin-top:4px}
+  .linha{inset:9px}
+  .janela img{height:30svh}
+  .cabeca .nome{margin-top:4px}
+  .detalhe p{margin:0 0 4px;font-size:16px;line-height:1.25}
+  .tamanhos button{min-height:46px}
+  .detalhe .botao{min-height:36px;margin-top:6px}
+  .dica{display:none}
+  .seta,.pontinhos button{height:40px}
+}
+/* Celular baixinho em pé */
+@media(max-height:600px) and (max-width:559px){
+  .dica{display:none}
+  .janela img{height:88px}
+  .tamanhos button{min-height:50px}
+  .cabeca .nome{margin-top:6px}
 }
 
-/* Travessas */
+/* ---------- 7. Travessas ---------- */
 .travessas{--fundo:var(--pinheiro);background:var(--fundo);color:var(--marshmallow)}
-.apoio{margin-top:14px;font-size:21px}
-.lista-travessas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;margin-block:38px 44px}
-.travessa{display:flex;flex-direction:column}
-.travessa>[role=radio]{border:0;padding:0;background:none;text-align:left;width:100%}
+.apoio{margin-top:14px;font-size:21px;color:#fff;opacity:1;text-shadow:0 0 .6px #fff}
+.lista-travessas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3svh,34px) clamp(12px,1.8vw,24px);
+  max-width:min(1240px,max(720px,165svh));margin-block:clamp(16px,3svh,38px) clamp(20px,4svh,44px);margin-left:max(0px,calc((100% - 1240px)/2))}
+.travessa{display:flex;flex-direction:column;justify-content:flex-start}
+.travessa>[role=radio]{position:relative;isolation:isolate;flex:none;width:100%;margin-bottom:12px;border:0;padding:0;background:none;text-align:left}
+/* Sombra: placa quadrada escondida atrás do selo */
+.travessa>[role=radio]::before{content:"";position:absolute;z-index:-1;inset:7px 7px auto;aspect-ratio:1;box-shadow:0 3px 7px 4px rgb(0 0 0/.3),0 14px 22px 2px rgb(0 0 0/.42)}
 .selo{display:block;padding:18px;background:var(--biscoito);transition:background-color .2s}
-.selo>span{display:block;position:relative;background:var(--laco);padding:12px 10px 34px}
-.selo svg,.selo-pedido svg{display:block;width:100%}
-.travessa>[role=radio]:hover .selo{background:var(--marshmallow)}
-.travessa .nome{display:block;margin-top:12px;font:600 22px/1.2 var(--titulo)}
-.travessa .valor{display:block;margin-top:4px;font-weight:500}
-[aria-checked=true] .selo{background:var(--marshmallow)}
+.selo>span{display:grid;align-content:center;position:relative;aspect-ratio:1/1;padding:0 4% 8%}
+.travessa>[role=radio]:hover .selo,[aria-checked=true] .selo{background:var(--marshmallow)}
 [aria-checked=true] .selo>span::after{content:"✓ Escolhida";position:absolute;inset:auto 0 0;padding:4px;background:var(--marshmallow);color:var(--laco);font-weight:600;font-size:18px;line-height:1.3;text-align:center}
+.travessa .nome{display:block;margin-top:12px;font-size:19px;overflow-wrap:break-word}
+.travessa .ml{display:block;margin-top:3px;font-size:17px;font-weight:600;line-height:1.25;color:var(--biscoito)}
+.travessa .valor{display:block;margin-top:4px;font-weight:300;color:#fff;opacity:1;text-shadow:0 0 .6px #fff}
+/* Consultar no WhatsApp e tirar a travessa */
+.consultar,.tirar{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.consultar{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--biscoito);color:var(--laco)}
+.consultar svg{width:1.25em;height:1.25em;flex:none}
+.consultar:hover{background:var(--marshmallow)}
+.travessa .consultar{margin-top:auto}
+.tirar{display:none;border:2px solid var(--marshmallow);background:#0c5737}
+.tirar:hover{background:var(--marshmallow);color:var(--pinheiro)}
+.travessa .tirar{margin:0 0 8px}
+[aria-checked=true]~.tirar{display:block}
 
-/* Pedido: cartão-postal */
+@media(max-width:1000px){.lista-travessas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .travessas>.botao{width:100%}
+  .selo{padding:13px;--r:5px}
+}
+@media(min-width:600px) and (max-width:1000px){
+  .lista-travessas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .selo{padding:12px;--r:5px}
+  .travessa .valor{font-size:17px}
+  .consultar,.tirar{min-height:46px;margin-top:8px;padding:6px 8px;font-size:17px;line-height:1.2}
+}
+@media(max-width:559px){.travessa .nome{font-size:17px}}
+
+/* ---------- 8. Pedido: cartão-postal ---------- */
 .pedido{--fundo:var(--biscoito);background:var(--fundo)}
-.postal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:38px;background:var(--marshmallow);border-radius:6px;padding-block:clamp(22px,3.4vw,48px)}
+.postal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:clamp(16px,3svh,38px);padding-block:clamp(18px,3.4svh,48px);background:var(--marshmallow);border-radius:6px;
+  box-shadow:0 2px 4px rgb(60 14 4/.16),0 18px 34px -8px rgb(60 14 4/.34)}
 .postal>div{padding-inline:clamp(20px,3.4vw,48px)}
 .postal-envio{border-left:2px solid var(--biscoito)}
+/* Sobremesas do pedido */
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding-bottom:20px;margin-bottom:20px;border-bottom:2px solid var(--biscoito)}
-.item h3{font:600 24px/1.2 var(--titulo);color:var(--laco)}
+.item h3{color:var(--laco)}
 .item .preco{font-weight:600;font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .item p{grid-column:1/-1}
 .qtd{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:8px}
-.qtd button{min-width:48px;height:48px;padding:0 12px;border:2px solid var(--pinheiro);border-radius:8px;background:none;color:var(--pinheiro);font-weight:600}
+.qtd button{min-width:48px;height:48px;padding:0 12px;border:2px solid var(--pinheiro);border-radius:8px;background:#fff;color:var(--pinheiro);font-weight:600}
 .qtd button:hover{background:var(--pinheiro);color:var(--marshmallow)}
 .qtd b{min-width:1.4em;text-align:center;font-size:22px}
 .vazio{font-size:21px}
 .vazio a{display:inline-block;margin-top:10px;font-weight:600;color:var(--laco);text-underline-offset:5px}
-.mais-uma{min-height:52px;padding:8px 0;border:0;background:none;font-weight:600;color:var(--pinheiro);text-decoration:underline;text-underline-offset:5px}
-.selo-pedido{width:170px;margin:0 0 20px auto;padding:13px;background:var(--pinheiro);--r:6px}
-.selo-pedido>div{background:var(--laco);padding:6px}
+.mais-uma{min-height:52px;padding:8px 20px;border:0;border-radius:8px;background:var(--biscoito);font-weight:600;color:var(--pinheiro);text-decoration:none;text-underline-offset:5px}
+.mais-uma:hover{background:#ffdf9f}
+/* Pedido guardado no aparelho */
+.guardado{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:18px;font-size:16px}
+.limpar{min-height:44px;padding:4px 0;border:0;background:none;color:var(--laco);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.limpar.certeza{padding-inline:14px;border-radius:8px;background:var(--laco);color:var(--marshmallow);text-decoration:none}
+/* Selo, total e envio */
+.selo-pedido{--r:6px;width:clamp(110px,20svh,170px);margin:0 0 14px auto;padding:13px;background:var(--pinheiro)}
+.selo-pedido>div{display:grid;place-content:center;aspect-ratio:1/.92;padding:0 4%}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;font-size:22px}
-.total strong{font:600 38px/1 var(--titulo);color:var(--pinheiro);font-variant-numeric:lining-nums}
+.total strong{font:600 38px/1 Jost,sans-serif;color:var(--pinheiro);font-variant-numeric:lining-nums;text-shadow:1px 3px 3px rgb(60 14 4/.22)}
+/* Campo do nome: moldura em relevo com o fundo afundado */
 label{display:block;margin-bottom:6px;font-weight:500}
+.postal-envio label{color:var(--pinheiro);font-weight:600}
 input{width:100%;height:56px;padding:0 16px;border:2px solid var(--cacau);border-radius:8px;background:#fff;margin-bottom:16px}
+#nome{min-height:56px;padding:10px 18px;border:3px solid #f3d9a4;border-radius:18px 6px 18px 6px;background:linear-gradient(#f6ead0,#fffdf6 45%);color:var(--cacau);caret-color:var(--laco);
+  box-shadow:inset 0 3px 6px rgb(60 14 4/.28),inset 0 0 0 1.5px rgb(110 55 20/.8),0 1px 0 #fff,0 2px 3px rgb(60 14 4/.28),0 7px 14px -3px rgb(60 14 4/.3);transition:border-color .2s,box-shadow .2s}
+#nome:hover{border-color:#f0c064}
+#nome:focus{border-color:var(--pinheiro);outline:3px solid rgb(240 192 100/.75);outline-offset:1px;
+  box-shadow:inset 0 2px 4px rgb(60 14 4/.2),0 3px 4px rgb(60 14 4/.28),0 12px 18px -4px rgb(60 14 4/.34)}
 .enviar{width:100%;padding-inline:16px}
 .enviar.parado{background:#dfe3d3;color:var(--pinheiro)}
+.enviar.whats.parado{background:#bfe8cd}
 .nota{margin-top:12px;font-size:18px}
+/* Balão de entrega grátis, apontando para o botão do WhatsApp */
+.balao{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0 20px;padding:12px 18px 12px 14px;border-radius:22px 8px 22px 8px;background:var(--pinheiro);color:var(--marshmallow);font-size:17px;line-height:1.3;box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 2px 3px rgb(60 14 4/.3),0 8px 16px -4px rgb(60 14 4/.35);transform-origin:50% 100%}
+.balao::before{content:"";position:absolute;inset:4px;border:1px dashed rgb(255 236 197/.5);border-radius:18px 5px 18px 5px;pointer-events:none}
+.balao::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);margin-left:-12px;border:12px solid transparent;border-top-color:var(--pinheiro);border-bottom:0}
+.balao svg{flex:none;width:58px;height:auto}
+.balao b{display:block;font:400 23px/1.15 var(--titulo);color:#ffdf9c}
 
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:36px var(--lado);background:var(--laco);color:var(--marshmallow)}
+@media(max-width:820px){
+  .postal{grid-template-columns:minmax(0,1fr)}
+  .postal-envio{border-left:0;padding-top:24px}
+}
+@media(max-width:620px){.selo-pedido{margin-inline:auto}}
+@media(max-width:350px){.postal>div{padding-inline:14px}}
 
+/* ---------- 9. Barra do pedido e rodapé ---------- */
 .barra{position:fixed;inset:auto 0 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:12px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--laco);color:var(--marshmallow);border-top:2px solid var(--biscoito)}
 .barra div{line-height:1.25}
 .barra span{display:block;font-size:17px}
 .barra strong{font-size:23px;font-weight:600}
 .barra .botao{min-height:56px;padding-inline:24px}
-
-
-@media(max-width:1000px){
-  .lista-travessas{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
-}
-@media(max-width:820px){
-  .abertura{grid-template-columns:minmax(0,1fr);gap:34px}
-  .postal{grid-template-columns:minmax(0,1fr)}
-  .postal-envio{border-left:0;padding-top:24px}
-}
-@media(max-width:620px){
-  nav a:not(:last-child){display:none}
-  nav a{padding-right:0}
-  .topo .marca{font-size:20px}
-  .acoes .botao,.travessas>.botao{width:100%}
-  .selo{padding:13px;--r:5px}
-  .selo>span{padding:8px 5px 32px}
-  .travessa .nome{font-size:20px}
-  .selo-pedido{margin-inline:auto}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-/* Ajustes: WhatsApp, carrinho, consultar e tirar travessa */
-.whats{background:#25d366;color:#06301b}
-.whats:hover{background:#4be085}
-.whats svg{width:30px;height:30px}
-.enviar.whats.parado{background:#bfe8cd}
-.carrinho{display:inline-flex;align-items:center;gap:9px}
-.carrinho svg{width:26px;height:26px}
-/* Número de sobremesas no carrinho */
-.cesta{position:relative;display:inline-flex}
-.conta{position:absolute;top:-9px;right:-10px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#f0c064;color:#5c0300;font:700 13px/20px Jost,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 2px 4px rgb(0 0 0/.45)}
-.cesta:has(.conta:not([hidden])){margin-right:5px}
-@media (prefers-reduced-motion:no-preference){.conta.pulou{animation:pular .55s cubic-bezier(.3,1.6,.5,1)}}
-@keyframes pular{0%{transform:scale(.4)}45%{transform:translateY(-5px) scale(1.4)}100%{transform:none}}
-.consultar,.tirar{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
-.consultar{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--biscoito);color:var(--laco)}
-.consultar svg{width:1.25em;height:1.25em;flex:none}
-.consultar:hover{background:var(--marshmallow)}
-.tirar{display:none;border:2px solid var(--marshmallow);background:none}
-.tirar:hover{background:var(--marshmallow);color:var(--pinheiro)}
-[aria-checked=true]~.tirar{display:block}
-@media(max-width:620px){
-  .topo,.face{gap:8px}
-  .topo .marca{font-size:19px}
-  .carrinho{gap:6px;padding-left:0;font-size:18px}
-  .carrinho svg{width:23px;height:23px}
-}
-.detalhe small{display:block;margin-top:4px;font-size:17px}
-
-/* Efeito ao rolar: cada parte surge quando entra na tela */
-@media(prefers-reduced-motion:no-preference){
-  .espera{opacity:0}
-  .surge{animation:ao-rolar .75s cubic-bezier(.2,.8,.2,1) var(--atraso,0s) both}
-  @keyframes ao-rolar{from{opacity:0;translate:0 44px}}
-}
-
-/* Divisão das cores: cada fundo sobe sobre o anterior com cantos arredondados */
-:root{--canto:clamp(36px,5vw,72px)}
-.sabores,.travessas,.pedido,footer{position:relative;margin-top:calc(var(--canto)*-1);border-radius:var(--canto) var(--canto) 0 0}
-.abertura{padding-bottom:calc(clamp(40px,4vw,60px) + var(--canto))}
-.sabores,.travessas,.pedido{padding-bottom:calc(clamp(48px,5vw,76px) + var(--canto))}
-
-/* Topo em duas cores: verde atrás do nome, vermelho atrás do Boas Festas */
-.abertura::before{content:"";position:absolute;z-index:0;inset:0 50% 0 0;max-width:none;background:var(--pinheiro);border-radius:0 var(--canto) 0 0}
-@media(max-width:820px){
-  .abertura{padding-top:0}
-  .abertura::before{display:none}
-  .abertura-texto{margin-inline:calc(var(--lado)*-1);padding:34px var(--lado) 44px;background:var(--pinheiro);border-radius:0 0 var(--canto) var(--canto)}
-}
-
-/* Estampa de losangos atrás do nome */
-.abertura{isolation:isolate}
-.abertura::before{z-index:1;background:var(--pinheiro) url(imagens/losangos.svg) 0 0/112px 160px}
-@media(max-width:820px){.abertura-texto{background:var(--pinheiro) url(imagens/losangos.svg) 50% 0/98px 140px}}
-
-/* Vermelho liso com estrelinhas atrás do Boas Festas */
-.abertura{background:var(--laco) url(imagens/estrelas.svg) 100% 0/288px 340px}
-
-/* Botões do topo: menores; o de sabor com bordas assimétricas e linha vermelha */
-.acoes{gap:10px 12px}
-.acoes .botao{min-height:36px;padding:4px 13px;font-size:15px;gap:6px;white-space:nowrap}
-.acoes .whats svg{width:18px;height:18px}
-.acoes .claro{position:relative;padding-inline:17px;border-radius:18px 5px 18px 5px}
-.acoes .claro::after{content:"";position:absolute;inset:3px;border:1px solid var(--laco);border-radius:15px 3px 15px 3px;pointer-events:none}
-@media(max-width:620px){
-  .acoes{gap:6px}
-  .acoes .whats svg{width:18px;height:18px}
-  .acoes .botao{width:auto;min-height:40px;padding-inline:9px;gap:5px;font-size:14px}
-  .acoes .claro{padding-inline:11px}
-}
-
-/* Cabe na tela: tamanhos que acompanham também a altura */
-section{padding-top:clamp(22px,4svh,60px)}
-.sabores h2{font-size:clamp(21px,min(6vw,6svh),50px)}
-.sabores{padding-top:clamp(14px,2.4svh,56px);padding-bottom:calc(clamp(14px,3svh,50px) + var(--canto))}
-@media(min-width:821px){
-  .abertura{padding-top:clamp(16px,3svh,50px);padding-bottom:calc(clamp(14px,3svh,50px) + var(--canto))}
-}
-/* A frase e o quadrinho do topo crescem e diminuem junto com o selo */
-/* Travessas e pedido: proporcionais à tela */
-.lista-travessas{max-width:min(1240px,max(720px,165svh));margin-block:clamp(16px,3svh,38px) clamp(20px,4svh,44px);gap:clamp(18px,3svh,34px) clamp(12px,1.8vw,24px)}
-.travessa{justify-content:flex-start}
-.travessa>[role=radio]{flex:none}
-.postal{margin-top:clamp(16px,3svh,38px);padding-block:clamp(18px,3.4svh,48px)}
-.selo-pedido{width:clamp(110px,20svh,170px);margin-bottom:14px}
-@media(min-width:600px) and (max-width:1000px){
-  .lista-travessas{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .selo{padding:12px;--r:5px}
-  .selo>span{padding:8px 5px 32px}
-  .travessa .nome{font-size:18px}
-  .travessa .valor{font-size:17px}
-  .consultar,.tirar{min-height:46px;margin-top:8px;padding:6px 8px;font-size:17px;line-height:1.2}
-}
-/* Celulares bem estreitos */
-@media(max-width:350px){
-  .topo,.face{padding-inline:14px}
-  .topo .marca{font-size:18px}
-  .carrinho{font-size:16px}
-  .acoes .botao{padding-inline:7px;font-size:13px}
-  .acoes .claro{padding-inline:9px}
-  .postal>div{padding-inline:14px}
-}
-/* Celular deitado */
-@media(max-height:480px) and (min-width:560px){
-  .topo,.face{padding-block:2px}
-  html{scroll-padding-top:46px}
-  .dica{display:none}
-  .sabores{padding-top:8px}
-  .sabores h2{font-size:20px}
-  .catalogo{margin-top:4px}
-  .sabor{padding:14px 18px}
-  .linha{inset:9px}
-  .janela img{height:30svh}
-  .cabeca .nome{margin-top:4px;font-size:19px}
-  .detalhe p{margin:0 0 4px;font-size:16px;line-height:1.25}
-  .tamanhos button{min-height:46px}
-  .detalhe .botao{min-height:40px;margin-top:6px}
-  .seta,.pontinhos button{height:40px}
-}
-/* Deitado ou tablet pequeno: nome de um lado, sobremesa do outro */
-@media(min-width:640px) and (max-width:820px) and (max-height:480px){
-  .abertura{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-  .abertura-texto{align-self:stretch;margin-right:0;border-radius:0 0 var(--canto) 0;padding-block:20px}
-}
-/* Retoques */
-.lista-travessas{margin-left:max(0px,calc((100% - 1240px)/2))}
-.travessa>[role=radio]{margin-bottom:12px}
-.travessa .consultar{margin-top:auto}
-.travessa .tirar{margin:0 0 8px}
 @media(max-height:760px){
+  body.com-barra{padding-bottom:60px}
   .barra{padding-block:6px max(6px,env(safe-area-inset-bottom))}
   .barra .botao{min-height:46px;padding-block:6px}
-  body.com-barra{padding-bottom:60px}
 }
-@media(max-height:600px) and (max-width:559px){
-  .dica{display:none}
-  .janela img{height:88px}
-  .tamanhos button{min-height:50px}
-  .cabeca .nome{min-height:0;margin-top:6px}
-}
-/* Botão do sabor: menor, dourado e com a letra dos títulos */
-.detalhe .botao,.aberto .detalhe .botao{align-self:center;width:auto;min-height:40px;margin-top:12px;padding:4px 22px;border-radius:20px;background:#f0c064;color:var(--cacau);font:600 17px/1.2 var(--titulo)}
-.aberto .detalhe .botao:hover{background:#f8d488}
-@media(max-height:480px) and (min-width:560px){.detalhe .botao,.aberto .detalhe .botao{min-height:36px;margin-top:6px}}
-/* No card vermelho (escolhido) o botão fica verde */
-.detalhe .botao{transition:background-color .35s,color .35s}
-.aberto .detalhe .botao{background:var(--pinheiro);color:var(--marshmallow)}
-.aberto .detalhe .botao:hover{background:#06583a}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:36px var(--lado);background:var(--laco);color:var(--marshmallow)}
+.floquinho{position:fixed;z-index:30;width:18px;height:18px;margin:-9px;color:var(--marshmallow);pointer-events:none}
 
-/* Letras natalinas: Berkshire Swash nos títulos */
-h1,h2,.marca,.nome,.item h3,.detalhe .botao{font-synthesis:none;font-weight:400}
-.total strong{font-family:Jost,sans-serif;font-weight:600}
-
-/* Besley nos nomes dos sabores e das travessas; Antonio (a Anton fina) nos títulos das etapas e nas frases logo abaixo */
-.cabeca .nome,.travessa .nome,.item h3{font-family:Besley,Georgia,serif;font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em}
-.cabeca .nome{min-height:2.4em}
-h2,.apoio,.dica{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:400}
-h2{font-weight:300}
-h2{letter-spacing:.01em;line-height:1.2}
-.apoio,.dica{letter-spacing:.035em}
-
-/* Degradê de neve nos nomes: pontinhos à esquerda que somem até a letra ficar cheia */
-.cabeca .nome,.travessa .nome,.item h3{padding-block:.1em .14em;--neve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='30'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ddd'/%3E%3Cstop offset='.65' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='300' height='30'%3E%3Cpath fill='url(%23g)' d='M0 0H300V30H0z'/%3E%3Cg stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='.9' d='M89.3 12.9h0M17.6 8.2h0M16.5 11.0h0M121.7 8.5h0M70.0 27.2h0M119.0 21.2h0M105.2 9.9h0M0.5 18.5h0M146.8 20.6h0M35.5 14.7h0M191.1 27.7h0M56.4 29.1h0M79.9 6.7h0M15.7 23.1h0M149.5 1.0h0M11.1 26.5h0M119.5 7.0h0M126.8 6.0h0M40.6 14.9h0M197.9 12.9h0M204.3 28.8h0M25.5 0.3h0M57.6 4.0h0M81.8 19.4h0M94.3 0.1h0M107.3 2.4h0M169.0 26.2h0M130.2 11.9h0M35.1 18.8h0M177.5 22.5h0M75.3 6.7h0M15.8 20.7h0M197.9 24.1h0M215.9 4.6h0M13.3 2.8h0M51.4 2.0h0M129.3 16.3h0M36.6 2.0h0M37.6 1.6h0M97.3 25.9h0M58.7 0.7h0M48.4 6.3h0M46.4 1.6h0M27.4 19.0h0M29.9 25.2h0M11.2 3.1h0M55.7 24.4h0M285.3 9.2h0M170.2 13.2h0M134.0 13.0h0M234.3 25.2h0M87.0 2.2h0M42.3 22.8h0M21.8 5.4h0M2.9 3.4h0M26.4 8.6h0M202.7 18.9h0M48.1 26.7h0M228.0 16.8h0M274.6 27.5h0M109.0 21.0h0M23.8 9.1h0M116.8 0.4h0M240.4 24.6h0M121.2 1.3h0M9.7 4.6h0M108.3 16.1h0M0.6 15.4h0M46.5 14.9h0M30.3 0.7h0M20.2 10.8h0M151.1 21.8h0M4.3 1.2h0M123.4 25.5h0M73.3 18.1h0M105.1 15.5h0M15.4 8.1h0M37.8 17.5h0M33.9 15.0h0M210.5 22.2h0M14.7 14.3h0M29.4 16.1h0M47.4 22.2h0M55.1 17.0h0M56.9 22.0h0M75.4 25.7h0M137.1 15.0h0M9.3 14.8h0M151.6 9.6h0M149.5 22.6h0M43.4 27.2h0M1.0 13.0h0M216.4 15.0h0M114.9 6.4h0M170.8 29.4h0M58.3 17.6h0M226.9 24.6h0M178.3 19.1h0M79.9 9.7h0M153.2 24.4h0M191.6 25.3h0M28.3 26.8h0M65.6 3.8h0M148.7 1.7h0M212.2 6.9h0M57.4 13.5h0M176.7 26.5h0M199.9 21.7h0M190.0 24.6h0M89.2 23.8h0M2.9 29.4h0M55.7 29.0h0M66.5 0.5h0M27.9 3.5h0M63.1 6.1h0M210.3 16.7h0M23.9 8.7h0M79.1 10.4h0M206.6 13.3h0M282.9 10.9h0M149.5 24.3h0M53.7 9.5h0M112.9 26.1h0M24.3 6.4h0M268.0 3.8h0M39.4 14.4h0M278.9 15.4h0M10.9 25.9h0M186.7 25.5h0M121.6 13.9h0M42.8 12.3h0M245.4 27.3h0M253.8 26.8h0M114.7 16.5h0M22.8 9.9h0M29.0 28.2h0M21.3 9.4h0M72.8 22.6h0M83.0 9.5h0M243.5 12.9h0M136.3 15.9h0M130.4 18.4h0M204.8 23.1h0M113.5 27.3h0M89.5 19.7h0M126.2 15.5h0M110.0 15.2h0M230.0 2.3h0M15.1 5.8h0M114.6 16.6h0M215.0 13.7h0M222.9 1.6h0M46.6 4.3h0M22.4 14.7h0M45.8 0.6h0M73.4 9.0h0M118.2 18.6h0M88.5 2.6h0M8.9 27.4h0M26.9 0.6h0M49.4 24.7h0M30.8 11.2h0M94.0 5.3h0M241.0 14.3h0M56.0 14.5h0M1.0 8.3h0M207.7 8.0h0M13.8 10.3h0M85.9 25.6h0M157.1 21.2h0M129.4 7.4h0M78.1 21.0h0M32.1 11.1h0M24.5 23.1h0M66.6 17.7h0M86.9 6.9h0M52.9 24.1h0M297.9 18.6h0M10.5 13.6h0M93.8 14.8h0M46.6 16.3h0M55.1 25.8h0M94.2 29.7h0M120.9 14.8h0M32.2 4.5h0M1.8 27.4h0M167.1 25.1h0M231.6 17.2h0M1.2 1.1h0M86.8 13.2h0M76.0 23.4h0M38.1 15.2h0M123.7 0.3h0M93.7 17.2h0M108.7 13.6h0M219.8 27.0h0M23.2 11.3h0M92.3 13.0h0M210.9 21.4h0M52.6 18.6h0M208.1 12.6h0M148.2 27.6h0M123.5 6.1h0M32.3 20.6h0M45.5 14.3h0M7.5 1.1h0M238.0 29.4h0M202.5 2.5h0M171.9 18.1h0M87.7 29.0h0M153.2 16.5h0M93.0 6.0h0M2.0 16.2h0M267.7 28.6h0M19.3 8.4h0M129.1 19.3h0M86.1 22.5h0M60.9 27.7h0M12.9 18.4h0M202.6 16.0h0M138.2 17.4h0M116.5 25.2h0M18.4 19.5h0M120.0 8.4h0M55.3 26.9h0M69.0 5.3h0M8.9 7.8h0M18.4 18.1h0M37.2 14.3h0M106.0 3.4h0M32.4 20.8h0M119.1 13.4h0M67.2 10.9h0M23.1 14.4h0M97.9 16.5h0M85.5 13.0h0M144.7 2.9h0M15.4 6.8h0M50.8 9.4h0M57.3 25.6h0M19.2 27.5h0M30.4 1.8h0M161.6 0.8h0M229.2 23.1h0M260.9 14.1h0M11.3 9.2h0M4.2 16.9h0M181.5 2.8h0M162.9 15.8h0M21.6 29.2h0M111.1 18.0h0M88.1 0.0h0M96.4 2.1h0M76.4 23.8h0M265.3 0.4h0M117.0 10.0h0M27.7 17.1h0M43.1 2.1h0M152.7 16.3h0M217.9 6.3h0M262.2 0.7h0M3.3 10.1h0M16.4 26.4h0M55.3 29.4h0M18.8 5.5h0M86.1 12.3h0M112.5 6.8h0M157.7 13.8h0M5.7 12.2h0M155.2 27.8h0M144.0 11.5h0M165.3 11.8h0M175.8 16.4h0M82.4 26.3h0M245.9 24.8h0M54.3 10.7h0M35.2 2.0h0M232.6 3.0h0M166.7 10.4h0M6.7 8.7h0M197.0 3.3h0M104.5 5.8h0'/%3E%3Cpath stroke-width='1.3' d='M0.0 27.6h0M100.6 25.1h0M23.3 12.2h0M43.3 13.7h0M82.6 0.3h0M7.8 9.0h0M11.1 4.1h0M119.1 12.5h0M63.0 18.1h0M0.4 4.0h0M207.9 26.9h0M220.1 17.9h0M8.9 14.1h0M96.9 14.4h0M61.6 19.3h0M95.4 13.8h0M238.7 24.9h0M116.8 10.4h0M36.5 6.1h0M8.5 25.2h0M198.2 3.1h0M20.1 19.1h0M202.7 14.0h0M26.8 1.8h0M66.5 10.8h0M204.2 25.9h0M207.6 18.4h0M171.5 19.0h0M92.6 11.7h0M65.9 18.7h0M173.7 28.2h0M49.6 11.0h0M46.0 15.5h0M115.7 13.4h0M8.9 2.5h0M173.2 20.3h0M60.9 0.3h0M61.9 19.1h0M34.2 5.1h0M194.7 7.9h0M53.1 26.5h0M120.4 5.5h0M63.4 28.7h0M123.1 29.6h0M20.0 13.7h0M61.7 1.7h0M123.7 14.8h0M38.3 7.1h0M252.2 20.0h0M167.3 17.8h0M30.2 23.9h0M117.9 5.9h0M40.1 9.7h0M121.3 5.1h0M124.6 3.5h0M178.2 24.4h0M134.0 4.8h0M128.2 5.8h0M90.7 8.2h0M230.8 1.0h0M142.5 25.6h0M88.9 10.3h0M49.1 14.4h0M22.6 18.3h0M248.7 18.8h0M74.0 21.5h0M157.1 15.5h0M248.1 10.7h0M105.6 18.0h0M119.3 28.8h0M67.2 16.6h0M22.2 18.3h0M19.1 3.3h0M1.4 24.6h0M140.8 23.3h0M201.8 27.4h0M57.4 25.1h0M106.0 10.8h0M22.6 6.5h0M32.8 4.7h0M196.1 6.4h0M244.5 2.9h0M203.5 12.5h0M60.6 22.7h0M123.3 8.7h0M129.5 18.1h0M116.3 6.1h0M44.2 18.6h0M43.0 21.9h0M226.5 9.3h0M123.2 27.4h0M32.8 6.0h0M206.7 13.7h0M169.5 19.9h0M101.7 29.9h0M61.3 12.0h0M107.5 25.9h0M47.9 17.5h0M27.6 5.4h0M152.5 13.3h0M94.7 1.1h0M136.3 29.2h0M122.5 5.2h0M170.3 25.4h0M17.1 21.7h0M119.9 22.8h0M99.1 12.3h0M223.5 17.2h0M35.2 18.5h0M207.1 24.2h0M16.2 16.2h0M128.6 28.1h0M193.9 1.4h0M2.1 28.1h0M19.8 24.8h0M21.8 3.2h0M86.4 28.1h0M159.0 23.0h0M5.6 24.2h0M91.1 11.3h0M147.1 7.5h0M189.0 19.5h0M173.7 1.7h0M69.7 14.9h0M8.7 4.4h0M63.6 0.6h0M86.5 21.8h0M122.6 3.2h0M0.1 19.8h0M13.4 18.5h0M159.2 25.2h0M83.1 27.5h0M53.6 5.7h0M58.0 0.2h0M9.7 4.6h0M201.2 24.3h0M39.9 8.8h0M100.2 29.6h0M106.9 1.1h0M91.8 9.1h0M29.6 23.6h0M187.5 13.0h0'/%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cpath mask='url(%23m)' d='M0 0H300V30H0z'/%3E%3C/svg%3E") 0 0/300px 30px repeat-y,linear-gradient(90deg,#0000 300px,#000 0);-webkit-mask:var(--neve);mask:var(--neve)}
-.travessa .nome{font-size:19px;overflow-wrap:break-word}
-@media(max-width:559px){.travessa .nome{font-size:17px}}
-
-/* Textos de apoio bem finos, para não brigar com os títulos e nomes */
-.abertura-texto>p,.detalhe p,.travessa .valor{font-weight:300}
-.apoio,.dica{font-weight:200}
-.acoes .botao{font-weight:400}
-.abertura-texto>p{color:#fff;opacity:1;text-shadow:0 0 .6px #fff,0 1px 5px #00291a}
-.aberto .detalhe p,.travessa .valor,.apoio{color:#fff;opacity:1;text-shadow:0 0 .6px #fff}
-
-/* Movimento no resto do site */
+/* ---------- 10. Movimento ---------- */
 @media(prefers-reduced-motion:no-preference){
+  /* Cada parte surge quando entra na tela */
+  .espera:not(.apoio){opacity:0} /* a frase das travessas fica sempre visível */
+  .surge{animation:ao-rolar .75s cubic-bezier(.2,.8,.2,1) var(--atraso,0s) both}
+  @keyframes ao-rolar{from{opacity:0;translate:0 44px}}
+  /* A sobremesa do card escolhido flutua */
   .aberto .janela img{animation:flutuar 4.5s ease-in-out infinite}
   @keyframes flutuar{50%{transform:translateY(-3.5%) rotate(-1.2deg) scale(1.035)}}
+  /* Selos das travessas inclinam e carimbam */
   .travessa .selo{transition:transform .45s cubic-bezier(.2,.8,.3,1.3)}
   .travessa>[role=radio]:hover .selo,.travessa>[role=radio]:focus-visible .selo{transform:perspective(520px) rotateY(-14deg) rotateX(7deg) scale(1.04)}
   .travessa>[aria-checked=true] .selo{animation:selar .7s cubic-bezier(.3,.7,.3,1)}
   @keyframes selar{35%{transform:perspective(520px) rotateY(26deg) scale(1.05)}70%{transform:perspective(520px) rotateY(-10deg)}}
-}
-
-/* Topo em 3D (topo3d.js): as peças voam e formam a sobremesa */
-.abertura{position:relative}
-.abertura>.cena3d{position:absolute;inset:0;max-width:none;width:100%;height:100%;z-index:1;pointer-events:none}
-.abertura>.abertura-texto{position:relative;z-index:2}
-.vitrine{position:relative;justify-self:center;width:min(100%,560px);text-align:center}
-.saudacao{margin:0;font:400 clamp(58px,6.4vw,92px)/1.1 var(--cursiva);color:#ffdf9c;text-shadow:0 3px 14px rgb(50 0 0/.5)}
-.palco{position:relative;display:block;width:100%;aspect-ratio:1/.64;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:#0000}
-.chao{position:absolute;left:6%;right:6%;bottom:-2%;height:20%;background:radial-gradient(50% 50%,rgb(30 2 0/.62),#0000);opacity:0}
-.foto-parada{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
-.sem3d .foto-parada{display:block}
-.sem3d .chao{opacity:1}
-.sem3d .cena3d,.sem3d .dica-topo{display:none}
-.legenda-topo{margin:10px -40px 0}
-.legenda-topo p{margin:0}
-.nome-topo{white-space:nowrap;font:400 clamp(16px,4.7vw,27px)/1.2 var(--titulo);color:#fff;transition:opacity .35s,transform .35s}
-.nome-topo.trocando{opacity:0;transform:translateY(8px)}
-.legenda-topo .dica-topo{margin-top:4px;font:200 17px/1.3 Antonio,"Arial Narrow",sans-serif;letter-spacing:.05em;color:#fff}
-.floquinho{position:fixed;z-index:30;width:18px;height:18px;margin:-9px;color:var(--marshmallow);pointer-events:none}
-@media(min-width:821px){.vitrine{width:min(100%,620px,max(300px,(100svh - 355px)/.64))}}
-@media(min-width:640px) and (max-width:820px) and (max-height:480px){.vitrine{width:min(100%,330px)}.saudacao{font-size:46px}}
-
-/* ---------- Selos em aquarela ---------- */
-.selo>span,.selo-pedido>div{background:url(imagens/aquarela/fundo.webp) center/100% 100%}
-.selo>span{aspect-ratio:1/1;display:grid;align-content:center;padding:0 4% 8%}
-.selo-pedido>div{display:grid;place-content:center;aspect-ratio:1/.92;padding:0 4%}
-.selo img,.selo-pedido img{display:block;width:100%;height:auto;animation:molhar .7s ease-out both}
-@keyframes molhar{from{opacity:0;filter:blur(5px)}}
-@media (prefers-reduced-motion:reduce){.selo img,.selo-pedido img{animation:none}}
-
-/* ---------- Enfeites pendurados no canto direito do topo ---------- */
-.abertura>.varal{position:absolute;top:0;right:0;z-index:3;width:clamp(112px,13.6vw,250px);max-width:none;height:auto;overflow:visible;pointer-events:none}
-.varal path{fill:none;stroke:#d9b478;stroke-width:1.4;stroke-linecap:round}
-.enfeite{pointer-events:auto}
-@media (max-width:820px){.abertura>.varal{width:clamp(96px,30vw,225px)}}
-@media (max-height:480px) and (orientation:landscape){.abertura>.varal{width:12vw}}
-.enfeite{cursor:pointer}
-
-/* ---------- Painel verde: losangos que viram (app.js) ---------- */
-.losangos{position:absolute;inset:0;max-width:none;width:100%;height:100%;pointer-events:none}
-.abertura>.losangos{right:50%;width:50%;z-index:1}
-.abertura-texto>.losangos{z-index:-1}
-.abertura-texto h1{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
-
-/* ---------- Cabeçalho em bloco 3D: gira ao passar de uma parte para outra (app.js) ---------- */
-.topo.bloco{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;padding:0;background:none;perspective:900px;overflow-x:clip}
-.face{position:relative;top:auto;z-index:auto;grid-area:1/1;min-width:0;background:none;transform-style:preserve-3d;backface-visibility:hidden;--luz:0;--alto:0px}
-/* A cor vai além das laterais, para o bloco não mostrar as pontas ao girar */
-.face::before{content:"";position:absolute;inset:-1px -80px;backface-visibility:hidden;
-  background:linear-gradient(rgb(255 236 197/.13),#0000 12% 88%,rgb(0 0 0/.24)),linear-gradient(rgb(20 0 0/var(--luz)),rgb(20 0 0/var(--luz))),var(--laco)}
-.face.verde::before{background:linear-gradient(rgb(255 236 197/.13),#0000 12% 88%,rgb(0 0 0/.24)),linear-gradient(rgb(0 16 8/var(--luz)),rgb(0 16 8/var(--luz))),var(--pinheiro)}
-.face>*{position:relative;transform:translateZ(var(--alto))}
-
-/* ---------- Botões com profundidade: borda de luz em cima, base mais escura e sombra no chão ---------- */
-.botao,.consultar,.tirar,.mais-uma,.seta,.tamanhos button,.qtd button{--fundo:rgb(60 14 4/.3);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -3px 0 rgb(40 8 0/.16),0 2px 3px var(--fundo),0 7px 14px -3px var(--fundo);
-  transition:background-color .25s,color .25s,translate .2s,box-shadow .2s}
-/* Sobre o verde e o vermelho a sombra precisa ser mais forte para aparecer */
-.abertura .botao,.travessas :is(.botao,.consultar,.tirar),.aberto .tamanhos button,.aberto .detalhe .botao,footer .botao,.barra .botao{--fundo:rgb(0 0 0/.42)}
-.tamanhos button,.seta,.qtd button{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 -2px 0 rgb(40 8 0/.12),0 1px 2px var(--fundo),0 4px 8px -2px var(--fundo)}
-.pontinhos button::before{box-shadow:0 1px 2px rgb(60 14 4/.35)}
-@media (hover:hover){
-  .botao:hover,.consultar:hover,.tirar:hover,.mais-uma:hover,.seta:not(:disabled):hover,.tamanhos button:hover,.qtd button:hover{translate:0 -2px;
-    box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -3px 0 rgb(40 8 0/.16),0 3px 4px var(--fundo),0 12px 18px -4px var(--fundo)}
-}
-/* Ao apertar, o botão afunda */
-:is(.botao,.consultar,.tirar,.mais-uma,.seta:not(:disabled),.tamanhos button,.qtd button):active{translate:0 2px;box-shadow:inset 0 2px 4px rgb(40 8 0/.28),0 1px 2px var(--fundo)}
-.seta:disabled{box-shadow:none}
-@media (prefers-reduced-motion:reduce){:is(.botao,.consultar,.tirar,.mais-uma,.seta,.tamanhos button,.qtd button):is(:hover,:active){translate:none}}
-/* Os que eram só contorno ganham um fundo, para a sombra ter de onde cair */
-.tamanhos button{background:#fff3d8}
-.aberto .tamanhos button{background:#a5170d}
-.tamanhos button:hover{background:#fffaf0}
-.aberto .tamanhos button:hover{background:#b3241a}
-.tamanhos [aria-pressed=true],.tamanhos [aria-pressed=true]:hover,.aberto .tamanhos [aria-pressed=true],.aberto .tamanhos [aria-pressed=true]:hover{background:var(--marshmallow)}
-.qtd button{background:#fff}
-.qtd button:hover{background:var(--pinheiro)}
-.tirar{background:#0c5737}
-.tirar:hover{background:var(--marshmallow)}
-.mais-uma{padding:8px 20px;border-radius:8px;background:var(--biscoito);text-decoration:none}
-.mais-uma:hover{background:#ffdf9f}
-/* Com o topo em duas colunas o nome acompanha a metade da tela */
-@media (min-width:821px),(max-height:480px) and (orientation:landscape){.nome-topo{font-size:clamp(16px,2.6vw,27px)}}
-
-/* ---------- Pedido guardado no aparelho ---------- */
-.guardado{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:18px;font-size:16px}
-.guardado[hidden]{display:none}
-.limpar{min-height:44px;padding:4px 0;border:0;background:none;color:var(--laco);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.limpar.certeza{padding-inline:14px;border-radius:8px;background:var(--laco);color:var(--marshmallow);text-decoration:none}
-
-/* ---------- Balão de entrega grátis, apontando para o botão do WhatsApp ---------- */
-.balao{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0 20px;padding:12px 18px 12px 14px;border-radius:22px 8px 22px 8px;background:var(--pinheiro);color:var(--marshmallow);font-size:17px;line-height:1.3;box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 2px 3px rgb(60 14 4/.3),0 8px 16px -4px rgb(60 14 4/.35);transform-origin:50% 100%}
-.balao::before{content:"";position:absolute;inset:4px;border:1px dashed rgb(255 236 197/.5);border-radius:18px 5px 18px 5px;pointer-events:none}
-.balao::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);margin-left:-12px;border:12px solid transparent;border-top-color:var(--pinheiro);border-bottom:0}
-.balao svg{flex:none;width:58px;height:auto}
-.balao b{display:block;font:400 23px/1.15 var(--titulo);color:#ffdf9c}
-@media (prefers-reduced-motion:no-preference){
+  /* Balão e carrinho de entrega */
   .balao{animation:balao 5s ease-in-out infinite}
   .balao svg{animation:carro 5s ease-in-out infinite}
 }
 @keyframes balao{0%,76%,100%{transform:none}82%{transform:translateY(-4px) rotate(-1deg)}88%{transform:rotate(.8deg)}94%{transform:translateY(-1px)}}
 @keyframes carro{0%,74%,100%{transform:none}82%{transform:translateX(5px) rotate(-3deg)}90%{transform:translateX(-2px)}}
-
-/* ---------- Campo do nome: moldura em relevo com o fundo afundado ---------- */
-.postal-envio label{color:var(--pinheiro);font-weight:600}
-#nome{min-height:56px;padding:10px 18px;border:3px solid #f3d9a4;border-radius:18px 6px 18px 6px;background:linear-gradient(#f6ead0,#fffdf6 45%);color:var(--cacau);caret-color:var(--laco);
-  box-shadow:inset 0 3px 6px rgb(60 14 4/.28),inset 0 0 0 1.5px rgb(110 55 20/.8),0 1px 0 #fff,0 2px 3px rgb(60 14 4/.28),0 7px 14px -3px rgb(60 14 4/.3);transition:border-color .2s,box-shadow .2s}
-#nome:hover{border-color:#f0c064}
-#nome:focus{border-color:var(--pinheiro);outline:3px solid rgb(240 192 100/.75);outline-offset:1px;
-  box-shadow:inset 0 2px 4px rgb(60 14 4/.2),0 3px 4px rgb(60 14 4/.28),0 12px 18px -4px rgb(60 14 4/.34)}
-
-/* ---------- Sombra nos cards ---------- */
-/* A borda dos cards é recortada, então a sombra vem de uma placa escondida atrás (leve: não pesa ao deslizar) */
-.cabeca::before{content:"";position:absolute;z-index:-2;inset:9px;border-radius:12px;box-shadow:0 3px 8px 4px rgb(60 14 4/.26),0 18px 28px 2px rgb(60 14 4/.3);transition:opacity .35s}
-.sabor:not(.aberto) .cabeca::before{opacity:.6}
-.travessa>[role=radio]{position:relative;isolation:isolate}
-.travessa>[role=radio]::before{content:"";position:absolute;z-index:-1;inset:7px 7px auto;aspect-ratio:1;box-shadow:0 3px 7px 4px rgb(0 0 0/.3),0 14px 22px 2px rgb(0 0 0/.42)}
-.postal{box-shadow:0 2px 4px rgb(60 14 4/.16),0 18px 34px -8px rgb(60 14 4/.34)}
-.sombra-selo{filter:drop-shadow(0 6px 7px rgb(60 14 4/.38))}
-
-/* ---------- Sombra nas letras grandes ---------- */
-h2{text-shadow:1px 3px 3px rgb(60 14 4/.24)}
-.abertura h1,.saudacao,.travessas h2,footer .marca{text-shadow:0 2px 1px rgb(0 0 0/.35),2px 7px 10px rgb(0 0 0/.5)}
-.total strong{text-shadow:1px 3px 3px rgb(60 14 4/.22)}
-
-/* Três tamanhos lado a lado, com a quantidade em destaque */
-.tamanhos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tamanhos button{padding:7px 2px;border-radius:14px 5px 14px 5px}
-.tamanhos b{font-size:14px}
-.tamanhos em{font-style:normal;font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
-.tamanhos i{font-size:13px}
-.tamanhos span{font-size:15px;font-weight:500}
-@media(max-width:359px){
-  .tamanhos{gap:4px}
-  .tamanhos button{padding-inline:0}
-  .tamanhos b,.tamanhos span{font-size:13px}
-  .tamanhos em{font-size:15px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
-.travessa .ml{display:block;margin-top:3px;font-size:17px;font-weight:600;line-height:1.25;color:var(--biscoito)}
-/* Logo do topo */
-.topo .marca img{display:block;width:187px;height:auto}
-@media (max-width:700px){.topo .marca img{width:146px}}
-/* Porções: aparecem só depois de escolher o tamanho */
-.detalhe .serve{min-height:1.35em;margin:6px 0 0;font-size:15px;line-height:1.35;text-align:center;opacity:.9}

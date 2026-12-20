@@ -14,7 +14,7 @@ const LOJA = {
 const TAMANHOS = {
   P: { nome: "Pequena", ml: 750, serve: "5 a 6 pessoas" },
   M: { nome: "Média", ml: 1000, serve: "8 a 10 pessoas" },
-  G: { nome: "Grande", ml: 2000, serve: "15 a 20 pessoas" },
+  G: { nome: "Grande", ml: 2000, serve: "12 a 15 pessoas" },
 };
 
 // Preços de cada tamanho, em reais. Use ponto para os centavos: 59.99
