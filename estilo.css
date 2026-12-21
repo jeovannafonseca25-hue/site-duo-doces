@@ -107,7 +107,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 @media (prefers-reduced-motion:no-preference){.conta.pulou{animation:pular .55s cubic-bezier(.3,1.6,.5,1)}}
 @keyframes pular{0%{transform:scale(.4)}45%{transform:translateY(-5px) scale(1.4)}100%{transform:none}}
 
-/* Bloco 3D com duas faces, vermelha e verde: gira ao passar de uma parte para outra (app.js) */
+/* Bloco 3D com duas faces, vermelha e verde: gira ao passar de uma parte para outra (js/efeitos.js) */
 .topo.bloco{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:0;padding:0;background:none;perspective:900px;overflow-x:clip}
 .face{position:relative;grid-area:1/1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px var(--lado);
   background:none;color:var(--marshmallow);transform-style:preserve-3d;backface-visibility:hidden;--luz:0;--alto:0px}
@@ -149,7 +149,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);padding:.13em 0 .1em;margin-left:-.04em}
 .abertura-texto h1{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .abertura-texto>p{font-size:clamp(20px,1.7vw,23px);font-weight:300;margin:14px 0 30px;max-width:24em;color:#fff;text-shadow:0 0 .6px #fff,0 1px 5px #00291a}
-/* Losangos que viram (app.js) */
+/* Losangos que viram (js/efeitos.js) */
 .losangos{position:absolute;inset:0;max-width:none;width:100%;height:100%;pointer-events:none}
 .abertura>.losangos{right:50%;width:50%;z-index:1}
 .abertura-texto>.losangos{z-index:-1}
@@ -161,7 +161,7 @@ h1 span{display:block;font:400 2.05em/.88 var(--cursiva);color:var(--biscoito);p
 .acoes .claro{position:relative;padding-inline:17px;border-radius:18px 5px 18px 5px}
 .acoes .claro::after{content:"";position:absolute;inset:3px;border:1px solid var(--laco);border-radius:15px 3px 15px 3px;pointer-events:none}
 
-/* Vitrine: as peças voam e formam a sobremesa (topo3d.js) */
+/* Vitrine: as peças voam e formam a sobremesa (js/topo3d.js) */
 .abertura>.cena3d{position:absolute;inset:0;max-width:none;width:100%;height:100%;z-index:1;pointer-events:none}
 .vitrine{position:relative;justify-self:center;width:min(100%,560px);text-align:center}
 .saudacao{margin:0;font:400 clamp(58px,6.4vw,92px)/1.1 var(--cursiva);color:#ffdf9c}

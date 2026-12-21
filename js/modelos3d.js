@@ -124,6 +124,14 @@ const MODELOS_3D = (() => {
     });
     return o;
   }
+  function brigadeiro() {
+    const o = esfera([], [0, 0, 0], [.85, .82, .85], M.granulado, 24, 16, () => [.15, 0]);
+    espiral(240, p => {
+      const a = sorte() * V, t = norma(vetorial(p, [.3, .9, .2])), b = vetorial(p, t), d = t.map((x, i) => x * cos(a) + b[i] * sin(a)), c = p.map((x, i) => x * (i === 1 ? .86 : .89)), cor = .25 + sorte() * .75;
+      tubo(o, v => c.map((x, i) => x + d[i] * (v - .5) * .25), v => .053 * pow(max(0, 1 - pow(abs(v * 2 - 1), 5)), .5), M.granulado, 4, 4, () => [cor, 1]);
+    });
+    return o;
+  }
   const bombom = () => superficie([], (u, v) => { const a = V * u, s = pow(sin(PI * v), .8), y = cos(PI * v); return [cos(a) * s * .96, y * .68 * (y < 0 ? .8 : 1), sin(a) * s * .8]; }, 36, 24, M.branco);
 
   /* ---------- Enfeites ---------- */
@@ -169,7 +177,7 @@ const MODELOS_3D = (() => {
   /* ---------- Travessas ----------
      Todas têm o mesmo vidro oval. Mudam as camadas, a cobertura e o que vai em cima. */
   const FUNDO = .6, TOPO = .2, BASE = -.27; // profundidade, altura do creme e do fundo
-  const SABORES_3D = ["limao", "uva", "morango", "ninho", "abacaxi", "duo"];
+  const SABORES_3D = ["limao", "uva", "morango", "ninho", "abacaxi", "duo", "brigadeiro"];
   const PI2 = PI / 2, rot = (a, b, c) => {
     const ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b), cc = cos(c), sc = sin(c);
     return [cb * cc, sa * sb * cc + ca * sc, -ca * sb * cc + sa * sc, -cb * sc, -sa * sb * sc + ca * cc, ca * sb * sc + sa * cc, sb, -sa * cb, ca * cb];
@@ -248,9 +256,14 @@ const MODELOS_3D = (() => {
       ...Array.from({ length: 10 }, (_, k) => { const a = k * .318 - PI2 + .14; return { ...item("uva", cos(a) * .835, .055, sin(a) * .835 * FUNDO, .112 + .005 * sin(k * 5)), r: rot(0, rumo(a), PI2 + .1 * sin(k * 7)) }; }),
       ...Array.from({ length: 8 }, (_, k) => { const a = PI2 + .16 + k * .4, q = .865; return { m: "fatia", p: [cos(a) * q, -.085 + .012 * sin(k * 3), sin(a) * q * FUNDO], s: .155, r: rot(0, Math.atan2(cos(a) * FUNDO, sin(a)), PI) }; }),
     ],
+    brigadeiro: [
+      ...anel(19, .81, (a, p, k) => item("bicoChoco", p[0], .06, p[2], .165, .1 * sin(k * 5), a * 3, .1 * cos(k * 3))),
+      ...anel(7, .47, (a, p, k) => item("brigadeiro", p[0], .1, p[2], .135, k, k * 2, k)), item("brigadeiro", -.13, .14, .02, .135, 1, 2, 0), item("brigadeiro", .16, .14, -.02, .135, 2, 0, 1),
+      item("lasca", .02, .25, .06, .085, .5, 1, .5), item("lasca", -.3, .2, .03, .08, -.4, 2, .6), item("lasca", .32, .2, .05, .08, .6, 0, -.5), item("lasca", .02, .16, .2, .075, .9, 1, .2), item("lasca", .02, .2, -.16, .08, .3, 3, -.5),
+    ],
   };
   const pronta = {};
-  SABORES_3D.forEach((s, i) => { pronta["travessa-" + s] = travessa(i, [1, 4, 4, 5, 1, 4][i], MONTAGEM[s].filter(t => t.p[1] > TOPO)); });
+  SABORES_3D.forEach((s, i) => { pronta["travessa-" + s] = travessa(i, [1, 4, 4, 5, 1, 4, 3][i], MONTAGEM[s].filter(t => t.p[1] > TOPO)); });
   const perto = (lista, folga) => (x, z) => lista.some(t => Math.hypot(x - t.p[0], z - t.p[2]) < t.s * folga);
   raspas(pronta["travessa-uva"], 800, .011, .03, () => false, .78);
   raspas(pronta["travessa-morango"], 1250, .019, .021, perto(MONTAGEM.morango.slice(0, 5), .55), .91);
@@ -258,7 +271,7 @@ const MODELOS_3D = (() => {
   // Fios de creme de avelã em cima do Ninho
   tubo(pronta["travessa-ninho"], v => { const z = .5 * sin(v * 15 * PI); return [-.56 + 1.12 * v, TOPO + .034, z * .5 * sqrt(1 - pow(2 * v - 1, 2) * .6)]; }, () => .016, M.choco, 8, 150);
 
-  return { MONTAGEM, ...pronta, aro: aro(), bico: bico(0, 1), bicoNinho: bico(2, 0), bicoBranco: bico(0, 0), pedaco0: pedaco(0), pedaco1: pedaco(1), pedaco2: pedaco(2), rodela: rodela(), abacaxi: abacaxi(), moranguinho, fatia, morango: morango(), metade: metade(), barrinha: barrinha(), lasca: lasca(), amora: amora(), uva: uva(), mirtilo: mirtilo(), bombom: bombom(), estrela: estrela(M.ouro, false), veludo: estrela(M.veludo, true), floco: floco(), arvore: arvore(), laco: laco() };
+  return { MONTAGEM, ...pronta, aro: aro(), bico: bico(0, 1), bicoNinho: bico(2, 0), bicoBranco: bico(0, 0), bicoChoco: bico(3, 0), pedaco0: pedaco(0), pedaco1: pedaco(1), pedaco2: pedaco(2), rodela: rodela(), abacaxi: abacaxi(), moranguinho, fatia, morango: morango(), metade: metade(), barrinha: barrinha(), lasca: lasca(), amora: amora(), uva: uva(), mirtilo: mirtilo(), brigadeiro: brigadeiro(), bombom: bombom(), estrela: estrela(M.ouro, false), veludo: estrela(M.veludo, true), floco: floco(), arvore: arvore(), laco: laco() };
 })();
 
 /* Cores, brilho e textura de cada material */
@@ -383,6 +396,8 @@ const MATERIAIS_3D = `
         // creme branco, abacaxi em calda e creme amarelo
         vec3 calda = mix(vec3(.5, .21, .012), vec3(.8, .46, .035), smoothstep(.3, .7, mancha)); calda = mix(calda, vec3(.36, .03, .012), smoothstep(.72, .8, ruido(o * 5.5 + 2.)) * .8);
         cor = vec3(.88, .84, .77); cor = mix(cor, calda, smoothstep(.3, .34, h2)); cor = mix(cor, vec3(.88, .74, .44), smoothstep(.66, .7, h2));
+      } else if (m == 26) {
+        cor = mix(vec3(.085, .026, .01), vec3(.135, .046, .019), ruido(o * 4.)); cor = mix(cor, vec3(.05, .015, .006), smoothstep(.035, .0, abs(h - .52)) * .7); cor *= .85 + .3 * mancha;
       } else {
         // creme com uvas fatiadas no lado direito; os morangos são peças de verdade
         cor = vec3(.87, .74, .42); float lado = smoothstep(.02, .1, cos(a)), q = fract(uv.x * 15. + .5) - .5, e = length(vec2(q * 1.2, (uv.y - .36 - .04 * sin(floor(uv.x * 15. + .5) * 3.)) * 3.1));

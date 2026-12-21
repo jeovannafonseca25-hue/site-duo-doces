@@ -16,6 +16,7 @@
     { id: "ninho", pecas: ["bombom", "barrinha", "bombom", "lasca", "bombom"] },
     { id: "abacaxi", pecas: ["abacaxi", "rodela", "pedaco0", "rodela", "abacaxi", "pedaco1", "rodela"] },
     { id: "duo", pecas: ["morango", "uva", "metade", "uva", "barrinha", "uva", "morango", "lasca"] },
+    { id: "brigadeiro", pecas: ["brigadeiro", "barrinha", "brigadeiro", "lasca", "brigadeiro"] },
   ];
   const TAMANHO = { abacaxi: 1.25, rodela: .95, pedaco0: .72, pedaco1: .72, mirtilo: .62, lasca: .7, barrinha: .92, uva: .9, floco: .85, estrela: .8, veludo: .85, laco: 1.15, arvore: 1.05, amora: .95 };
   // Veludo vermelho só no painel verde: no fundo vermelho ele some

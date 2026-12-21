@@ -64,6 +64,13 @@ const SABORES = [
     foto: "imagens/abacaxi.webp",
     cores: { creme: "#fffbe9", meio: "#ffe9b0", fruta: "#e0a11c", topo: "#fffbe9", enfeite: "#f2b632" },
   },
+  {
+    id: "brigadeiro", nome: "Brigadeiro",
+    descricao: "Brigadeiro cremoso por dentro e brigadeiros enrolados por cima.",
+    P: 55, M: 70, G: 139.99,
+    foto: "imagens/brigadeiro.webp",
+    cores: { creme: "#8a4a22", meio: "#562400", fruta: "#2f1200", topo: "#6b3110", enfeite: "#2f1200" },
+  },
 ];
 
 // "adicional" é o valor somado ao preço da sobremesa (0 = incluída).
