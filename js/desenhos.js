@@ -1,4 +1,4 @@
-/* Travessas pintadas com o sabor escolhido (aquarela), com um desenho simples de reserva. */
+/* Travessas pintadas em aquarela, cada uma com um sabor, com um desenho simples de reserva. */
 
 const pe = y => `<path d="M94 ${y}V150M106 ${y}V150"/><ellipse cx="100" cy="156" rx="36" ry="7"/>`;
 const puxador = y => `<path d="M100 ${y}v-8M90 ${y - 10}h20" stroke-width="5"/>`;

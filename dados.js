@@ -75,14 +75,15 @@ const SABORES = [
 
 // "adicional" é o valor somado ao preço da sobremesa (0 = incluída).
 // "ml" é quanto cabe na travessa. Sem "ml" (a clássica), aparecem as quantidades dos tamanhos.
+// "desenho" é o sabor pintado na travessa (o "id" dele na lista de sabores). Não muda o pedido.
 // O botão "Consultar" abre o WhatsApp com uma mensagem sobre a travessa; a foto é enviada por você na conversa.
 const TRAVESSAS = [
-  { id: "classica", nome: "Clássica", adicional: 0 },
-  { id: "redonda", nome: "Redonda Boas Festas", ml: 2200, adicional: 36 },
-  { id: "quadrada", nome: "Quadrada Boas Festas", ml: 2000, adicional: 34 },
-  { id: "bomboniere", nome: "Bombonière com tampa", ml: 1100, adicional: 30 },
-  { id: "taca", nome: "Taça de pé", ml: 1250, adicional: 28 },
-  { id: "alta", nome: "Compoteira alta", ml: 1400, adicional: 32 },
-  { id: "conica", nome: "Compoteira de tampa facetada", ml: 2200, adicional: 40 },
-  { id: "larga", nome: "Compoteira larga", ml: 1400, adicional: 34 },
+  { id: "classica", desenho: "uva", nome: "Clássica", adicional: 0 },
+  { id: "redonda", desenho: "morango", nome: "Redonda Boas Festas", ml: 2200, adicional: 36 },
+  { id: "quadrada", desenho: "limao", nome: "Quadrada Boas Festas", ml: 2000, adicional: 34 },
+  { id: "bomboniere", desenho: "brigadeiro", nome: "Bombonière com tampa", ml: 1100, adicional: 30 },
+  { id: "taca", desenho: "duo", nome: "Taça de pé", ml: 1250, adicional: 28 },
+  { id: "alta", desenho: "abacaxi", nome: "Compoteira alta", ml: 1400, adicional: 32 },
+  { id: "conica", desenho: "ninho", nome: "Compoteira de tampa facetada", ml: 2200, adicional: 40 },
+  { id: "larga", desenho: "uva", nome: "Compoteira larga", ml: 1400, adicional: 34 },
 ];

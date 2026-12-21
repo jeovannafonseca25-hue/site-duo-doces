@@ -49,8 +49,10 @@ function atualizarSabor() {
   $(".volta").disabled = vista === 0;
   $(".vai").disabled = vista === SABORES.length - 1;
 }
+// Cada travessa mostra um sabor diferente, escolhido em dados.js
 function pintarTravessas() {
-  $$(".travessa").forEach(el => pintura3d($(".selo>span", el), el.dataset.travessa, saborDe(atual)));
+  $$(".travessa").forEach((el, i) => pintura3d($(".selo>span", el), el.dataset.travessa,
+    SABORES.find(s => s.id === TRAVESSAS[i].desenho) || saborDe(atual)));
 }
 
 function atualizarPedido() {
